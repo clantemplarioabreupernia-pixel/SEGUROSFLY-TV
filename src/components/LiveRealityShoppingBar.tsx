@@ -516,9 +516,9 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     )}
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-black font-extrabold font-bold text-[11px] leading-tight truncate mb-0.5">
+                      <h3 className="text-black font-extrabold font-bold text-[11px] leading-tight truncate mb-0.5">
                         {p.name}
-                      </h4>
+                      </h3>
                       <p className="text-black font-extrabold text-[9.5px] line-clamp-2 leading-tight mb-1">
                         {p.description}
                       </p>
