@@ -35,7 +35,7 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     stock: 99,
     imageUrl: 'https://unsplash.com',
     whatsapp: '+1 936 548 6775',
-    catalogUrl: 'https://segurosfly.com',
+    catalogUrl: 'https://whatsapp.com',
   },
   {
     id: 'sf-estudiantes',
@@ -47,7 +47,7 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     stock: 99,
     imageUrl: 'https://unsplash.com',
     whatsapp: '+1 936 548 6775',
-    catalogUrl: 'https://segurosfly.com',
+    catalogUrl: 'https://whatsapp.com',
   },
   {
     id: 'sf-negocios',
@@ -59,7 +59,7 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     stock: 99,
     imageUrl: 'https://unsplash.com',
     whatsapp: '+1 936 548 6775',
-    catalogUrl: 'https://segurosfly.com',
+    catalogUrl: 'https://whatsapp.com',
   },
   {
     id: 'sf-mascotas-senior',
@@ -71,7 +71,7 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     stock: 99,
     imageUrl: 'https://unsplash.com',
     whatsapp: '+1 936 548 6775',
-    catalogUrl: 'https://segurosfly.com',
+    catalogUrl: 'https://whatsapp.com',
   },
 ];
 interface LiveRealityShoppingBarProps {
@@ -101,7 +101,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   // Load from localStorage or defaults
   const [catalog, setCatalog] = useState<BoutiqueProduct[]>(() => {
     try {
-      const saved = localStorage.getItem('SEGUROSFLY_boutique_catalog_v3');
+      const saved = localStorage.getItem('SEGUROSFLY_planes de viaje_catalog_v3');
       return saved ? JSON.parse(saved) : INITIAL_BOUTIQUE_CATALOG;
     } catch (_) {
       return INITIAL_BOUTIQUE_CATALOG;
@@ -135,16 +135,16 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   // Save to LocalStorage whenever catalog changes
   useEffect(() => {
     try {
-      localStorage.setItem('SEGUROSFLY_boutique_catalog_v3', JSON.stringify(catalog));
+      localStorage.setItem('SEGUROSFLY_planes de viaje_catalog_v3', JSON.stringify(catalog));
     } catch (e) {
       console.error(e);
     }
   }, [catalog]);
 
   const [liveComments, setLiveComments] = useState<Array<{ user: string; text: string; network: string; time: string }>>([
-    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: 'Â¡Cristabel hermosa! Apartame el anillo de oro por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
+    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: 'Â¡Cristabel hermosa! Apartame el plan Europa Schengen por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
     { user: 'Laura P. (Santa Isabel)', text: 'Â¿Hacen envÃ­os a La UniÃ³n y Yunguilla hoy mismo?', network: 'INSTAGRAM', time: 'Hace 1 min' },
-    { user: 'Carmen Delgado (Gualaceo)', text: 'Â¡El vestido estÃ¡ divino! Â¿QuÃ© tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
+    { user: 'Carmen Delgado (Gualaceo)', text: 'Â¡El plan VIP con Salas Priority Pass estÃ¡ divino! Â¿QuÃ© tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
   ]);
 
   const handleLaunchProduct = (p: BoutiqueProduct) => {
@@ -315,7 +315,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               </h2>
             </div>
             <p className="text-gray-400 text-[10px]">
-              Venta de joyas, vestidos, tiendas y mercancÃ­a en vivo con Cristabel PernÃ­a
+              Venta de joyas, plan VIP con Salas Priority Passs, tiendas y mercancÃ­a en vivo con Cristabel PernÃ­a
             </p>
           </div>
         </div>
@@ -849,6 +849,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     </div>
   );
 };
+
 
 
 
