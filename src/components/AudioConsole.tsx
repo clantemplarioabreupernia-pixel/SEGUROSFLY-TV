@@ -48,7 +48,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
       <div className="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-gray-900 gap-2">
         <div className="flex items-center gap-2">
           <Volume2 className="w-5 h-5 text-emerald-400 animate-pulse" />
-          <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
+          <h2 className="text-black font-extrabold font-black text-sm uppercase tracking-widest flex items-center gap-2">
             <span>MÃ“DULO DE AUDIO & MONITOREO DE AUDÃFONOS (MCR MEZCLADOR)</span>
           </h2>
         </div>
@@ -57,14 +57,14 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           {onChangeMonitorSource && (
             <div className="flex items-center gap-1 bg-[#101018] p-1 rounded-lg border border-gray-800 text-xs">
-              <Headphones className="w-3.5 h-3.5 text-yellow-400 ml-1" />
-              <span className="text-[10px] text-gray-400 font-bold px-1">ESCUCHAR:</span>
+              <Headphones className="w-3.5 h-3.5 text-[#123550] font-black ml-1" />
+              <span className="text-[10px] text-black font-extrabold font-bold px-1">ESCUCHAR:</span>
               <button
                 onClick={() => onChangeMonitorSource('pvw')}
                 className={`px-2.5 py-1 rounded text-xs font-bold transition-all ${
                   audioMonitorSource === 'pvw'
                     ? 'bg-emerald-500 text-black font-black shadow-[0_0_10px_rgba(16,185,129,0.5)]'
-                    : 'text-gray-400 hover:text-white'
+                    : 'text-black font-extrabold hover:text-black font-extrabold'
                 }`}
                 title="Escuchar la señal seleccionada en Preview (Previa)"
               >
@@ -74,8 +74,8 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                 onClick={() => onChangeMonitorSource('pgm')}
                 className={`px-2.5 py-1 rounded text-xs font-bold transition-all ${
                   audioMonitorSource === 'pgm'
-                    ? 'bg-red-600 text-white font-black shadow-[0_0_10px_rgba(239,68,68,0.5)]'
-                    : 'text-gray-400 hover:text-white'
+                    ? 'bg-red-600 text-black font-extrabold font-black shadow-[0_0_10px_rgba(239,68,68,0.5)]'
+                    : 'text-black font-extrabold hover:text-black font-extrabold'
                 }`}
                 title="Escuchar la señal que estÃ¡ transmitiendo al aire (Programa)"
               >
@@ -93,7 +93,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                   ? duckingConfig.isDuckingActive
                     ? 'bg-yellow-500 text-black border-yellow-300 shadow-[0_0_15px_rgba(234,179,8,0.7)] animate-pulse'
                     : 'bg-emerald-950 text-emerald-300 border-emerald-500'
-                  : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white'
+                  : 'bg-[#12121c] text-black font-extrabold border-gray-800 hover:text-black font-extrabold'
               }`}
               title="AtenÃºa automÃ¡ticamente la mÃºsica y señal externa cuando habla el presentador"
             >
@@ -113,7 +113,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-center">
         {/* DUAL ANALOG NEEDLE VU METERS */}
         <div className="bg-[#050508] p-4 rounded-xl border border-gray-800 flex flex-col items-center justify-between shadow-inner">
-          <span className="text-amber-400 font-bold text-xs uppercase tracking-wider mb-2">
+          <span className="text-[#123550] font-black font-bold text-xs uppercase tracking-wider mb-2">
             VÃšMETROS DE AGUJA ANALÃ“GICOS (L / R)
           </span>
 
@@ -160,7 +160,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                   </span>
                   <span
                     className={`text-xs font-black uppercase truncate block ${
-                      isMaster ? 'text-red-500' : 'text-yellow-400'
+                      isMaster ? 'text-red-500' : 'text-[#123550] font-black'
                     }`}
                   >
                     {ch.name}
@@ -181,13 +181,13 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                 </div>
 
                 <div className="flex items-center justify-between w-full px-1 text-[9px] font-bold my-0.5">
-                  <span className="text-amber-400">{Math.round(ch.volume * 100)}%</span>
+                  <span className="text-[#123550] font-black">{Math.round(ch.volume * 100)}%</span>
                   <span className={`text-[8.5px] px-1 py-0.2 rounded font-mono ${
                     isMaster
                       ? 'bg-red-950 text-red-400 border border-red-800/40'
                       : ch.id === 'cam1' || ch.id === 'cam2'
                       ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40'
-                      : 'bg-cyan-950 text-yellow-400 border border-cyan-800/40'
+                      : 'bg-cyan-950 text-[#123550] font-black border border-cyan-800/40'
                   }`}>
                     {isMaster
                       ? '0 dB LIMIT'
@@ -205,7 +205,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                       className={`w-full py-1 text-[9px] font-black rounded border transition-colors ${
                         ch.solo
                           ? 'bg-yellow-500 text-black border-yellow-300 animate-pulse'
-                          : 'bg-[#101018] text-gray-400 border-gray-800 hover:text-yellow-400'
+                          : 'bg-[#101018] text-black font-extrabold border-gray-800 hover:text-[#123550] font-black'
                       }`}
                       title="Escuchar Ãºnicamente este canal en los audÃ­fonos (SOLO)"
                     >
@@ -218,8 +218,8 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                     onClick={() => onToggleMute(ch.id)}
                     className={`w-full py-1 text-[10px] font-bold rounded flex items-center justify-center gap-1 border transition-colors ${
                       ch.muted
-                        ? 'bg-red-600 text-white border-red-400'
-                        : 'bg-[#12121c] text-emerald-400 border-gray-800 hover:text-white'
+                        ? 'bg-red-600 text-black font-extrabold border-red-400'
+                        : 'bg-[#12121c] text-emerald-400 border-gray-800 hover:text-black font-extrabold'
                     }`}
                   >
                     {ch.muted ? (

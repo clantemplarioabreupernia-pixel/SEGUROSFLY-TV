@@ -130,7 +130,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                   'width=1920,height=1080,menubar=no,toolbar=no,location=no,status=no,resizable=yes'
                 );
               }}
-              className="bg-purple-800 hover:bg-yellow-500 text-white px-1.5 py-0.5 rounded text-[8.5px] font-black flex items-center gap-1 border border-yellow-500 shadow transition-all"
+              className="bg-purple-800 hover:bg-yellow-500 text-black font-extrabold px-1.5 py-0.5 rounded text-[8.5px] font-black flex items-center gap-1 border border-yellow-500 shadow transition-all"
               title="Ventana limpia 100% 16:9 para OBS Studio"
             >
               <ExternalLink className="w-2.5 h-2.5" />
@@ -142,7 +142,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                 onClick={() => onSelectAudioMonitorSource('pgm')}
                 className={`px-1.5 py-0.5 rounded text-[8.5px] font-black flex items-center gap-1 transition-all border ${
                   audioMonitorSource === 'pgm' && isAudioUnmuted
-                    ? 'bg-red-600 text-white border-red-300 shadow-[0_0_8px_rgba(239,68,68,0.8)]'
+                    ? 'bg-red-600 text-black font-extrabold border-red-300 shadow-[0_0_8px_rgba(239,68,68,0.8)]'
                     : 'bg-red-950/60 text-red-300 border-red-800 hover:bg-red-800'
                 }`}
                 title="Escuchar audio de la señal al aire"
@@ -152,7 +152,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
               </button>
             )}
 
-            <span className="bg-red-600 text-white font-black text-[8.5px] px-1.5 py-0.5 rounded animate-pulse">
+            <span className="bg-red-600 text-black font-extrabold font-black text-[8.5px] px-1.5 py-0.5 rounded animate-pulse">
               ON AIR
             </span>
           </div>
@@ -212,8 +212,8 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
               </button>
             )}
 
-            <span className="text-gray-400 text-[8.5px] uppercase font-bold bg-[#141422] px-1.5 py-0.5 rounded border border-gray-800">
-              CANAL: <strong className="text-white">{pvwSourceId.toUpperCase()}</strong>
+            <span className="text-black font-extrabold text-[8.5px] uppercase font-bold bg-[#141422] px-1.5 py-0.5 rounded border border-gray-800">
+              CANAL: <strong className="text-black font-extrabold">{pvwSourceId.toUpperCase()}</strong>
             </span>
           </div>
         </div>
@@ -234,7 +234,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
         <div className="flex items-center gap-2">
           <button
             onClick={onExecuteCut}
-            className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-black py-1.5 px-3 rounded-lg text-[11px] flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(239,68,68,0.5)] border border-red-400 transition-all active:scale-95 uppercase tracking-wider"
+            className="w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-black font-extrabold font-black py-1.5 px-3 rounded-lg text-[11px] flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(239,68,68,0.5)] border border-red-400 transition-all active:scale-95 uppercase tracking-wider"
             title="Conmutar Preview directamente a Programa (Corte Directo)"
           >
             <Scissors className="w-3.5 h-3.5" />

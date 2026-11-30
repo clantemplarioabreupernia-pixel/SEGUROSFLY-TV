@@ -40,9 +40,9 @@ export const SEGUROSFLYLogo: React.FC<SEGUROSFLYLogoProps> = ({
               SEGUROSFLY TV
             </span>
           </div>
-          <span className={`font-mono font-bold tracking-widest text-yellow-400 ${selected.sub}`}>
+          <span className={`font-mono font-bold tracking-widest text-[#123550] font-black ${selected.sub}`}>
             ASISTENCIA AL VIAJERO +190 PAISES</span>
-          <span className="text-[8px] text-yellow-400/80 font-mono tracking-normal">
+          <span className="text-[8px] text-[#123550] font-black/80 font-mono tracking-normal">
             UNA PRODUCCIÓN DEL GRUPO FAMILIAR FLY GROUP CORP</span>
         </div>
       )}

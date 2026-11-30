@@ -488,7 +488,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 bg-black text-white font-sans flex flex-col justify-between overflow-hidden select-none z-50">
+    <div className="fixed inset-0 bg-black text-black font-extrabold font-sans flex flex-col justify-between overflow-hidden select-none z-50">
       {/* 1. TALLY BORDER GLOW (Red when On-Air in PC Program, Green when in Preview) */}
       <div
         className={`absolute inset-0 pointer-events-none transition-all duration-300 z-30 border-[6px] ${
@@ -526,9 +526,9 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         {/* Camera Permission or Blocked State Overlay */}
         {cameraPermissionError && (
           <div className="absolute inset-0 bg-black/95 z-20 flex flex-col items-center justify-center p-6 text-center">
-            <AlertTriangle className="w-12 h-12 text-amber-400 mb-3 animate-bounce" />
-            <h3 className="text-white font-bold text-base uppercase mb-2">Acceso a Cámara y Micrófono Requerido</h3>
-            <p className="text-xs text-gray-300 leading-relaxed mb-4 max-w-sm">
+            <AlertTriangle className="w-12 h-12 text-[#123550] font-black mb-3 animate-bounce" />
+            <h3 className="text-black font-extrabold font-bold text-base uppercase mb-2">Acceso a Cámara y Micrófono Requerido</h3>
+            <p className="text-xs text-black font-extrabold leading-relaxed mb-4 max-w-sm">
               {cameraPermissionError}
             </p>
             <button
@@ -542,9 +542,9 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         )}
 
         {isVideoDisabled && !cameraPermissionError && (
-          <div className="absolute inset-0 bg-gray-950/95 flex flex-col items-center justify-center gap-3">
+          <div className="absolute inset-0 bg-white/95 flex flex-col items-center justify-center gap-3">
             <VideoOff className="w-12 h-12 text-gray-500" />
-            <span className="text-gray-400 text-xs font-bold uppercase tracking-wider">
+            <span className="text-black font-extrabold text-xs font-bold uppercase tracking-wider">
               VIDEO PAUSADO (SOLO AUDIO ACTIVO)
             </span>
           </div>
@@ -560,7 +560,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         {pocketLowerThird.enabled && (
           <div className="absolute bottom-28 left-2 right-2 z-20 pointer-events-none animate-fadeIn">
             <div className="bg-gradient-to-r from-black/95 via-purple-950/90 to-black/95 border-l-4 border-amber-400 p-2.5 rounded-xl shadow-2xl backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-amber-400 font-bold text-[10px] uppercase">
+              <div className="flex items-center gap-1.5 text-[#123550] font-black font-bold text-[10px] uppercase">
                 <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
                 <span>{pocketLowerThird.location || 'SEGUROSFLY TV EN VIVO'}</span>
                 {pocketLowerThird.priceTag && (
@@ -569,11 +569,11 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                   </span>
                 )}
               </div>
-              <div className="font-black text-sm text-white leading-tight uppercase mt-0.5">
+              <div className="font-black text-sm text-black font-extrabold leading-tight uppercase mt-0.5">
                 {pocketLowerThird.title}
               </div>
               {pocketLowerThird.subtitle && (
-                <div className="text-[11px] text-gray-300 font-medium leading-tight mt-0.5">
+                <div className="text-[11px] text-black font-extrabold font-medium leading-tight mt-0.5">
                   {pocketLowerThird.subtitle}
                 </div>
               )}
@@ -586,14 +586,14 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
       <header className="relative z-40 bg-gradient-to-b from-black/95 via-black/80 to-transparent p-2.5 pt-safe flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           {/* Function Mode Selector */}
-          <div className="flex items-center bg-gray-900/90 p-1 rounded-xl border border-gray-700 shadow-xl">
+          <div className="flex items-center bg-white/90 p-1 rounded-xl border border-gray-700 shadow-xl">
             <button
               type="button"
               onClick={() => setMobileMode('reporter')}
               className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 ${
                 mobileMode === 'reporter'
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg shadow-emerald-600/50'
-                  : 'text-gray-400 hover:text-white'
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-black font-extrabold shadow-lg shadow-emerald-600/50'
+                  : 'text-black font-extrabold hover:text-black font-extrabold'
               }`}
             >
               <Radio className="w-3.5 h-3.5" />
@@ -605,8 +605,8 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
               onClick={() => setMobileMode('pocket_master')}
               className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 ${
                 mobileMode === 'pocket_master'
-                  ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-white shadow-lg shadow-amber-400/50'
-                  : 'text-gray-400 hover:text-white'
+                  ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-extrabold shadow-lg shadow-amber-400/50'
+                  : 'text-black font-extrabold hover:text-black font-extrabold'
               }`}
             >
               <Tv className="w-3.5 h-3.5" />
@@ -618,7 +618,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
           {onSwitchToStudio && (
             <button
               onClick={onSwitchToStudio}
-              className="bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs px-2.5 py-1.5 rounded-lg border border-gray-600 font-bold flex items-center gap-1"
+              className="bg-gray-800 hover:bg-gray-700 text-black font-extrabold text-xs px-2.5 py-1.5 rounded-lg border border-gray-600 font-bold flex items-center gap-1"
             >
               <span>ðŸ–¥ï¸ PC MÁSTER</span>
             </button>
@@ -630,7 +630,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
           <div className="flex items-center gap-2">
             {connectionStatus === 'connected' ? (
               tallyState === 'pgm' ? (
-                <span className="bg-red-600 text-white px-2 py-0.5 rounded font-black text-[10px] animate-pulse flex items-center gap-1 shadow-[0_0_10px_rgba(239,68,68,0.8)]">
+                <span className="bg-red-600 text-black font-extrabold px-2 py-0.5 rounded font-black text-[10px] animate-pulse flex items-center gap-1 shadow-[0_0_10px_rgba(239,68,68,0.8)]">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
                   ðŸ”´ AL AIRE EN PC
                 </span>
@@ -643,7 +643,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
             ) : (
               <button
                 onClick={handleReconnect}
-                className="bg-amber-600 hover:bg-amber-500 text-white px-2 py-0.5 rounded text-[10px] font-bold animate-pulse flex items-center gap-1"
+                className="bg-amber-600 hover:bg-amber-500 text-black font-extrabold px-2 py-0.5 rounded text-[10px] font-bold animate-pulse flex items-center gap-1"
               >
                 <RefreshCw className="w-2.5 h-2.5 animate-spin" />
                 CONECTANDO A PC...
@@ -652,14 +652,14 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
             <button
               onClick={() => setIsEditingRoom(!isEditingRoom)}
-              className="text-yellow-400 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded text-[10px] font-bold"
+              className="text-[#123550] font-black bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded text-[10px] font-bold"
             >
               PIN: {currentRoomId}
             </button>
           </div>
 
           <div className="flex items-center gap-1.5">
-            <span className={`text-[10px] font-bold ${masterOnline ? 'text-emerald-400' : 'text-amber-400'}`}>
+            <span className={`text-[10px] font-bold ${masterOnline ? 'text-emerald-400' : 'text-[#123550] font-black'}`}>
               {masterOnline ? 'PC MÁSTER LISTA' : 'BUSCANDO PC...'}
             </span>
           </div>
@@ -667,13 +667,13 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
         {/* Room PIN Edit Bar */}
         {isEditingRoom && (
-          <form onSubmit={handleApplyNewRoom} className="bg-gray-900/95 border border-yellow-400 p-2 rounded-xl flex gap-2">
+          <form onSubmit={handleApplyNewRoom} className="bg-white/95 border border-yellow-400 p-2 rounded-xl flex gap-2">
             <input
               type="text"
               value={tempRoomInput}
               onChange={(e) => setTempRoomInput(e.target.value)}
               placeholder="CÃ³digo PIN (ej: SEGUROSFLY-tv-central)"
-              className="flex-1 bg-black border border-gray-700 text-yellow-400 text-xs p-1.5 rounded outline-none font-mono"
+              className="flex-1 bg-black border border-gray-700 text-[#123550] font-black text-xs p-1.5 rounded outline-none font-mono"
             />
             <button
               type="submit"
@@ -710,18 +710,18 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center bg-gray-900/90 text-center p-1">
-              <Tv className="w-4 h-4 text-yellow-400 mb-1 animate-pulse" />
-              <span className="text-[8px] text-gray-400 font-mono">ESPERANDO RETORNO PC</span>
+            <div className="w-full h-full flex flex-col items-center justify-center bg-white/90 text-center p-1">
+              <Tv className="w-4 h-4 text-[#123550] font-black mb-1 animate-pulse" />
+              <span className="text-[8px] text-black font-extrabold font-mono">ESPERANDO RETORNO PC</span>
             </div>
           )}
-          <div className="absolute top-1 left-1 bg-yellow-400 text-white font-black text-[8px] px-1 py-0.5 rounded flex items-center gap-1">
+          <div className="absolute top-1 left-1 bg-yellow-400 text-black font-extrabold font-black text-[8px] px-1 py-0.5 rounded flex items-center gap-1">
             <Tv className="w-2.5 h-2.5" />
             <span>RETORNO PC</span>
           </div>
           <button
             onClick={() => setReturnAudioMuted(!returnAudioMuted)}
-            className="absolute bottom-1 right-1 bg-black/80 text-white p-1 rounded-full hover:bg-yellow-400"
+            className="absolute bottom-1 right-1 bg-black/80 text-black font-extrabold p-1 rounded-full hover:bg-yellow-400"
           >
             {returnAudioMuted ? <VolumeX className="w-3 h-3 text-red-400" /> : <Volume2 className="w-3 h-3 text-emerald-400" />}
           </button>
@@ -735,7 +735,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         {/* CASO 1: CONTROLES DEL MÓVIL ENLAZADO A PC (CAM 2 REPORTERO DE CALLE)       */}
         {/* ========================================================================= */}
         {mobileMode === 'reporter' && (
-          <div className="flex flex-col gap-2 bg-gray-950/90 border border-emerald-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
+          <div className="flex flex-col gap-2 bg-white/90 border border-emerald-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
             {/* Audio VU Bar & Zócalo info */}
             <div className="flex items-center justify-between gap-3 bg-black/70 p-2 rounded-xl border border-gray-800">
               <div className="flex-1 flex items-center gap-2">
@@ -743,13 +743,13 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                   onClick={handleToggleAudioMute}
                   className={`p-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${
                     isAudioMuted
-                      ? 'bg-red-600 text-white'
+                      ? 'bg-red-600 text-black font-extrabold'
                       : 'bg-emerald-950 text-emerald-400 border border-emerald-800'
                   }`}
                 >
                   {isAudioMuted ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
                 </button>
-                <div className="flex-1 bg-gray-900 h-3 rounded-full overflow-hidden border border-gray-700 flex p-0.5">
+                <div className="flex-1 bg-white h-3 rounded-full overflow-hidden border border-gray-700 flex p-0.5">
                   <div
                     className={`h-full rounded-full transition-all duration-75 ${
                       audioLevel > 80
@@ -761,14 +761,14 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                     style={{ width: `${isAudioMuted ? 0 : audioLevel}%` }}
                   />
                 </div>
-                <span className="text-[10px] text-gray-400 w-8 text-right font-mono">
+                <span className="text-[10px] text-black font-extrabold w-8 text-right font-mono">
                   {isAudioMuted ? 'MUTE' : `${audioLevel}%`}
                 </span>
               </div>
 
               <button
                 onClick={() => setIsEditingMeta(!isEditingMeta)}
-                className="p-1.5 bg-gray-800 hover:bg-gray-700 text-yellow-400 rounded-lg text-xs font-bold flex items-center gap-1 border border-gray-700"
+                className="p-1.5 bg-gray-800 hover:bg-gray-700 text-[#123550] font-black rounded-lg text-xs font-bold flex items-center gap-1 border border-gray-700"
               >
                 <Sliders className="w-4 h-4" />
                 <span className="text-[10px]">NOMBRE</span>
@@ -794,14 +794,14 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                   value={reporterName}
                   onChange={(e) => setReporterName(e.target.value)}
                   placeholder="Nombre del reportero"
-                  className="bg-black border border-gray-700 text-white text-xs p-2 rounded outline-none"
+                  className="bg-black border border-gray-700 text-black font-extrabold text-xs p-2 rounded outline-none"
                 />
                 <input
                   type="text"
                   value={reporterLocation}
                   onChange={(e) => setReporterLocation(e.target.value)}
                   placeholder="Ubicación (ej: Cuenca - Parque CalderÃ³n)"
-                  className="bg-black border border-gray-700 text-white text-xs p-2 rounded outline-none"
+                  className="bg-black border border-gray-700 text-black font-extrabold text-xs p-2 rounded outline-none"
                 />
                 <button
                   type="submit"
@@ -830,7 +830,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                     },
                   });
                 }}
-                className="py-2.5 px-2 bg-gradient-to-r from-red-600 to-amber-400 hover:from-red-500 hover:to-amber-400 text-white rounded-xl text-xs font-black flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(239,68,68,0.6)] active:scale-95 transition-all uppercase"
+                className="py-2.5 px-2 bg-gradient-to-r from-red-600 to-amber-400 hover:from-red-500 hover:to-amber-400 text-black font-extrabold rounded-xl text-xs font-black flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(239,68,68,0.6)] active:scale-95 transition-all uppercase"
               >
                 <Radio className="w-4 h-4 animate-ping" />
                 <span>PONERME AL AIRE EN PC</span>
@@ -852,7 +852,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
             <div className="flex items-center justify-around gap-2 pt-1">
               <button
                 onClick={handleToggleFacingMode}
-                className="flex flex-col items-center gap-1 p-2 rounded-xl bg-gray-900 border border-gray-700 text-yellow-400 active:scale-95 transition-transform flex-1"
+                className="flex flex-col items-center gap-1 p-2 rounded-xl bg-white border border-gray-700 text-[#123550] font-black active:scale-95 transition-transform flex-1"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span className="text-[9px] font-bold uppercase">GIRAR</span>
@@ -864,7 +864,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                   className={`flex flex-col items-center gap-1 p-2 rounded-xl border active:scale-95 transition-all flex-1 ${
                     isTorchOn
                       ? 'bg-yellow-400 text-black border-yellow-300 font-black'
-                      : 'bg-gray-900 border-gray-700 text-yellow-400'
+                      : 'bg-white border-gray-700 text-[#123550] font-black'
                   }`}
                 >
                   <Zap className="w-4 h-4" />
@@ -876,8 +876,8 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 onClick={handleToggleVideoDisable}
                 className={`flex flex-col items-center gap-1 p-2 rounded-xl border active:scale-95 transition-all flex-1 ${
                   isVideoDisabled
-                    ? 'bg-red-600 text-white border-red-400'
-                    : 'bg-gray-900 border-gray-700 text-emerald-400'
+                    ? 'bg-red-600 text-black font-extrabold border-red-400'
+                    : 'bg-white border-gray-700 text-emerald-400'
                 }`}
               >
                 {isVideoDisabled ? <VideoOff className="w-4 h-4" /> : <Video className="w-4 h-4" />}
@@ -888,8 +888,8 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 onClick={() => setShowReturnPip(!showReturnPip)}
                 className={`flex flex-col items-center gap-1 p-2 rounded-xl border active:scale-95 transition-all flex-1 ${
                   showReturnPip
-                    ? 'bg-cyan-950 text-yellow-400 border-yellow-400'
-                    : 'bg-gray-900 border-gray-700 text-gray-400'
+                    ? 'bg-cyan-950 text-[#123550] font-black border-yellow-400'
+                    : 'bg-white border-gray-700 text-black font-extrabold'
                 }`}
               >
                 <Tv className="w-4 h-4" />
@@ -903,15 +903,15 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         {/* CASO 2: CONTROLES DEL MÁSTER DE BOLSILLO (CONSOLA AUTÃ“NOMA)                */}
         {/* ========================================================================= */}
         {mobileMode === 'pocket_master' && (
-          <div className="flex flex-col gap-2 bg-gray-950/90 border border-yellow-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
+          <div className="flex flex-col gap-2 bg-white/90 border border-yellow-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
             <div className="grid grid-cols-4 gap-1">
               <button
                 type="button"
                 onClick={() => setPocketActiveSource('live_cam')}
                 className={`py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-1 transition-all ${
                   pocketActiveSource === 'live_cam'
-                    ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.9)] animate-pulse'
-                    : 'bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-800'
+                    ? 'bg-red-600 text-black font-extrabold shadow-[0_0_15px_rgba(239,68,68,0.9)] animate-pulse'
+                    : 'bg-white hover:bg-gray-800 text-black font-extrabold border border-gray-800'
                 }`}
               >
                 <Camera className="w-4 h-4" />
@@ -923,8 +923,8 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 onClick={() => setPocketActiveSource('programming')}
                 className={`py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-1 transition-all ${
                   pocketActiveSource === 'programming'
-                    ? 'bg-yellow-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.9)]'
-                    : 'bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-800'
+                    ? 'bg-yellow-500 text-black font-extrabold shadow-[0_0_15px_rgba(168,85,247,0.9)]'
+                    : 'bg-white hover:bg-gray-800 text-black font-extrabold border border-gray-800'
                 }`}
               >
                 <Film className="w-4 h-4" />
@@ -950,7 +950,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 className={`py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-1 transition-all ${
                   pocketActiveSource === 'commercial'
                     ? 'bg-amber-500 text-black font-black shadow-[0_0_15px_rgba(245,158,11,0.9)]'
-                    : 'bg-gray-900 hover:bg-gray-800 text-yellow-400 border border-yellow-500/30'
+                    : 'bg-white hover:bg-gray-800 text-[#123550] font-black border border-yellow-500/30'
                 }`}
               >
                 <ShoppingBag className="w-4 h-4" />
@@ -965,8 +965,8 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 }}
                 className={`py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-1 transition-all ${
                   pocketActiveSource === 'pc_studio'
-                    ? 'bg-yellow-400 text-white shadow-[0_0_15px_rgba(6,182,212,0.9)]'
-                    : 'bg-gray-900 hover:bg-gray-800 text-yellow-400 border border-gray-800'
+                    ? 'bg-yellow-400 text-black font-extrabold shadow-[0_0_15px_rgba(6,182,212,0.9)]'
+                    : 'bg-white hover:bg-gray-800 text-[#123550] font-black border border-gray-800'
                 }`}
               >
                 <Tv className="w-4 h-4" />

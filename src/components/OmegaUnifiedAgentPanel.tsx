@@ -575,7 +575,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             title="Presiona para hablar con FLY-BOT y SEGUROSFLY"
           >
             {isListening ? (
-              <Mic className="w-5 h-5 text-white animate-bounce" />
+              <Mic className="w-5 h-5 text-black font-extrabold animate-bounce" />
             ) : (
               <Sparkles className="w-5 h-5 text-cyan-200" />
             )}
@@ -592,14 +592,14 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-sm sm:text-base font-black tracking-wider text-white uppercase">
-                PANEL DE AUTOMATIZACIÓN FLY <span className="text-yellow-400">// CUADRO DE MANDO</span>
+              <span className="text-sm sm:text-base font-black tracking-wider text-black font-extrabold uppercase">
+                PANEL DE AUTOMATIZACIÓN FLY <span className="text-[#123550] font-black">// CUADRO DE MANDO</span>
               </span>
-              <span className="bg-cyan-950/80 border border-yellow-400/40 text-yellow-400 text-[10px] px-2 py-0.5 rounded font-mono font-black tracking-widest uppercase">
+              <span className="bg-cyan-950/80 border border-yellow-400/40 text-[#123550] font-black text-[10px] px-2 py-0.5 rounded font-mono font-black tracking-widest uppercase">
                 AUTARQUÍA TOTAL
               </span>
             </div>
-            <p className="text-[11px] text-gray-400">
+            <p className="text-[11px] text-black font-extrabold">
               Orquestador de Tráfico de Emisión, Control por Voz & Diagnóstico L2 de Hardware
             </p>
           </div>
@@ -607,9 +607,9 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
         {/* L2 Physical HUD Metrics */}
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-          <div className="bg-[#0b1022] border border-[#1e294b] px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-yellow-400">
-            <Cpu className="w-3.5 h-3.5 text-yellow-400" />
-            <span>SELLO: <strong className="text-white">{l2Status.pufHardware}</strong></span>
+          <div className="bg-[#0b1022] border border-[#1e294b] px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-[#123550] font-black">
+            <Cpu className="w-3.5 h-3.5 text-[#123550] font-black" />
+            <span>SELLO: <strong className="text-black font-extrabold">{l2Status.pufHardware}</strong></span>
           </div>
 
           <div className="bg-[#0b1022] border border-[#1e294b] px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-emerald-400">
@@ -619,7 +619,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
           <div className="bg-[#0b1022] border border-purple-800/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-purple-300">
             <ShieldCheck className="w-3.5 h-3.5 text-yellow-500" />
-            <span>ESTADO: <strong className="text-white">{l2Status.status}</strong></span>
+            <span>ESTADO: <strong className="text-black font-extrabold">{l2Status.status}</strong></span>
           </div>
         </div>
       </div>
@@ -632,11 +632,11 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             onClick={() => setActiveTab('SEGUROSFLY1')}
             className={`px-3 py-2 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all ${
               activeTab === 'SEGUROSFLY1'
-                ? 'bg-gradient-to-r from-yellow-400 to-blue-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]'
-                : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                ? 'bg-gradient-to-r from-yellow-400 to-blue-600 text-black font-extrabold shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                : 'text-black font-extrabold hover:text-black font-extrabold hover:bg-gray-800/50'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-yellow-400" />
+            <Sparkles className="w-4 h-4 text-[#123550] font-black" />
             <span>1. SEGUROSFLY & FLY-BOT (VOZ Y CONTROL)</span>
           </button>
 
@@ -645,11 +645,11 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             onClick={() => setActiveTab('architect')}
             className={`px-3 py-2 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all ${
               activeTab === 'architect'
-                ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow-[0_0_15px_rgba(245,158,11,0.4)]'
-                : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                ? 'bg-gradient-to-r from-amber-600 to-orange-600 text-black font-extrabold shadow-[0_0_15px_rgba(245,158,11,0.4)]'
+                : 'text-black font-extrabold hover:text-black font-extrabold hover:bg-gray-800/50'
             }`}
           >
-            <Layers className="w-4 h-4 text-amber-300" />
+            <Layers className="w-4 h-4 text-[#123550] font-black" />
             <span>2. EL ARQUITECTO (INGESTA RÁPIDA & PARRILLA)</span>
           </button>
 
@@ -658,8 +658,8 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             onClick={() => setActiveTab('l2')}
             className={`px-3 py-2 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all ${
               activeTab === 'l2'
-                ? 'bg-gradient-to-r from-yellow-500 to-indigo-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)]'
-                : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
+                ? 'bg-gradient-to-r from-yellow-500 to-indigo-600 text-black font-extrabold shadow-[0_0_15px_rgba(168,85,247,0.4)]'
+                : 'text-black font-extrabold hover:text-black font-extrabold hover:bg-gray-800/50'
             }`}
           >
             <ShieldCheck className="w-4 h-4 text-purple-300" />
@@ -698,18 +698,18 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
           {/* Left Column: Quick TV Command Chips */}
           <div className="lg:col-span-4 bg-[#080d1d] border border-[#1a2548] p-3 rounded-xl flex flex-col gap-2">
-            <span className="text-[11px] font-mono uppercase text-yellow-400 font-bold flex items-center gap-1.5">
+            <span className="text-[11px] font-mono uppercase text-[#123550] font-black font-bold flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5" />
               Órdenes Rápidas al Máster
             </span>
-            <p className="text-[11px] text-gray-400">
+            <p className="text-[11px] text-black font-extrabold">
               Haz clic o pídele por voz a FLY-BOT cualquiera de estas acciones:
             </p>
 
             <div className="grid grid-cols-1 gap-1.5 mt-1">
               <button
                 onClick={() => handleUserSubmitMessage('Pasa a la Cámara 1 del Estudio Central')}
-                className="w-full text-left bg-[#101830] hover:bg-blue-900/40 border border-blue-800/40 hover:border-blue-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-blue-900/40 border border-blue-800/40 hover:border-blue-400 p-2 rounded-lg text-xs font-semibold text-black font-extrabold hover:text-black font-extrabold transition-all flex items-center justify-between"
               >
                 <span>🎙️ï¸ Poner Cámara 1 (Estudio Central)</span>
                 <span className="text-[10px] text-blue-400 font-mono">PGM CAM1</span>
@@ -717,7 +717,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
               <button
                 onClick={() => handleUserSubmitMessage('Sintoniza la señal de Google Developers & Gemini')}
-                className="w-full text-left bg-[#101830] hover:bg-emerald-900/40 border border-emerald-800/40 hover:border-emerald-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-emerald-900/40 border border-emerald-800/40 hover:border-emerald-400 p-2 rounded-lg text-xs font-semibold text-black font-extrabold hover:text-black font-extrabold transition-all flex items-center justify-between"
               >
                 <span>⚡ Poner Google Developers & Gemini</span>
                 <span className="text-[10px] text-emerald-400 font-mono">CRÓNICAS IA</span>
@@ -725,23 +725,23 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
               <button
                 onClick={() => handleUserSubmitMessage('Sintoniza la señal de NASA TV o Artemis')}
-                className="w-full text-left bg-[#101830] hover:bg-amber-900/40 border border-amber-800/40 hover:border-amber-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-amber-900/40 border border-amber-800/40 hover:border-amber-400 p-2 rounded-lg text-xs font-semibold text-black font-extrabold hover:text-black font-extrabold transition-all flex items-center justify-between"
               >
                 <span>🚀 Sintonizar NASA TV (Dominio PÃºblico)</span>
-                <span className="text-[10px] text-amber-400 font-mono">NASA TV</span>
+                <span className="text-[10px] text-[#123550] font-black font-mono">NASA TV</span>
               </button>
 
               <button
                 onClick={() => handleUserSubmitMessage('Aplica el zócalo de Crónicas de la IA')}
-                className="w-full text-left bg-[#101830] hover:bg-cyan-900/40 border border-cyan-800/40 hover:border-yellow-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-cyan-900/40 border border-cyan-800/40 hover:border-yellow-400 p-2 rounded-lg text-xs font-semibold text-black font-extrabold hover:text-black font-extrabold transition-all flex items-center justify-between"
               >
                 <span>ðŸ·ï¸ Activar Zócalo: Crónicas de la IA</span>
-                <span className="text-[10px] text-yellow-400 font-mono">ZÓCALO IA</span>
+                <span className="text-[10px] text-[#123550] font-black font-mono">ZÓCALO IA</span>
               </button>
 
               <button
                 onClick={() => handleUserSubmitMessage('Aplica el zócalo de Periodismo de Datos y Fact-Checking')}
-                className="w-full text-left bg-[#101830] hover:bg-purple-900/40 border border-purple-800/40 hover:border-yellow-500 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-purple-900/40 border border-purple-800/40 hover:border-yellow-500 p-2 rounded-lg text-xs font-semibold text-black font-extrabold hover:text-black font-extrabold transition-all flex items-center justify-between"
               >
                 <span>📊 Activar Zócalo: Fact-Checking & GNI</span>
                 <span className="text-[10px] text-yellow-500 font-mono">GNI / TRENDS</span>
@@ -749,7 +749,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
               <button
                 onClick={() => handleUserSubmitMessage('Lanza un spot de 30 segundos')}
-                className="w-full text-left bg-[#101830] hover:bg-rose-900/40 border border-rose-800/40 hover:border-rose-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-rose-900/40 border border-rose-800/40 hover:border-rose-400 p-2 rounded-lg text-xs font-semibold text-black font-extrabold hover:text-black font-extrabold transition-all flex items-center justify-between"
               >
                 <span>📢 Disparar Pausa / Spot (30s)</span>
                 <span className="text-[10px] text-rose-400 font-mono">SPOT 30S</span>
@@ -766,7 +766,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                   key={msg.id}
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
-                  <div className="flex items-center gap-1.5 text-[10px] text-gray-400 font-mono mb-0.5">
+                  <div className="flex items-center gap-1.5 text-[10px] text-black font-extrabold font-mono mb-0.5">
                     <span>{msg.sender === 'user' ? 'OPERADOR' : 'SEGUROSFLY & FLY-BOT'}</span>
                     <span>• {msg.time}</span>
                   </div>
@@ -774,7 +774,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                   <div
                     className={`max-w-[85%] p-3 rounded-xl text-xs sm:text-sm leading-relaxed ${
                       msg.sender === 'user'
-                        ? 'bg-blue-600 text-white rounded-br-none shadow-md'
+                        ? 'bg-blue-600 text-black font-extrabold rounded-br-none shadow-md'
                         : 'bg-[#121b36] border border-[#24335e] text-gray-100 rounded-bl-none shadow-lg'
                     }`}
                   >
@@ -782,8 +782,8 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
                     {/* Action Execution Pill */}
                     {msg.actionApplied && (
-                      <div className="mt-2 pt-2 border-t border-cyan-800/40 flex items-center gap-1.5 text-xs text-yellow-400 font-mono font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-yellow-400" />
+                      <div className="mt-2 pt-2 border-t border-cyan-800/40 flex items-center gap-1.5 text-xs text-[#123550] font-black font-mono font-bold">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#123550] font-black" />
                         <span>ACCIÓN EJECUTADA: {msg.actionApplied}</span>
                       </div>
                     )}
@@ -792,8 +792,8 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
               ))}
 
               {isAiLoading && (
-                <div className="flex items-center gap-2 text-xs text-yellow-400 font-mono p-2 bg-[#121b36] rounded-lg max-w-[200px] animate-pulse">
-                  <Sparkles className="w-4 h-4 text-yellow-400 animate-spin" />
+                <div className="flex items-center gap-2 text-xs text-[#123550] font-black font-mono p-2 bg-[#121b36] rounded-lg max-w-[200px] animate-pulse">
+                  <Sparkles className="w-4 h-4 text-[#123550] font-black animate-spin" />
                   <span>Procesando orden...</span>
                 </div>
               )}
@@ -811,8 +811,8 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                 onClick={handleToggleListening}
                 className={`p-2.5 rounded-lg transition-all ${
                   isListening
-                    ? 'bg-red-600 text-white animate-pulse shadow-[0_0_15px_rgba(239,68,68,0.6)]'
-                    : 'bg-[#15203f] hover:bg-yellow-400 text-yellow-400 hover:text-white'
+                    ? 'bg-red-600 text-black font-extrabold animate-pulse shadow-[0_0_15px_rgba(239,68,68,0.6)]'
+                    : 'bg-[#15203f] hover:bg-yellow-400 text-[#123550] font-black hover:text-black font-extrabold'
                 }`}
                 title={isListening ? 'Detener escucha' : 'Hablar por micrÃ³fono'}
               >
@@ -830,7 +830,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                   }
                 }}
                 placeholder="Escribe o habla: 'Pasa a cámara móvil', 'Lanza comercial 30s', '¿QuÃ© sigue?'..."
-                className="flex-1 bg-[#101830] border border-[#1e2d54] text-white text-xs sm:text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-yellow-400 font-sans"
+                className="flex-1 bg-[#101830] border border-[#1e2d54] text-black font-extrabold text-xs sm:text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-yellow-400 font-sans"
               />
 
               <button
@@ -854,13 +854,13 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
           <div className="bg-[#080d1d] border border-[#1a2548] p-3 rounded-xl flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-amber-400" />
-                <span className="text-gray-300">HORA DE INICIO:</span>
+                <Clock className="w-4 h-4 text-[#123550] font-black" />
+                <span className="text-black font-extrabold">HORA DE INICIO:</span>
                 <input
                   type="time"
                   value={startTime}
                   onChange={(e) => setStartTime(e.target.value)}
-                  className="bg-[#121c38] border border-amber-500/40 text-amber-300 font-bold px-2 py-1 rounded text-xs"
+                  className="bg-[#121c38] border border-amber-500/40 text-[#123550] font-black font-bold px-2 py-1 rounded text-xs"
                 />
               </div>
 
@@ -871,14 +871,14 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                   onChange={(e) => setInsertCommercials(e.target.checked)}
                   className="accent-amber-500 rounded"
                 />
-                <span className="text-gray-200">Auto-Insertar Spot Comercial ({commercialDurationSec}s)</span>
+                <span className="text-black font-extrabold">Auto-Insertar Spot Comercial ({commercialDurationSec}s)</span>
               </label>
 
               {insertCommercials && (
                 <select
                   value={commercialDurationSec}
                   onChange={(e) => setCommercialDurationSec(Number(e.target.value))}
-                  className="bg-[#121c38] border border-[#1e2d54] text-white px-2 py-1 rounded text-xs"
+                  className="bg-[#121c38] border border-[#1e2d54] text-black font-extrabold px-2 py-1 rounded text-xs"
                 >
                   <option value={15}>15 segundos</option>
                   <option value={30}>30 segundos</option>
@@ -890,7 +890,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => setIsBulkPasteOpen(!isBulkPasteOpen)}
-                className="bg-[#15203f] hover:bg-amber-700 text-amber-300 hover:text-white px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5"
+                className="bg-[#15203f] hover:bg-amber-700 text-[#123550] font-black hover:text-black font-extrabold px-3 py-1.5 rounded-lg text-xs font-bold font-mono transition-all flex items-center gap-1.5"
               >
                 <FileVideo className="w-3.5 h-3.5" />
                 <span>PEGAR LISTA DE TEXTO (BULK)</span>
@@ -909,21 +909,21 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
           {/* Bulk Paste Box (Collapsible) */}
           {isBulkPasteOpen && (
             <div className="bg-[#0b1022] border-2 border-amber-500/40 p-3 rounded-xl space-y-2">
-              <div className="flex items-center justify-between text-xs text-amber-300 font-mono font-bold">
+              <div className="flex items-center justify-between text-xs text-[#123550] font-black font-mono font-bold">
                 <span>FORMATO: TÃTULO | DURACIÓN_MINUTOS | PATROCINADOR | URL_VIDEO</span>
-                <span className="text-gray-400">Pega un video por lÃ­nea</span>
+                <span className="text-black font-extrabold">Pega un video por lÃ­nea</span>
               </div>
               <textarea
                 value={bulkText}
                 onChange={(e) => setBulkText(e.target.value)}
                 placeholder={`NOTICIERO MATINAL | 60 | Alcaldía Cuenca | https://.../noticias.mp4\nDICK TRACY CAP. 1 | 30 | Cine Club | https://.../dick.mp4\nREALITY SHOPPING MODA | 45 | Boutique SEGUROSFLY | https://.../moda.mp4`}
                 rows={4}
-                className="w-full bg-[#060a16] border border-[#1e2d54] text-white text-xs font-mono p-2.5 rounded-lg focus:outline-none focus:border-amber-500"
+                className="w-full bg-[#060a16] border border-[#1e2d54] text-black font-extrabold text-xs font-mono p-2.5 rounded-lg focus:outline-none focus:border-amber-500"
               />
               <div className="flex justify-end gap-2">
                 <button
                   onClick={() => setIsBulkPasteOpen(false)}
-                  className="px-3 py-1 bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs rounded"
+                  className="px-3 py-1 bg-gray-800 hover:bg-gray-700 text-black font-extrabold text-xs rounded"
                 >
                   Cancelar
                 </button>
@@ -941,7 +941,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
           <div className="bg-[#080d1d] border border-[#1a2548] rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs font-mono">
-                <thead className="bg-[#0f1730] text-gray-400 border-b border-[#1c2a50]">
+                <thead className="bg-[#0f1730] text-black font-extrabold border-b border-[#1c2a50]">
                   <tr>
                     <th className="p-2.5">ORDEN</th>
                     <th className="p-2.5">HORA CALCULADA</th>
@@ -957,9 +957,9 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                     const calcItem = calculatedItems[idx];
                     return (
                       <tr key={video.id} className="hover:bg-[#0e162f] transition-colors">
-                        <td className="p-2.5 font-bold text-gray-400">#{idx + 1}</td>
+                        <td className="p-2.5 font-bold text-black font-extrabold">#{idx + 1}</td>
                         <td className="p-2.5">
-                          <span className="bg-amber-950/80 border border-amber-600/40 text-amber-300 font-black px-2 py-0.5 rounded text-xs">
+                          <span className="bg-amber-950/80 border border-amber-600/40 text-[#123550] font-black font-black px-2 py-0.5 rounded text-xs">
                             {calcItem?.time || '--:--'}
                           </span>
                         </td>
@@ -972,7 +972,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                               copy[idx].title = e.target.value;
                               setBatchVideos(copy);
                             }}
-                            className="w-full bg-[#121c38] border border-[#1e2d54] text-white px-2 py-1 rounded text-xs font-sans focus:outline-none focus:border-amber-500"
+                            className="w-full bg-[#121c38] border border-[#1e2d54] text-black font-extrabold px-2 py-1 rounded text-xs font-sans focus:outline-none focus:border-amber-500"
                           />
                         </td>
                         <td className="p-2.5">
@@ -986,7 +986,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                               copy[idx].durationMinutes = parseInt(e.target.value) || 30;
                               setBatchVideos(copy);
                             }}
-                            className="w-16 bg-[#121c38] border border-[#1e2d54] text-amber-300 font-bold px-2 py-1 rounded text-xs text-center focus:outline-none"
+                            className="w-16 bg-[#121c38] border border-[#1e2d54] text-[#123550] font-black font-bold px-2 py-1 rounded text-xs text-center focus:outline-none"
                           />
                         </td>
                         <td className="p-2.5">
@@ -998,7 +998,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                               copy[idx].sponsor = e.target.value;
                               setBatchVideos(copy);
                             }}
-                            className="w-full bg-[#121c38] border border-[#1e2d54] text-gray-300 px-2 py-1 rounded text-xs font-sans focus:outline-none"
+                            className="w-full bg-[#121c38] border border-[#1e2d54] text-black font-extrabold px-2 py-1 rounded text-xs font-sans focus:outline-none"
                           />
                         </td>
                         <td className="p-2.5 text-center">
@@ -1006,7 +1006,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                             <button
                               onClick={() => moveVideoItem(idx, 'up')}
                               disabled={idx === 0}
-                              className="p-1 bg-[#15203f] hover:bg-amber-600 disabled:opacity-30 text-white rounded"
+                              className="p-1 bg-[#15203f] hover:bg-amber-600 disabled:opacity-30 text-black font-extrabold rounded"
                               title="Subir bloque"
                             >
                               <ArrowUp className="w-3 h-3" />
@@ -1014,7 +1014,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                             <button
                               onClick={() => moveVideoItem(idx, 'down')}
                               disabled={idx === batchVideos.length - 1}
-                              className="p-1 bg-[#15203f] hover:bg-amber-600 disabled:opacity-30 text-white rounded"
+                              className="p-1 bg-[#15203f] hover:bg-amber-600 disabled:opacity-30 text-black font-extrabold rounded"
                               title="Bajar bloque"
                             >
                               <ArrowDown className="w-3 h-3" />
@@ -1041,10 +1041,10 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
           {/* Action Buttons: Apply to Master */}
           <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0b1024] p-3.5 rounded-xl border-2 border-amber-500/30">
             <div>
-              <strong className="text-sm text-white font-bold block">
+              <strong className="text-sm text-black font-extrabold font-bold block">
                 ⚡ SECUENCIA CALCULADA: {calculatedItems.length} BLOQUES CONTINUOS
               </strong>
-              <span className="text-xs text-gray-400">
+              <span className="text-xs text-black font-extrabold">
                 Horarios recalculados en cascada desde las {startTime} hasta{' '}
                 {calculatedItems[calculatedItems.length - 1]?.time || '23:59'}
               </span>
@@ -1061,7 +1061,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
               <button
                 onClick={() => handleApplyToMasterSchedule(true)}
-                className="bg-gradient-to-r from-yellow-400 to-blue-600 hover:from-yellow-400 hover:to-blue-500 text-white font-black px-4 py-2 rounded-lg text-xs font-mono uppercase shadow-lg flex items-center gap-2 transition-all"
+                className="bg-gradient-to-r from-yellow-400 to-blue-600 hover:from-yellow-400 hover:to-blue-500 text-black font-extrabold font-black px-4 py-2 rounded-lg text-xs font-mono uppercase shadow-lg flex items-center gap-2 transition-all"
               >
                 <Copy className="w-4 h-4" />
                 <span>REPLICAR A LOS 15 DÍAS</span>
@@ -1078,19 +1078,19 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
         <div className="space-y-3 font-mono text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="bg-[#080d1d] border border-yellow-500/30 p-3 rounded-xl">
-              <span className="text-[10px] text-gray-400 block mb-1">RAÃZ DE CONFIANZA PUF</span>
+              <span className="text-[10px] text-black font-extrabold block mb-1">RAÃZ DE CONFIANZA PUF</span>
               <strong className="text-purple-300 text-base">{l2Status.pufHardware}</strong>
               <span className="text-[10px] text-emerald-400 block mt-1">âœ“ Paridad de silicio inmutable</span>
             </div>
 
             <div className="bg-[#080d1d] border border-yellow-400/30 p-3 rounded-xl">
-              <span className="text-[10px] text-gray-400 block mb-1">LATENCIA DE CONDUCCIÃ“N</span>
-              <strong className="text-yellow-400 text-base">{l2Status.latencyUs} Microsegundos</strong>
-              <span className="text-[10px] text-yellow-400 block mt-1">Umbral crÃ­tico: &lt; 380 µs</span>
+              <span className="text-[10px] text-black font-extrabold block mb-1">LATENCIA DE CONDUCCIÃ“N</span>
+              <strong className="text-[#123550] font-black text-base">{l2Status.latencyUs} Microsegundos</strong>
+              <span className="text-[10px] text-[#123550] font-black block mt-1">Umbral crÃ­tico: &lt; 380 µs</span>
             </div>
 
             <div className="bg-[#080d1d] border border-emerald-600/30 p-3 rounded-xl">
-              <span className="text-[10px] text-gray-400 block mb-1">RENDER DETERMINISTA</span>
+              <span className="text-[10px] text-black font-extrabold block mb-1">RENDER DETERMINISTA</span>
               <strong className="text-emerald-300 text-base">60.0 FPS CONTINUOS</strong>
               <span className="text-[10px] text-emerald-400 block mt-1">16.667 ms por fotograma</span>
             </div>
@@ -1098,12 +1098,12 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
           <div className="bg-[#080d1d] border border-[#1a2548] p-3.5 rounded-xl space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-gray-300 font-bold">ESTADO DE INTEGRIDAD DE NÃšCLEO:</span>
+              <span className="text-black font-extrabold font-bold">ESTADO DE INTEGRIDAD DE NÃšCLEO:</span>
               <span className="bg-purple-950 text-purple-300 border border-yellow-500/40 px-2.5 py-0.5 rounded font-black">
                 {l2Status.status}
               </span>
             </div>
-            <p className="text-[11px] text-gray-400 leading-relaxed font-sans">
+            <p className="text-[11px] text-black font-extrabold leading-relaxed font-sans">
               La arquitectura opera sobre arrays tipados planos en memoria (Float32Array) y Web Audio API sin
               interrupciones del recolector de basura (GC-Proof). Los zócalos de Live Reality Shopping, el T-Bar Switcher
               y el enlace WebRTC móvil estÃ¡n anclados a la raÃ­z criptogrÃ¡fica de SegurosFly TV.

@@ -144,8 +144,8 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
       {/* HEADER WITH MASTER SAVE / RESTORE BUTTONS */}
       <div className="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-gray-900 gap-3">
         <div className="flex items-center gap-2">
-          <Type className="w-5 h-5 text-yellow-400 animate-pulse" />
-          <h2 className="text-white font-black text-sm uppercase tracking-widest">
+          <Type className="w-5 h-5 text-[#123550] font-black animate-pulse" />
+          <h2 className="text-black font-extrabold font-black text-sm uppercase tracking-widest">
             GENERADOR DE CARACTERES Y CINTA LED (ZÓCALOS Y PUBLICIDAD)
           </h2>
         </div>
@@ -161,7 +161,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
 
           <button
             onClick={handleRestoreSavedConfig}
-            className="bg-[#121626] hover:bg-[#1c233c] text-yellow-400 hover:text-white border border-cyan-700/60 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow transition-all"
+            className="bg-[#121626] hover:bg-[#1c233c] text-[#123550] font-black hover:text-black font-extrabold border border-cyan-700/60 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow transition-all"
             title="Cargar la Ãºltima configuraciÃ³n guardada de zócalos y cintillo"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
 
           <button
             onClick={handleSaveFullConfig}
-            className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-300 px-4 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all active:scale-95"
+            className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-black font-extrabold border border-emerald-300 px-4 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all active:scale-95"
             title="Guardar permanente la configuraciÃ³n actual en el navegador"
           >
             <Save className="w-4 h-4" />
@@ -201,7 +201,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   className={`px-2.5 py-1 rounded text-[10px] font-bold border transition-all ${
                     lowerThird.maskHeight !== 'compact'
                       ? 'bg-[#002b4d] text-[#FACC15] border-[#FACC15] shadow-[0_0_10px_rgba(0,210,255,0.4)]'
-                      : 'bg-[#081224] text-gray-400 border-gray-700'
+                      : 'bg-[#081224] text-black font-extrabold border-gray-700'
                   }`}
                   title="Activar cobertura alta de 116px para tapar al 100% los cintillos de otros canales retransmitidos"
                 >
@@ -214,8 +214,8 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   }
                   className={`px-3 py-1 rounded text-xs font-bold border transition-all flex items-center gap-1 ${
                     lowerThird.enabled
-                      ? 'bg-emerald-600 text-white border-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.6)]'
-                      : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white'
+                      ? 'bg-emerald-600 text-black font-extrabold border-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.6)]'
+                      : 'bg-[#12121c] text-black font-extrabold border-gray-800 hover:text-black font-extrabold'
                   }`}
                 >
                   {lowerThird.enabled ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -227,7 +227,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
             {/* Inputs */}
             <div className="space-y-3 my-2 text-xs">
               <div>
-                <label className="text-yellow-400 text-[11px] block mb-1">
+                <label className="text-[#123550] font-black text-[11px] block mb-1">
                   Ubicación / Badge Superior:
                 </label>
                 <input
@@ -237,12 +237,12 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     onUpdateLowerThird({ ...lowerThird, location: e.target.value })
                   }
                   placeholder="EJ: SANTA ISABEL — LA UNIÃ“N"
-                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-white p-2 rounded outline-none"
+                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-black font-extrabold p-2 rounded outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-yellow-400 text-[11px] block mb-1">
+                <label className="text-[#123550] font-black text-[11px] block mb-1">
                   TÃ­tulo Principal / Nombre del Programa o Entrevistado:
                 </label>
                 <input
@@ -252,12 +252,12 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     onUpdateLowerThird({ ...lowerThird, title: e.target.value })
                   }
                   placeholder="EJ: ABG. CARLOS PERNÃA / NOCHE DE CINE"
-                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-white p-2 rounded outline-none font-bold"
+                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-black font-extrabold p-2 rounded outline-none font-bold"
                 />
               </div>
 
               <div>
-                <label className="text-yellow-400 text-[11px] block mb-1">
+                <label className="text-[#123550] font-black text-[11px] block mb-1">
                   SubtÃ­tulo / Auspiciador o Descripción:
                 </label>
                 <input
@@ -307,7 +307,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
               {/* Direct Photo Upload */}
               <div className="p-2 bg-[#091024] rounded-lg border border-cyan-900/40">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] text-yellow-400 font-bold">
+                  <span className="text-[10px] text-[#123550] font-black font-bold">
                     ðŸ“¸ FOTO DE LA MERCANCÃA EN CINTA:
                   </span>
                   {lowerThird.imageUrl && (
@@ -321,7 +321,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   )}
                 </div>
                 <div className="flex gap-2 mt-1">
-                  <label className="bg-cyan-700 hover:bg-yellow-400 text-white px-2.5 py-1 rounded text-[10px] font-bold cursor-pointer flex items-center gap-1 shrink-0">
+                  <label className="bg-cyan-700 hover:bg-yellow-400 text-black font-extrabold px-2.5 py-1 rounded text-[10px] font-bold cursor-pointer flex items-center gap-1 shrink-0">
                     <Upload className="w-3 h-3" />
                     <span>Subir Foto</span>
                     <input
@@ -353,7 +353,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       onUpdateLowerThird({ ...lowerThird, imageUrl: e.target.value })
                     }
                     placeholder="O escribe URL de imagen..."
-                    className="flex-1 bg-[#050b17] border border-gray-800 text-white px-2 py-1 rounded text-[10px] outline-none"
+                    className="flex-1 bg-[#050b17] border border-gray-800 text-black font-extrabold px-2 py-1 rounded text-[10px] outline-none"
                   />
                 </div>
               </div>
@@ -368,10 +368,10 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveAsCustomPreset}
-                  className="text-[10px] bg-[#0c1f3d] hover:bg-[#143160] text-yellow-400 px-2 py-0.5 rounded border border-yellow-400/40 flex items-center gap-1 font-bold"
+                  className="text-[10px] bg-[#0c1f3d] hover:bg-[#143160] text-[#123550] font-black px-2 py-0.5 rounded border border-yellow-400/40 flex items-center gap-1 font-bold"
                   title="Guardar el texto actual como una nueva plantilla personalizada"
                 >
-                  <BookmarkPlus className="w-3 h-3 text-yellow-400" />
+                  <BookmarkPlus className="w-3 h-3 text-[#123550] font-black" />
                   <span>+ GUARDAR COMO PLANTILLA</span>
                 </button>
               </div>
@@ -379,7 +379,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
               {/* Custom User Presets */}
               {customPresets.length > 0 && (
                 <div className="mb-2 p-1.5 bg-[#070b16] rounded-lg border border-cyan-900/40">
-                  <span className="text-[9px] text-yellow-400 font-black block mb-1 uppercase tracking-wider">
+                  <span className="text-[9px] text-[#123550] font-black font-black block mb-1 uppercase tracking-wider">
                     MIS PLANTILLAS PERSONALIZADAS:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -440,7 +440,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       'SALA DE REDACCIÓN // INVESTIGACIÓN CIENTÃFICA'
                     )
                   }
-                  className="px-2 py-1 bg-[#151928] hover:bg-cyan-950 text-yellow-400 text-[10px] rounded border border-cyan-700/60 font-bold"
+                  className="px-2 py-1 bg-[#151928] hover:bg-cyan-950 text-[#123550] font-black text-[10px] rounded border border-cyan-700/60 font-bold"
                 >
                   📊 FACT-CHECKING & GOOGLE TRENDS
                 </button>
@@ -453,7 +453,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       'CABO CAÃ‘AVERAL — CENTRO KENNEDY'
                     )
                   }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-amber-900/60 text-amber-300 text-[10px] rounded border border-amber-900/50"
+                  className="px-2 py-1 bg-[#12121a] hover:bg-amber-900/60 text-[#123550] font-black text-[10px] rounded border border-amber-900/50"
                 >
                   🚀 NASA ARTEMIS (DOMINIO PÃšBLICO)
                 </button>
@@ -492,7 +492,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       'BIBLIOTECA DEL CONGRESO // ARCHIVO DE DOMINIO PÃšBLICO'
                     )
                   }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-yellow-900/60 text-yellow-200 text-[10px] rounded border border-yellow-800/50"
+                  className="px-2 py-1 bg-[#12121a] hover:bg-yellow-900/60 text-[#123550] font-black text-[10px] rounded border border-yellow-800/50"
                 >
                   ðŸ“œ LIBRARY OF CONGRESS
                 </button>
@@ -531,7 +531,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       'OBSERVATORIO ESPACIAL // ESA - NASA'
                     )
                   }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-cyan-900/60 text-yellow-400 text-[10px] rounded border border-cyan-900/50"
+                  className="px-2 py-1 bg-[#12121a] hover:bg-cyan-900/60 text-[#123550] font-black text-[10px] rounded border border-cyan-900/50"
                 >
                   ðŸ”­ JAMES WEBB JWST
                 </button>
@@ -584,8 +584,8 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
           <div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3 border-b border-gray-900 pb-2 gap-2">
               <div className="flex items-center gap-2">
-                <Radio className="w-4 h-4 text-yellow-400 animate-pulse" />
-                <span className="text-yellow-400 font-bold text-xs uppercase">
+                <Radio className="w-4 h-4 text-[#123550] font-black animate-pulse" />
+                <span className="text-[#123550] font-black font-bold text-xs uppercase">
                   CINTA TICKER INFERIOR
                 </span>
                 <span className="bg-emerald-950 text-emerald-400 border border-emerald-700 text-[10px] px-2 py-0.5 rounded font-mono font-bold flex items-center gap-1">
@@ -598,10 +598,10 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 type="button"
                 onClick={handleFetchLiveNews}
                 disabled={isLoadingNews}
-                className="bg-[#12121e] hover:bg-yellow-950/80 text-yellow-400 border border-yellow-800/60 px-2.5 py-1 text-[10px] font-bold rounded flex items-center gap-1 transition-colors"
+                className="bg-[#12121e] hover:bg-yellow-950/80 text-[#123550] font-black border border-yellow-800/60 px-2.5 py-1 text-[10px] font-bold rounded flex items-center gap-1 transition-colors"
                 title="Cargar titulares en vivo desde News API con VITE_NEWS_API_KEY"
               >
-                <Globe className="w-3 h-3 text-yellow-400" />
+                <Globe className="w-3 h-3 text-[#123550] font-black" />
                 <span>{isLoadingNews ? 'CARGANDO...' : 'ðŸ“¥ CARGAR ULTIMAS NOTICIAS EN VIVO'}</span>
               </button>
             </div>
@@ -614,7 +614,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     setNewTickerCat(e.target.value as any)
                   }
-                  className="bg-[#111118] border border-gray-800 text-yellow-400 text-xs p-2 rounded outline-none"
+                  className="bg-[#111118] border border-gray-800 text-[#123550] font-black text-xs p-2 rounded outline-none"
                 >
                   <option value="NOTICIA">NOTICIA</option>
                   <option value="PUBLICIDAD">PUBLICIDAD</option>
@@ -627,12 +627,12 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   placeholder="Escribe la noticia o aviso publicitario..."
                   value={newTickerText}
                   onChange={(e) => setNewTickerText(e.target.value)}
-                  className="flex-1 bg-[#111118] border border-gray-800 focus:border-[#0055ff] text-white p-2 text-xs rounded outline-none"
+                  className="flex-1 bg-[#111118] border border-gray-800 focus:border-[#0055ff] text-black font-extrabold p-2 text-xs rounded outline-none"
                 />
 
                 <button
                   type="submit"
-                  className="bg-[#0055ff] hover:bg-blue-500 text-white px-3 py-2 text-xs font-bold rounded flex items-center gap-1 shadow"
+                  className="bg-[#0055ff] hover:bg-blue-500 text-black font-extrabold px-3 py-2 text-xs font-bold rounded flex items-center gap-1 shadow"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -646,7 +646,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   key={`${item.id}-${idx}`}
                   className={`p-2 rounded border flex items-center justify-between gap-2 text-xs ${
                     item.active
-                      ? 'bg-[#0f101a] border-blue-900 text-white'
+                      ? 'bg-[#0f101a] border-blue-900 text-black font-extrabold'
                       : 'bg-[#08080c] border-gray-900 text-gray-600'
                   }`}
                 >
@@ -671,7 +671,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       className={`p-1 rounded ${
                         item.active
                           ? 'text-emerald-400 hover:text-emerald-300'
-                          : 'text-gray-600 hover:text-gray-300'
+                          : 'text-gray-600 hover:text-black font-extrabold'
                       }`}
                       title={item.active ? 'Pausar en cinta' : 'Activar en cinta'}
                     >

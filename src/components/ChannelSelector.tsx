@@ -70,13 +70,13 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
       {/* Top Header */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between pb-3 mb-3 border-b border-gray-900 gap-2">
         <div className="flex items-center gap-2">
-          <Tv className="w-5 h-5 text-amber-400 animate-pulse" />
+          <Tv className="w-5 h-5 text-[#123550] font-black animate-pulse" />
           <div>
-            <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
+            <h2 className="text-black font-extrabold font-black text-sm uppercase tracking-widest flex items-center gap-2">
               <span>REJILLA MAESTRA DE CANALES Y SEÑALES ABIERTAS (SEÑAL 3 EXT)</span>
             </h2>
-            <p className="text-[11px] text-gray-400">
-              Selecciona cualquier señal para cargarla en <strong className="text-amber-400">SEÑAL 3</strong>. Puedes enviarla a <strong>PREVIO (PVW)</strong> o <strong>DIRECTO AL AIRE (PGM)</strong>.
+            <p className="text-[11px] text-black font-extrabold">
+              Selecciona cualquier señal para cargarla en <strong className="text-[#123550] font-black">SEÑAL 3</strong>. Puedes enviarla a <strong>PREVIO (PVW)</strong> o <strong>DIRECTO AL AIRE (PGM)</strong>.
             </p>
           </div>
         </div>
@@ -119,14 +119,14 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
               className={`shrink-0 px-3 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1.5 ${
                 isSelected
                   ? 'bg-amber-500 text-black border-amber-400 font-black shadow-[0_0_15px_rgba(245,158,11,0.5)]'
-                  : 'bg-[#10101a] text-gray-300 border-gray-800 hover:border-gray-600 hover:text-white'
+                  : 'bg-[#10101a] text-black font-extrabold border-gray-800 hover:border-gray-600 hover:text-black font-extrabold'
               }`}
             >
               <span>{cat.icon}</span>
               <span className="whitespace-nowrap">{cat.label}</span>
               <span
                 className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                  isSelected ? 'bg-black/20 text-black font-extrabold' : 'bg-gray-900 text-gray-500'
+                  isSelected ? 'bg-black/20 text-black font-extrabold' : 'bg-white text-gray-500'
                 }`}
               >
                 {count}
@@ -143,12 +143,12 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Buscar canal: DW, Deportes, Himno, Novelas, Cine, RTVE..."
-          className="flex-1 bg-[#111118] border border-gray-800 focus:border-amber-500 text-white px-3 py-1.5 text-xs rounded-lg outline-none"
+          className="flex-1 bg-[#111118] border border-gray-800 focus:border-amber-500 text-black font-extrabold px-3 py-1.5 text-xs rounded-lg outline-none"
         />
         {selectedCategory !== 'TODOS' && (
           <button
             onClick={() => setSelectedCategory('TODOS')}
-            className="px-2.5 py-1.5 bg-gray-900 hover:bg-gray-800 text-gray-400 hover:text-white text-xs rounded-lg border border-gray-800"
+            className="px-2.5 py-1.5 bg-white hover:bg-gray-800 text-black font-extrabold hover:text-black font-extrabold text-xs rounded-lg border border-gray-800"
           >
             Ver Todos
           </button>
@@ -177,11 +177,11 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                       chan.category === 'NOTICIAS'
                         ? 'bg-blue-950 text-blue-300 border border-blue-800'
                         : chan.category === 'INSTITUCIONAL'
-                        ? 'bg-amber-950 text-amber-300 border border-amber-800'
+                        ? 'bg-amber-950 text-[#123550] font-black border border-amber-800'
                         : chan.category === 'CULTURA'
                         ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                         : chan.category === 'CIENCIA'
-                        ? 'bg-cyan-950 text-yellow-400 border border-cyan-800'
+                        ? 'bg-cyan-950 text-[#123550] font-black border border-cyan-800'
                         : 'bg-stone-900 text-stone-300 border border-stone-700'
                     }`}
                   >
@@ -202,12 +202,12 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                   )}
                 </div>
 
-                <h3 className="text-xs font-bold text-white leading-tight mb-1 truncate flex items-center gap-1.5">
-                  {isActive && <RadioTower className="w-3.5 h-3.5 text-amber-400 animate-pulse shrink-0" />}
+                <h3 className="text-xs font-bold text-black font-extrabold leading-tight mb-1 truncate flex items-center gap-1.5">
+                  {isActive && <RadioTower className="w-3.5 h-3.5 text-[#123550] font-black animate-pulse shrink-0" />}
                   <span>{chan.name}</span>
                 </h3>
 
-                <p className="text-[10px] text-gray-400 leading-normal line-clamp-2">
+                <p className="text-[10px] text-black font-extrabold leading-normal line-clamp-2">
                   {chan.description || 'Señal de televisiÃ³n continua de alta fidelidad.'}
                 </p>
               </div>
@@ -219,7 +219,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                       isActive ? 'bg-amber-400 animate-ping' : 'bg-gray-700'
                     }`}
                   ></span>
-                  <span className="text-[9px] text-gray-400 font-bold">
+                  <span className="text-[9px] text-black font-extrabold font-bold">
                     {isActive ? 'CH 3 ACTIVO' : 'DISPONIBLE'}
                   </span>
                 </div>
@@ -233,7 +233,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                     className={`px-2 py-1 text-[10px] font-bold rounded flex items-center gap-1 transition-all ${
                       isActive
                         ? 'bg-amber-500 text-black shadow'
-                        : 'bg-[#12121c] hover:bg-amber-600 hover:text-black text-amber-300 border border-amber-800/60'
+                        : 'bg-[#12121c] hover:bg-amber-600 hover:text-black text-[#123550] font-black border border-amber-800/60'
                     }`}
                     title="Cargar señal en Previas (PVW)"
                   >
@@ -246,10 +246,10 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                       e.stopPropagation();
                       onSelectChannel(chan, true);
                     }}
-                    className="px-2 py-1 text-[10px] font-bold rounded flex items-center gap-1 bg-red-950/80 hover:bg-red-600 text-red-300 hover:text-white border border-red-800 transition-all shadow"
+                    className="px-2 py-1 text-[10px] font-bold rounded flex items-center gap-1 bg-red-950/80 hover:bg-red-600 text-red-300 hover:text-black font-extrabold border border-red-800 transition-all shadow"
                     title="Poner inmediatamente en vivo en Salida de Programa (PGM)"
                   >
-                    <Flame className="w-2.5 h-2.5 text-red-400 group-hover:text-white" />
+                    <Flame className="w-2.5 h-2.5 text-red-400 group-hover:text-black font-extrabold" />
                     <span>AL AIRE</span>
                   </button>
                 </div>
@@ -266,20 +266,20 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
           className="mt-4 p-4 bg-[#050508] border border-amber-500/50 rounded-xl text-left font-mono shadow-[0_0_20px_rgba(245,158,11,0.2)]"
         >
           <div className="flex items-center justify-between mb-2">
-            <h3 className="text-amber-400 font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
-              <Globe className="w-4 h-4 text-amber-400" />
+            <h3 className="text-[#123550] font-black font-bold text-xs uppercase tracking-wider flex items-center gap-1.5">
+              <Globe className="w-4 h-4 text-[#123550] font-black" />
               SINTONIZAR ENLACE PROPIO (.M3U8 / MP4)
             </h3>
-            <span className="text-[10px] text-gray-400">SegurosFly IPTV Engine</span>
+            <span className="text-[10px] text-black font-extrabold">SegurosFly IPTV Engine</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2 text-xs">
             <div>
-              <label className="text-[11px] text-gray-400 block mb-1">CategorÃ­a:</label>
+              <label className="text-[11px] text-black font-extrabold block mb-1">CategorÃ­a:</label>
               <select
                 value={customCategory}
                 onChange={(e) => setCustomCategory(e.target.value as any)}
-                className="w-full bg-[#111118] border border-gray-800 text-amber-400 p-2 rounded outline-none"
+                className="w-full bg-[#111118] border border-gray-800 text-[#123550] font-black p-2 rounded outline-none"
               >
                 <option value="NOTICIAS">NOTICIAS PÃšBLICAS</option>
                 <option value="INSTITUCIONAL">INSTITUCIONAL & PÃšBLICO</option>
@@ -289,31 +289,31 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
             </div>
 
             <div>
-              <label className="text-[11px] text-gray-400 block mb-1">Nombre del Canal:</label>
+              <label className="text-[11px] text-black font-extrabold block mb-1">Nombre del Canal:</label>
               <input
                 type="text"
                 placeholder="EJ: CANAL INSTITUCIONAL / SEÑAL PÃšBLICA"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full bg-[#111118] border border-gray-800 focus:border-amber-500 text-white p-2 rounded outline-none"
+                className="w-full bg-[#111118] border border-gray-800 focus:border-amber-500 text-black font-extrabold p-2 rounded outline-none"
               />
             </div>
 
             <div>
-              <label className="text-[11px] text-gray-400 block mb-1">URL (.m3u8 o .mp4):</label>
+              <label className="text-[11px] text-black font-extrabold block mb-1">URL (.m3u8 o .mp4):</label>
               <input
                 type="url"
                 placeholder="https://servidor.com/live/stream.m3u8"
                 value={customUrl}
                 onChange={(e) => setCustomUrl(e.target.value)}
-                className="w-full bg-[#111118] border border-gray-800 focus:border-amber-500 text-white p-2 rounded outline-none"
+                className="w-full bg-[#111118] border border-gray-800 focus:border-amber-500 text-black font-extrabold p-2 rounded outline-none"
               />
             </div>
           </div>
 
           {/* Quick presets for convenience */}
           <div className="flex flex-wrap items-center gap-1.5 my-2 pt-2 border-t border-gray-900 text-[10px]">
-            <span className="text-gray-400">Preconfigurados Seguros:</span>
+            <span className="text-black font-extrabold">Preconfigurados Seguros:</span>
             <button
               type="button"
               onClick={() => {
@@ -321,7 +321,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                 setCustomUrl('https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8');
                 setCustomCategory('NOTICIAS');
               }}
-              className="px-2 py-0.5 bg-gray-900 hover:bg-gray-800 text-yellow-400 rounded border border-gray-800"
+              className="px-2 py-0.5 bg-white hover:bg-gray-800 text-[#123550] font-black rounded border border-gray-800"
             >
               DW Noticias 24h
             </button>
@@ -332,7 +332,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                 setCustomUrl('https://static.france24.com/live/F24_ES_LO_HLS/live_tv.m3u8');
                 setCustomCategory('NOTICIAS');
               }}
-              className="px-2 py-0.5 bg-gray-900 hover:bg-gray-800 text-blue-300 rounded border border-gray-800"
+              className="px-2 py-0.5 bg-white hover:bg-gray-800 text-blue-300 rounded border border-gray-800"
             >
               France 24 EspaÃ±ol
             </button>
@@ -343,7 +343,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                 setCustomUrl('https://ntv1.akamaized.net/hls/live/2014075/NASA-TV-Public/master.m3u8');
                 setCustomCategory('INSTITUCIONAL');
               }}
-              className="px-2 py-0.5 bg-gray-900 hover:bg-gray-800 text-purple-300 rounded border border-gray-800"
+              className="px-2 py-0.5 bg-white hover:bg-gray-800 text-purple-300 rounded border border-gray-800"
             >
               NASA TV Oficial
             </button>
@@ -354,7 +354,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                 setCustomUrl('https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8');
                 setCustomCategory('INSTITUCIONAL');
               }}
-              className="px-2 py-0.5 bg-gray-900 hover:bg-gray-800 text-yellow-300 rounded border border-gray-800"
+              className="px-2 py-0.5 bg-white hover:bg-gray-800 text-[#123550] font-black rounded border border-gray-800"
             >
               Mux Test HD
             </button>
@@ -366,7 +366,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
             <button
               type="button"
               onClick={() => setShowAddModal(false)}
-              className="px-3 py-1.5 bg-gray-800 text-gray-300 text-xs rounded hover:bg-gray-700"
+              className="px-3 py-1.5 bg-gray-800 text-black font-extrabold text-xs rounded hover:bg-gray-700"
             >
               CANCELAR
             </button>

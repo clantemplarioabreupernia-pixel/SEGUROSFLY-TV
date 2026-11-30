@@ -299,11 +299,11 @@ export const CleanBroadcastPopoutView: React.FC = () => {
           className={`px-2.5 py-1 rounded text-xs font-bold flex items-center gap-1 border transition-all ${
             isAcousticOn
               ? 'bg-pink-950 text-pink-300 border-amber-400 shadow-[0_0_8px_rgba(236,72,153,0.4)]'
-              : 'bg-gray-900 text-gray-400 border-gray-700'
+              : 'bg-white text-black font-extrabold border-gray-700'
           }`}
           title={isAcousticOn ? 'Apagar sonido del logotipo animado' : 'Activar sonido del logotipo animado'}
         >
-          {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-amber-400" /> : <BellOff className="w-3.5 h-3.5 text-gray-500" />}
+          {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-[#123550] font-black" /> : <BellOff className="w-3.5 h-3.5 text-gray-500" />}
           <span>{isAcousticOn ? 'JINGLE ON' : 'JINGLE OFF'}</span>
         </button>
 
@@ -311,7 +311,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
         <button
           onClick={() => setShowBugLogo(!showBugLogo)}
           className={`px-2.5 py-1 rounded text-xs font-bold flex items-center gap-1 border transition-all ${
-            showBugLogo ? 'bg-cyan-950 text-yellow-400 border-yellow-400' : 'bg-gray-900 text-gray-400 border-gray-700'
+            showBugLogo ? 'bg-cyan-950 text-[#123550] font-black border-yellow-400' : 'bg-white text-black font-extrabold border-gray-700'
           }`}
           title="Ocultar o Mostrar Logo de Mosca Superior"
         >
@@ -323,7 +323,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
         <button
           onClick={() => setShowTicker(!showTicker)}
           className={`px-2.5 py-1 rounded text-xs font-bold flex items-center gap-1 border transition-all ${
-            showTicker ? 'bg-emerald-950 text-emerald-300 border-emerald-500' : 'bg-gray-900 text-gray-400 border-gray-700'
+            showTicker ? 'bg-emerald-950 text-emerald-300 border-emerald-500' : 'bg-white text-black font-extrabold border-gray-700'
           }`}
           title="Ocultar o Mostrar Cinta de Noticias Inferior"
         >
@@ -337,7 +337,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
           className={`px-2.5 py-1 rounded text-xs font-bold flex items-center gap-1 border transition-all ${
             showSafeAreas
               ? 'bg-amber-500 text-black border-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.6)]'
-              : 'bg-gray-900 text-gray-400 border-gray-700 hover:text-white'
+              : 'bg-white text-black font-extrabold border-gray-700 hover:text-black font-extrabold'
           }`}
           title="GuÃ­as de Zona Segura SMPTE (90% Action Safe / 80% Title Safe)"
         >
@@ -349,7 +349,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
         {!isRecording ? (
           <button
             onClick={startRecording}
-            className="bg-red-600 hover:bg-red-500 text-white font-bold text-xs px-2.5 py-1 rounded flex items-center gap-1 shadow-[0_0_10px_rgba(239,68,68,0.5)]"
+            className="bg-red-600 hover:bg-red-500 text-black font-extrabold font-bold text-xs px-2.5 py-1 rounded flex items-center gap-1 shadow-[0_0_10px_rgba(239,68,68,0.5)]"
           >
             <Disc className="w-3.5 h-3.5 animate-spin" />
             <span>GRABAR</span>
@@ -367,7 +367,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
         {/* Fullscreen Toggle */}
         <button
           onClick={toggleFullscreen}
-          className="bg-[#0b1c36] hover:bg-[#14325e] text-yellow-400 font-bold text-xs p-1.5 rounded border border-yellow-400/40"
+          className="bg-[#0b1c36] hover:bg-[#14325e] text-[#123550] font-black font-bold text-xs p-1.5 rounded border border-yellow-400/40"
           title="Pantalla Completa F11"
         >
           {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}

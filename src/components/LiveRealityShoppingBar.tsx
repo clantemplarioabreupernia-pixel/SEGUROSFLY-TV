@@ -293,16 +293,16 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
       <div className="flex flex-wrap items-center justify-between pb-3 mb-3 border-b border-pink-950/60 gap-2">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-pink-500 to-purple-600 flex items-center justify-center shadow-[0_0_15px_rgba(236,72,153,0.6)]">
-            <ShoppingBag className="w-4 h-4 text-white" />
+            <ShoppingBag className="w-4 h-4 text-black font-extrabold" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-1.5">
+              <h2 className="text-black font-extrabold font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-1.5">
                 <span className="text-pink-300">SEGUROSFLY BOUTIQUE // REALITY SHOW</span>
-                <span className="text-[10px] text-amber-300">âœ¨ LIVE SHOPPING CUENCA</span>
+                <span className="text-[10px] text-[#123550] font-black">âœ¨ LIVE SHOPPING CUENCA</span>
               </h2>
             </div>
-            <p className="text-gray-400 text-[10px]">
+            <p className="text-black font-extrabold text-[10px]">
               Venta de joyas, plan VIP con Salas Priority Passs, tiendas y mercancÃ­a en vivo con SEGUROSFLY PernÃ­a
             </p>
           </div>
@@ -313,7 +313,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           {/* WhatsApp Tag */}
           <div className="bg-[#120e24] border border-pink-500/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-xs">
             <Smartphone className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="text-gray-300 font-bold text-[10px]">WhatsApp:</span>
+            <span className="text-black font-extrabold font-bold text-[10px]">WhatsApp:</span>
             {isEditingWhatsapp ? (
               <input
                 type="text"
@@ -338,7 +338,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           <button
             type="button"
             onClick={() => directFileInputRef.current?.click()}
-            className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-3 py-1.5 rounded-lg text-[11px] flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.5)] border border-cyan-300 transition-all active:scale-95 uppercase"
+            className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-black font-extrabold font-black px-3 py-1.5 rounded-lg text-[11px] flex items-center gap-1.5 shadow-[0_0_15px_rgba(6,182,212,0.5)] border border-cyan-300 transition-all active:scale-95 uppercase"
             title="Seleccionar una foto de tu PC para crear la publicidad en la cinta de inmediato"
           >
             <Upload className="w-3.5 h-3.5" />
@@ -349,7 +349,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           <button
             type="button"
             onClick={handleOpenCreate}
-            className="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white font-black px-3 py-1.5 rounded-lg text-[11px] flex items-center gap-1.5 shadow-[0_0_15px_rgba(236,72,153,0.5)] border border-pink-400 transition-all active:scale-95 uppercase"
+            className="bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-black font-extrabold font-black px-3 py-1.5 rounded-lg text-[11px] flex items-center gap-1.5 shadow-[0_0_15px_rgba(236,72,153,0.5)] border border-pink-400 transition-all active:scale-95 uppercase"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>+ CREAR PUBLICIDAD</span>
@@ -365,15 +365,15 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
         className="w-full bg-[#0c102b]/60 hover:bg-[#12173d] border-2 border-dashed border-cyan-500/40 hover:border-cyan-400 rounded-xl p-2.5 mb-3 flex items-center justify-between cursor-pointer transition-all group"
       >
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-cyan-950/80 border border-cyan-500/60 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+          <div className="w-8 h-8 rounded-lg bg-cyan-950/80 border border-cyan-500/60 flex items-center justify-center text-[#123550] font-black group-hover:scale-110 transition-transform">
             <Upload className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-cyan-300 font-black text-xs uppercase flex items-center gap-1.5">
+            <span className="text-[#123550] font-black font-black text-xs uppercase flex items-center gap-1.5">
               <span>SUBIR FOTO DE MERCANCÃA (ANILLO, VESTIDO, PLATO, LOCAL)</span>
               <span className="bg-cyan-500/20 text-cyan-200 text-[9px] px-1.5 py-0.2 rounded border border-cyan-500/40">CREACIÃ“N INSTANTÃNEA</span>
             </span>
-            <p className="text-gray-400 text-[10px]">
+            <p className="text-black font-extrabold text-[10px]">
               Haz clic aquí para seleccionar una foto desde tu PC y se abrirÃ¡ de inmediato el editor para lanzarla a la cinta.
             </p>
           </div>
@@ -381,7 +381,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
 
         <button 
           type="button"
-          className="bg-cyan-600 group-hover:bg-cyan-500 text-white px-3 py-1 rounded-lg text-[10px] font-black uppercase flex items-center gap-1 shadow-[0_0_10px_rgba(6,182,212,0.4)]"
+          className="bg-cyan-600 group-hover:bg-cyan-500 text-black font-extrabold px-3 py-1 rounded-lg text-[10px] font-black uppercase flex items-center gap-1 shadow-[0_0_10px_rgba(6,182,212,0.4)]"
         >
           <FolderOpen className="w-3.5 h-3.5" />
           <span>BUSCAR EN MI PC</span>
@@ -400,8 +400,8 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               <Tag className="w-3.5 h-3.5 text-pink-400" />
               VITRINA DE PRENDAS, JOYAS Y LOCALES ({catalog.length} ANUNCIOS)
             </span>
-            <span className="text-[9.5px] text-gray-400">
-              Usa los <strong className="text-white">tres puntos (â‹®)</strong> para editar o eliminar
+            <span className="text-[9.5px] text-black font-extrabold">
+              Usa los <strong className="text-black font-extrabold">tres puntos (â‹®)</strong> para editar o eliminar
             </span>
           </div>
 
@@ -438,7 +438,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                           e.stopPropagation();
                           setOpenMenuId(isMenuOpen ? null : p.id);
                         }}
-                        className="p-1 text-gray-400 hover:text-white bg-[#12142e] hover:bg-pink-900/60 rounded-md border border-gray-700/60 transition-colors"
+                        className="p-1 text-black font-extrabold hover:text-black font-extrabold bg-[#12142e] hover:bg-pink-900/60 rounded-md border border-gray-700/60 transition-colors"
                         title="Opciones de producto / cartel"
                       >
                         <MoreVertical className="w-3.5 h-3.5" />
@@ -465,9 +465,9 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                           <button
                             type="button"
                             onClick={() => handleOpenEdit(p)}
-                            className="w-full text-left px-2.5 py-1.5 hover:bg-cyan-900/40 text-cyan-300 flex items-center gap-1.5 font-bold"
+                            className="w-full text-left px-2.5 py-1.5 hover:bg-cyan-900/40 text-[#123550] font-black flex items-center gap-1.5 font-bold"
                           >
-                            <Edit className="w-3 h-3 text-cyan-400" />
+                            <Edit className="w-3 h-3 text-[#123550] font-black" />
                             <span>Editar Publicidad</span>
                           </button>
 
@@ -477,9 +477,9 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                               handleSoldOut(p);
                               setOpenMenuId(null);
                             }}
-                            className="w-full text-left px-2.5 py-1.5 hover:bg-amber-900/40 text-amber-300 flex items-center gap-1.5 font-bold"
+                            className="w-full text-left px-2.5 py-1.5 hover:bg-amber-900/40 text-[#123550] font-black flex items-center gap-1.5 font-bold"
                           >
-                            <Flame className="w-3 h-3 text-amber-400" />
+                            <Flame className="w-3 h-3 text-[#123550] font-black" />
                             <span>Marcar Vendido</span>
                           </button>
 
@@ -516,14 +516,14 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     )}
 
                     <div className="flex-1 min-w-0">
-                      <h4 className="text-white font-bold text-[11px] leading-tight truncate mb-0.5">
+                      <h4 className="text-black font-extrabold font-bold text-[11px] leading-tight truncate mb-0.5">
                         {p.name}
                       </h4>
-                      <p className="text-gray-400 text-[9.5px] line-clamp-2 leading-tight mb-1">
+                      <p className="text-black font-extrabold text-[9.5px] line-clamp-2 leading-tight mb-1">
                         {p.description}
                       </p>
-                      <div className="flex items-center gap-1 text-[9px] text-amber-300 font-bold truncate">
-                        <MapPin className="w-2.5 h-2.5 text-amber-400 shrink-0" />
+                      <div className="flex items-center gap-1 text-[9px] text-[#123550] font-black font-bold truncate">
+                        <MapPin className="w-2.5 h-2.5 text-[#123550] font-black shrink-0" />
                         <span className="truncate">{p.storeLocation}</span>
                       </div>
                     </div>
@@ -536,7 +536,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                       onClick={() => handleLaunchProduct(p)}
                       className={`flex-1 py-1 px-1.5 rounded-lg font-black text-[9.5px] flex items-center justify-center gap-1 transition-all ${
                         isSelected
-                          ? 'bg-pink-500 text-white shadow-[0_0_10px_rgba(236,72,153,0.6)]'
+                          ? 'bg-pink-500 text-black font-extrabold shadow-[0_0_10px_rgba(236,72,153,0.6)]'
                           : 'bg-gradient-to-r from-pink-900 to-purple-900 hover:from-pink-800 hover:to-purple-800 text-pink-100'
                       }`}
                     >
@@ -563,11 +563,11 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
         <div className="bg-[#0b0c1e] p-3 rounded-xl border border-pink-950/60 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-pink-950/40 pb-1.5 mb-2">
-              <span className="text-[11px] font-bold text-amber-300 uppercase flex items-center gap-1.5">
-                <MessageCircle className="w-3.5 h-3.5 text-amber-400" />
+              <span className="text-[11px] font-bold text-[#123550] font-black uppercase flex items-center gap-1.5">
+                <MessageCircle className="w-3.5 h-3.5 text-[#123550] font-black" />
                 INTERACCIÓN REALITY & REDES
               </span>
-              <span className="text-[8.5px] text-gray-400">TIKTOK • INSTA • FB</span>
+              <span className="text-[8.5px] text-black font-extrabold">TIKTOK • INSTA • FB</span>
             </div>
 
             <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -583,7 +583,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     </span>
                     <span className="text-gray-500 text-[8px]">{c.network}</span>
                   </div>
-                  <p className="text-gray-200 text-[10px] mb-1 leading-snug">"{c.text}"</p>
+                  <p className="text-black font-extrabold text-[10px] mb-1 leading-snug">"{c.text}"</p>
                   <button
                     type="button"
                     onClick={() => handleProjectCommentOnAir(c)}
@@ -607,7 +607,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                 placeholder="Ej: ¡Saludando a Cuenca en vivo!"
                 value={customMsg}
                 onChange={(e) => setCustomMsg(e.target.value)}
-                className="flex-1 bg-[#121128] border border-pink-900/60 text-white px-2 py-1 text-[11px] rounded outline-none focus:border-pink-400"
+                className="flex-1 bg-[#121128] border border-pink-900/60 text-black font-extrabold px-2 py-1 text-[11px] rounded outline-none focus:border-pink-400"
               />
               <button
                 type="button"
@@ -617,7 +617,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     setCustomMsg('');
                   }
                 }}
-                className="bg-pink-600 hover:bg-pink-500 text-white px-2.5 py-1 text-xs font-black rounded flex items-center gap-1"
+                className="bg-pink-600 hover:bg-pink-500 text-black font-extrabold px-2.5 py-1 text-xs font-black rounded flex items-center gap-1"
               >
                 <Send className="w-3 h-3" />
               </button>
@@ -639,17 +639,17 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               <div className="flex items-center gap-2">
                 <Tag className="w-5 h-5 text-pink-400" />
                 <div>
-                  <h3 className="text-white font-black text-sm uppercase">
+                  <h3 className="text-black font-extrabold font-black text-sm uppercase">
                     {editingProduct ? 'EDITAR PUBLICIDAD DE BANNER' : 'CREAR PUBLICIDAD / ANUNCIO PARA LA CINTA'}
                   </h3>
-                  <span className="text-[10px] text-cyan-300">
+                  <span className="text-[10px] text-[#123550] font-black">
                     AparecerÃ¡ con su foto, precio, WhatsApp y cÃ³digo QR en vivo
                   </span>
                 </div>
               </div>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-gray-400 hover:text-white p-1 rounded-lg bg-[#141830]"
+                className="text-black font-extrabold hover:text-black font-extrabold p-1 rounded-lg bg-[#141830]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -669,7 +669,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Ej: ANILLO DE ESMERALDA / VESTIDO DE GALA / COMBO ALMUERZO"
-                  className="w-full bg-[#12152b] border border-pink-900/60 focus:border-pink-400 text-white p-2 rounded-lg outline-none font-bold"
+                  className="w-full bg-[#12152b] border border-pink-900/60 focus:border-pink-400 text-black font-extrabold p-2 rounded-lg outline-none font-bold"
                 />
               </div>
 
@@ -696,7 +696,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                   <select
                     value={formData.badge}
                     onChange={(e) => setFormData({ ...formData, badge: e.target.value as any })}
-                    className="w-full bg-[#12152b] border border-pink-900/60 text-white p-2 rounded-lg outline-none"
+                    className="w-full bg-[#12152b] border border-pink-900/60 text-black font-extrabold p-2 rounded-lg outline-none"
                   >
                     <option value="EXCLUSIVO">ðŸ’Ž EXCLUSIVO</option>
                     <option value="OFERTA">ðŸ”¥ OFERTA</option>
@@ -708,7 +708,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
 
               {/* Image Upload or URL */}
               <div className="p-3 bg-[#0d122b] rounded-xl border border-cyan-700/50">
-                <label className="text-cyan-300 font-bold block mb-1.5 flex items-center justify-between">
+                <label className="text-[#123550] font-black font-bold block mb-1.5 flex items-center justify-between">
                   <span>ðŸ“¸ Foto de la MercancÃ­a (Subir desde PC o URL):</span>
                   {formData.imageUrl && <span className="text-emerald-400 text-[10px]">âœ“ Foto cargada</span>}
                 </label>
@@ -724,7 +724,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                   <button
                     type="button"
                     onClick={() => formFileInputRef.current?.click()}
-                    className="bg-cyan-600 hover:bg-cyan-500 text-white px-3.5 py-2 rounded-lg font-black flex items-center gap-1.5 shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]"
+                    className="bg-cyan-600 hover:bg-cyan-500 text-black font-extrabold px-3.5 py-2 rounded-lg font-black flex items-center gap-1.5 shrink-0 shadow-[0_0_10px_rgba(6,182,212,0.4)]"
                   >
                     <Upload className="w-4 h-4" />
                     <span>Subir desde mi PC</span>
@@ -735,7 +735,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     value={formData.imageUrl}
                     onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
                     placeholder="O pega el enlace https://..."
-                    className="flex-1 bg-[#12152b] border border-cyan-900/60 focus:border-cyan-400 text-white px-2 py-1.5 rounded-lg outline-none text-[11px]"
+                    className="flex-1 bg-[#12152b] border border-cyan-900/60 focus:border-cyan-400 text-black font-extrabold px-2 py-1.5 rounded-lg outline-none text-[11px]"
                   />
                 </div>
 
@@ -750,7 +750,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     />
                     <div>
                       <span className="text-emerald-300 font-bold text-xs block">Vista previa de la mercancÃ­a</span>
-                      <span className="text-[10px] text-gray-400">Esta imagen se mostrarÃ¡ enmarcada en alta definiciÃ³n en la cinta al aire.</span>
+                      <span className="text-[10px] text-black font-extrabold">Esta imagen se mostrarÃ¡ enmarcada en alta definiciÃ³n en la cinta al aire.</span>
                     </div>
                   </div>
                 )}
@@ -758,7 +758,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
 
               {/* Description */}
               <div>
-                <label className="text-gray-300 font-bold block mb-1">
+                <label className="text-black font-extrabold font-bold block mb-1">
                   Descripción Corta de la MercancÃ­a:
                 </label>
                 <input
@@ -766,14 +766,14 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Ej: JoyerÃ­a fina en oro con incrustaciones circonia // Tallas S, M, L"
-                  className="w-full bg-[#12152b] border border-gray-800 focus:border-pink-400 text-white p-2 rounded-lg outline-none"
+                  className="w-full bg-[#12152b] border border-gray-800 focus:border-pink-400 text-black font-extrabold p-2 rounded-lg outline-none"
                 />
               </div>
 
               {/* Location & WhatsApp */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-amber-300 font-bold block mb-1">
+                  <label className="text-[#123550] font-black font-bold block mb-1">
                     Ubicación / Local:
                   </label>
                   <input
@@ -781,7 +781,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     value={formData.storeLocation}
                     onChange={(e) => setFormData({ ...formData, storeLocation: e.target.value })}
                     placeholder="Ej: Cuenca - Calle Larga"
-                    className="w-full bg-[#12152b] border border-amber-900/60 focus:border-amber-400 text-white p-2 rounded-lg outline-none"
+                    className="w-full bg-[#12152b] border border-amber-900/60 focus:border-amber-400 text-black font-extrabold p-2 rounded-lg outline-none"
                   />
                 </div>
 
@@ -794,7 +794,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
                     placeholder="Ej: +593 99 999 9999"
-                    className="w-full bg-[#12152b] border border-emerald-900/60 focus:border-emerald-400 text-white p-2 rounded-lg outline-none"
+                    className="w-full bg-[#12152b] border border-emerald-900/60 focus:border-emerald-400 text-black font-extrabold p-2 rounded-lg outline-none"
                   />
                 </div>
               </div>
@@ -804,7 +804,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg font-bold"
+                  className="px-3 py-2 bg-gray-800 hover:bg-gray-700 text-black font-extrabold rounded-lg font-bold"
                 >
                   Cancelar
                 </button>
@@ -814,16 +814,16 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     type="submit"
                     className="px-3.5 py-2 bg-[#1b2344] hover:bg-[#253261] text-cyan-200 border border-cyan-500/60 rounded-lg font-bold flex items-center gap-1.5"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400" />
+                    <CheckCircle2 className="w-4 h-4 text-[#123550] font-black" />
                     <span>Guardar en Vitrina</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={(e) => handleSaveForm(e as any, true)}
-                    className="px-4 py-2 bg-gradient-to-r from-pink-600 via-purple-600 to-emerald-600 hover:from-pink-500 hover:to-emerald-500 text-white rounded-lg font-black flex items-center gap-1.5 shadow-[0_0_20px_rgba(236,72,153,0.6)] border border-pink-300 active:scale-95"
+                    className="px-4 py-2 bg-gradient-to-r from-pink-600 via-purple-600 to-emerald-600 hover:from-pink-500 hover:to-emerald-500 text-black font-extrabold rounded-lg font-black flex items-center gap-1.5 shadow-[0_0_20px_rgba(236,72,153,0.6)] border border-pink-300 active:scale-95"
                   >
-                    <Zap className="w-4 h-4 text-amber-300" />
+                    <Zap className="w-4 h-4 text-[#123550] font-black" />
                     <span>PUBLICAR DIRECTO AL AIRE EN CINTA</span>
                   </button>
                 </div>

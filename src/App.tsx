@@ -1505,7 +1505,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans flex flex-col pb-12 selection:bg-red-600 selection:text-white relative z-0">
+    <div className="min-h-screen bg-black text-black font-extrabold font-sans flex flex-col pb-12 selection:bg-red-600 selection:text-black font-extrabold relative z-0">
       <div className="absolute inset-0 z-[-1]">
         <SEGUROSFLYTvPC />
       </div>
@@ -1542,9 +1542,9 @@ export default function App() {
         {/* Global Audio Helper Banner if Muted */}
         {!isAudioUnmuted && (
         <div className="max-w-[1600px] mx-auto px-4 pt-2 flex justify-end">
-          <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#123550] border border-[#F8B133]/70 text-white text-xs shadow-md">
-            <span className="text-yellow-300 font-semibold">🔇 Audio silenciado por políticas del navegador:</span>
-            <span className="hidden sm:inline text-white/85">Haz clic para escuchar la previa y la emisión en vivo.</span>
+          <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#123550] border border-[#F8B133]/70 text-black font-extrabold text-xs shadow-md">
+            <span className="text-[#123550] font-black font-semibold">🔇 Audio silenciado por políticas del navegador:</span>
+            <span className="hidden sm:inline text-black font-extrabold/85">Haz clic para escuchar la previa y la emisión en vivo.</span>
             <button
               onClick={handleToggleAudioUnmute}
               className="px-3 py-1 rounded-full bg-[#F8B133] hover:bg-[#e5a12e] text-[#123550] font-extrabold text-[11px] uppercase tracking-wider transition cursor-pointer shadow-sm"
@@ -1820,14 +1820,14 @@ export default function App() {
         </div>
 
         {/* STATIC BROADCAST METADATA FOOTER */}
-        <footer className="mt-8 mb-4 pt-4 border-t border-slate-800 text-slate-400 font-mono text-[11px] flex flex-col sm:flex-row items-center justify-between gap-3 px-3">
+        <footer className="mt-8 mb-4 pt-4 border-t border-slate-800 text-black font-extrabold font-mono text-[11px] flex flex-col sm:flex-row items-center justify-between gap-3 px-3">
           <div className="flex items-center gap-2 text-left">
             <span className="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
             <span>
-              <strong className="text-white font-bold">SEGUROSFLY TV</strong> â€” ASISTENCIA AL VIAJERO +190 PAISES</span>
+              <strong className="text-black font-extrabold font-bold">SEGUROSFLY TV</strong> â€” ASISTENCIA AL VIAJERO +190 PAISES</span>
           </div>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
-            <span>CURADURÃA PERIODÃSTICA: <strong className="text-yellow-400">JAVIER ALBERTO ABREU & SEGUROSFLY PERNIA</strong></span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-black font-extrabold">
+            <span>CURADURÃA PERIODÃSTICA: <strong className="text-[#123550] font-black">JAVIER ALBERTO ABREU & SEGUROSFLY PERNIA</strong></span>
             <span>|</span>
             <span>PRODUCCIÃ“N: <strong className="text-purple-300">GRUPO FAMILIAR FLY GROUP CORP</strong></span>
             <span>|</span>

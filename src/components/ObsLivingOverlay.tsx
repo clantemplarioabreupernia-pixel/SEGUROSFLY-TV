@@ -109,7 +109,7 @@ export const ObsLivingOverlay: React.FC = () => {
   };
 
   return (
-    <div className="w-screen h-screen bg-black overflow-hidden relative font-mono text-white select-none">
+    <div className="w-screen h-screen bg-black overflow-hidden relative font-mono text-black font-extrabold select-none">
       
       {/* LAYER 1: BACKGROUND_CORE_TORSO (Scientific Video Viewport) */}
       <div className="absolute inset-0 z-0">
@@ -133,9 +133,9 @@ export const ObsLivingOverlay: React.FC = () => {
           <div className="bg-[#030817]/85 backdrop-blur-md border border-yellow-400/50 px-3.5 py-2 rounded-xl shadow-[0_0_25px_rgba(0,210,255,0.3)] flex items-center gap-3">
             <img src={SEGUROSFLYLogoUrl} alt="SEGUROSFLY TV Logo" className="w-9 h-9 rounded-lg border border-yellow-400/60 object-cover shadow-[0_0_10px_rgba(0,210,255,0.5)]" />
             <div>
-              <div className="text-xs font-black text-white tracking-widest flex items-center gap-2">
+              <div className="text-xs font-black text-black font-extrabold tracking-widest flex items-center gap-2">
                 <span>SEGUROSFLY TV 2.5</span>
-                <span className="text-[10px] px-1.5 py-0.2 bg-cyan-950 text-yellow-400 border border-cyan-700 rounded">CIENCIA 24/7</span>
+                <span className="text-[10px] px-1.5 py-0.2 bg-cyan-950 text-[#123550] font-black border border-cyan-700 rounded">CIENCIA 24/7</span>
               </div>
               <div className="text-[10px] text-cyan-200 font-bold">
                 NODO SEGUROSFLY // {currentChannel.name.substring(0, 42)}
@@ -153,19 +153,19 @@ export const ObsLivingOverlay: React.FC = () => {
         {/* Right: Live Orbital Telemetry HUD */}
         <div className="bg-[#030817]/85 backdrop-blur-md border border-yellow-400/40 p-2.5 rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.2)] text-[10px] flex items-center gap-4">
           <div className="flex flex-col">
-            <span className="text-gray-400 text-[8px] uppercase">ALTITUD ORBITAL</span>
-            <span className="text-yellow-400 font-bold">{telemetryValues.altitude} KM</span>
+            <span className="text-black font-extrabold text-[8px] uppercase">ALTITUD ORBITAL</span>
+            <span className="text-[#123550] font-black font-bold">{telemetryValues.altitude} KM</span>
           </div>
           <div className="flex flex-col border-l border-gray-800 pl-3">
-            <span className="text-gray-400 text-[8px] uppercase">VELOCIDAD</span>
-            <span className="text-amber-300 font-bold">{telemetryValues.velocity} KM/H</span>
+            <span className="text-black font-extrabold text-[8px] uppercase">VELOCIDAD</span>
+            <span className="text-[#123550] font-black font-bold">{telemetryValues.velocity} KM/H</span>
           </div>
           <div className="flex flex-col border-l border-gray-800 pl-3">
-            <span className="text-gray-400 text-[8px] uppercase">FLUJO SOLAR</span>
+            <span className="text-black font-extrabold text-[8px] uppercase">FLUJO SOLAR</span>
             <span className="text-emerald-300 font-bold">{telemetryValues.solarFlux} W/mÂ²</span>
           </div>
           <div className="flex flex-col border-l border-gray-800 pl-3">
-            <span className="text-gray-400 text-[8px] uppercase">EMISIÓN</span>
+            <span className="text-black font-extrabold text-[8px] uppercase">EMISIÓN</span>
             <span className="text-red-400 font-black flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
               1080P 60FPS
@@ -238,9 +238,9 @@ export const ObsLivingOverlay: React.FC = () => {
               initial={{ x: -60, opacity: 0, scale: 0.9 }}
               animate={{ x: 0, opacity: 1, scale: 1 }}
               exit={{ x: -60, opacity: 0, scale: 0.9 }}
-              className="self-start bg-red-600/95 backdrop-blur-md border-l-8 border-white text-white font-black text-xl px-6 py-2.5 rounded-r-xl shadow-[0_0_30px_rgba(255,0,0,0.7)] flex items-center gap-3 uppercase tracking-wider"
+              className="self-start bg-red-600/95 backdrop-blur-md border-l-8 border-white text-black font-extrabold font-black text-xl px-6 py-2.5 rounded-r-xl shadow-[0_0_30px_rgba(255,0,0,0.7)] flex items-center gap-3 uppercase tracking-wider"
             >
-              <AlertTriangle className="w-6 h-6 animate-pulse text-yellow-300" />
+              <AlertTriangle className="w-6 h-6 animate-pulse text-[#123550] font-black" />
               <span>{breakingNews}</span>
             </motion.div>
           )}
@@ -250,7 +250,7 @@ export const ObsLivingOverlay: React.FC = () => {
         <div className="w-full bg-[#030716]/90 backdrop-blur-lg border border-yellow-400/40 rounded-2xl overflow-hidden shadow-[0_0_35px_rgba(0,210,255,0.25)] flex relative">
           {/* Station Badge Header */}
           <div className="bg-gradient-to-r from-yellow-400 via-blue-600 to-yellow-500 px-6 py-3.5 flex items-center font-black text-lg tracking-wider uppercase shrink-0 shadow-[4px_0_15px_rgba(0,0,0,0.6)] z-10 gap-2">
-            <Radio className="w-5 h-5 text-white animate-pulse" />
+            <Radio className="w-5 h-5 text-black font-extrabold animate-pulse" />
             <span>SEGUROSFLY CIENCIA</span>
           </div>
 
@@ -269,14 +269,14 @@ export const ObsLivingOverlay: React.FC = () => {
       {/* DIRECTORS & OPERATORS TEST PANEL (Auto-hides in OBS unless mouse hovers) */}
       <div className="absolute top-4 right-4 z-50 flex flex-col gap-2 opacity-5 hover:opacity-100 transition-opacity duration-300 pointer-events-auto">
         <div className="bg-black/90 backdrop-blur-md border border-yellow-400/60 p-4 rounded-2xl shadow-2xl flex flex-col gap-2.5 w-64 text-xs font-mono">
-          <div className="text-yellow-400 uppercase tracking-widest font-black border-b border-yellow-400/40 pb-1.5 flex items-center justify-between">
+          <div className="text-[#123550] font-black uppercase tracking-widest font-black border-b border-yellow-400/40 pb-1.5 flex items-center justify-between">
             <span>OBS LIVING CONTROL</span>
-            <span className="text-[9px] px-1.5 py-0.2 bg-cyan-950 text-yellow-400 rounded">1080P</span>
+            <span className="text-[9px] px-1.5 py-0.2 bg-cyan-950 text-[#123550] font-black rounded">1080P</span>
           </div>
 
           {/* Source Feed Selector */}
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] text-gray-400">Canal CientÃ­fico Activo:</label>
+            <label className="text-[10px] text-black font-extrabold">Canal CientÃ­fico Activo:</label>
             <select 
               value={activeChannelIndex}
               onChange={(e) => setActiveChannelIndex(Number(e.target.value))}

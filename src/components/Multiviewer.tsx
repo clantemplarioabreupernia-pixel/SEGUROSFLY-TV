@@ -50,8 +50,8 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
       {/* Matrix Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 pb-2 border-b border-gray-800/80 gap-2 font-mono">
         <div className="flex items-center gap-2">
-          <Radio className="w-4 h-4 text-yellow-400 animate-pulse" />
-          <h3 className="text-yellow-400 font-bold text-xs sm:text-sm uppercase tracking-wider text-left">
+          <Radio className="w-4 h-4 text-[#123550] font-black animate-pulse" />
+          <h3 className="text-[#123550] font-black font-bold text-xs sm:text-sm uppercase tracking-wider text-left">
             CONSOLA DE FUENTES EN VIVO (4 CANALES)
           </h3>
         </div>
@@ -76,7 +76,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
           title="CAM 1 // ESTUDIO CENTRAL"
           subtitle="Estudio Ejecutivo en Vivo (Cámara & Audio)"
           description="Transmisión directa del presentador o asesor de SegurosFly en vivo."
-          icon={<Camera className="w-3.5 h-3.5 text-yellow-400" />}
+          icon={<Camera className="w-3.5 h-3.5 text-[#123550] font-black" />}
           isPgm={pgmSourceId === 'cam1'}
           isPvw={pvwSourceId === 'cam1'}
           onSelectPvw={() => onSelectPvw('cam1')}
@@ -93,7 +93,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
               ? '● TelÃ©fono transmitiendo cámara y micrÃ³fono en vivo por WebRTC (<50ms).'
               : 'Escanea el código QR con cualquier smartphone para transmitir en vivo sin instalar apps.'
           }
-          icon={<Smartphone className={`w-3.5 h-3.5 ${isPhoneConnected ? 'text-emerald-400 animate-pulse' : 'text-yellow-400'}`} />}
+          icon={<Smartphone className={`w-3.5 h-3.5 ${isPhoneConnected ? 'text-emerald-400 animate-pulse' : 'text-[#123550] font-black'}`} />}
           isPgm={pgmSourceId === 'cam2'}
           isPvw={pvwSourceId === 'cam2'}
           onSelectPvw={() => onSelectPvw('cam2')}
@@ -104,8 +104,8 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
               onClick={onOpenMobileModal}
               className={`mt-1 w-full border py-1 px-1.5 text-[9px] font-mono font-bold rounded transition-all flex items-center justify-center gap-1 shadow-sm ${
                 isPhoneConnected
-                  ? 'bg-emerald-950/90 hover:bg-emerald-600 border-emerald-500/60 text-emerald-200 hover:text-white'
-                  : 'bg-yellow-950/90 hover:bg-yellow-600 border-yellow-500/60 text-yellow-200 hover:text-white animate-pulse'
+                  ? 'bg-emerald-950/90 hover:bg-emerald-600 border-emerald-500/60 text-emerald-200 hover:text-black font-extrabold'
+                  : 'bg-yellow-950/90 hover:bg-yellow-600 border-yellow-500/60 text-[#123550] font-black hover:text-black font-extrabold animate-pulse'
               }`}
             >
               <span>{isPhoneConnected ? '📱 VER ESTADO DEL CELULAR' : '📱 CONECTAR CELULAR (QR)'}</span>
@@ -119,7 +119,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
           title="SEÑAL 3 // PROGRAMACIÓN & CINE (PLAYOUT 24/7)"
           subtitle="PelÃ­culas, Series, Documentales y Escaleta"
           description="Transmisión continua de películas completas, series y programación general."
-          icon={<Globe className="w-3.5 h-3.5 text-amber-400" />}
+          icon={<Globe className="w-3.5 h-3.5 text-[#123550] font-black" />}
           isPgm={pgmSourceId === 'external'}
           isPvw={pvwSourceId === 'external'}
           onSelectPvw={() => onSelectPvw('external')}
@@ -129,21 +129,21 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowUrlInput(!showUrlInput)}
-                className="w-full bg-[#12121a] hover:bg-amber-950/70 text-amber-300 border border-amber-700/60 py-1 text-[9px] font-mono font-bold rounded transition-colors flex items-center justify-center gap-1"
+                className="w-full bg-[#12121a] hover:bg-amber-950/70 text-[#123550] font-black border border-amber-700/60 py-1 text-[9px] font-mono font-bold rounded transition-colors flex items-center justify-center gap-1"
               >
-                <Plus className="w-2.5 h-2.5 text-amber-400" />
+                <Plus className="w-2.5 h-2.5 text-[#123550] font-black" />
                 <span>● CARGAR VIDEO / URL STREAM (.MP4 / .M3U8)</span>
               </button>
 
               {/* Inline Custom Stream Input Form */}
               {showUrlInput && onConnectCustomExternalUrl && (
                 <div className="p-1.5 bg-black border border-amber-500/60 rounded space-y-1">
-                  <div className="text-[9px] text-amber-400 font-bold flex items-center justify-between">
+                  <div className="text-[9px] text-[#123550] font-black font-bold flex items-center justify-between">
                     <span>URL DEL VIDEO / VIDEO:</span>
                     <button
                       type="button"
                       onClick={() => setShowUrlInput(false)}
-                      className="text-gray-400 hover:text-white text-[10px]"
+                      className="text-black font-extrabold hover:text-black font-extrabold text-[10px]"
                     >
                       âœ•
                     </button>
@@ -154,7 +154,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
                       placeholder="https://.../pelicula.mp4"
                       value={customStreamUrl}
                       onChange={(e) => setCustomStreamUrl(e.target.value)}
-                      className="flex-1 bg-[#111118] border border-gray-800 text-white text-[9px] p-1 rounded outline-none focus:border-amber-400 font-mono"
+                      className="flex-1 bg-[#111118] border border-gray-800 text-black font-extrabold text-[9px] p-1 rounded outline-none focus:border-amber-400 font-mono"
                     />
                     <button
                       type="button"
@@ -234,17 +234,17 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
         <div className="flex items-center justify-between gap-1 mb-1 font-mono">
           <div className="flex items-center gap-1.5 truncate">
             {icon}
-            <span className="text-white font-black text-xs uppercase tracking-tight truncate">{title}</span>
+            <span className="text-black font-extrabold font-black text-xs uppercase tracking-tight truncate">{title}</span>
           </div>
 
           <div className="flex items-center gap-1 shrink-0 text-[9px] font-black">
             {isPgm && (
-              <span className="bg-red-600 text-white px-1.5 py-0.2 rounded font-mono shadow-sm animate-pulse">
+              <span className="bg-red-600 text-black font-extrabold px-1.5 py-0.2 rounded font-mono shadow-sm animate-pulse">
                 ● PGM (AIRE)
               </span>
             )}
             {isPvw && (
-              <span className="bg-emerald-600 text-white px-1.5 py-0.2 rounded font-mono shadow-sm">
+              <span className="bg-emerald-600 text-black font-extrabold px-1.5 py-0.2 rounded font-mono shadow-sm">
                 ● PVW (PREVIA)
               </span>
             )}
@@ -252,8 +252,8 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
         </div>
 
         {/* Subtitle & Description */}
-        <p className="text-yellow-400 text-[10px] font-bold truncate mb-0.5">{subtitle}</p>
-        {description && <p className="text-gray-400 text-[9.5px] leading-tight line-clamp-2">{description}</p>}
+        <p className="text-[#123550] font-black text-[10px] font-bold truncate mb-0.5">{subtitle}</p>
+        {description && <p className="text-black font-extrabold text-[9.5px] leading-tight line-clamp-2">{description}</p>}
       </div>
 
       <div className="mt-2 pt-2 border-t border-gray-800/60 font-mono">
@@ -264,7 +264,7 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
             onClick={onSelectPvw}
             className={`py-1 px-2 rounded-lg text-[10px] font-black border transition-all ${
               isPvw
-                ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
+                ? 'bg-emerald-600 text-black font-extrabold border-emerald-400 shadow-md'
                 : 'bg-[#0f1a14] hover:bg-emerald-900/60 text-emerald-300 border-emerald-800/80'
             }`}
           >
@@ -276,7 +276,7 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
             onClick={onSelectPgm}
             className={`py-1 px-2 rounded-lg text-[10px] font-black border transition-all ${
               isPgm
-                ? 'bg-red-600 text-white border-red-400 shadow-md'
+                ? 'bg-red-600 text-black font-extrabold border-red-400 shadow-md'
                 : 'bg-[#1a0f0f] hover:bg-red-900/60 text-red-300 border-red-800/80'
             }`}
           >

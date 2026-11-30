@@ -72,7 +72,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
       <div className="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-gray-900 gap-2">
         <div className="flex items-center gap-2">
           <Sliders className="w-5 h-5 text-red-500 animate-pulse" />
-          <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
+          <h2 className="text-black font-extrabold font-black text-sm uppercase tracking-widest flex items-center gap-2">
             <span>BANCOS DE MEZCLA Y PALANCA T-BAR (SWITCHER MCR)</span>
             <span className="text-[10px] text-gray-500 hidden sm:inline">[TECLADO 1-4 &bull; ESPACIO]</span>
           </h2>
@@ -91,7 +91,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded text-xs font-black transition-all flex items-center gap-1.5 ${
                   pgmSourceId === 'cam2'
-                    ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.9)] animate-pulse'
+                    ? 'bg-red-600 text-black font-extrabold shadow-[0_0_15px_rgba(239,68,68,0.9)] animate-pulse'
                     : 'bg-emerald-600 hover:bg-emerald-500 text-black font-black'
                 }`}
                 title="Conmutar instantÃ¡neamente la señal del celular al aire"
@@ -107,8 +107,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 }}
                 className={`px-2.5 py-1.5 rounded text-xs font-bold transition-all flex items-center gap-1 ${
                   pgmSourceId === 'cam1'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-800 hover:bg-gray-700 text-gray-200'
+                    ? 'bg-blue-600 text-black font-extrabold'
+                    : 'bg-gray-800 hover:bg-gray-700 text-black font-extrabold'
                 }`}
                 title="Volver a la cámara de la PC sin cortar la conexiÃ³n con el celular"
               >
@@ -123,8 +123,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 }}
                 className={`px-2.5 py-1.5 rounded text-xs font-bold transition-all flex items-center gap-1 ${
                   pgmSourceId === 'media'
-                    ? 'bg-yellow-500 text-white'
-                    : 'bg-gray-800 hover:bg-gray-700 text-gray-200'
+                    ? 'bg-yellow-500 text-black font-extrabold'
+                    : 'bg-gray-800 hover:bg-gray-700 text-black font-extrabold'
                 }`}
                 title="Conmutar a la programaciÃ³n/videos sin cortar el telÃ©fono"
               >
@@ -136,7 +136,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
               <button
                 type="button"
                 onClick={onOpenMobileModal}
-                className="bg-yellow-950/80 hover:bg-yellow-900 border border-yellow-500/60 text-yellow-300 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all animate-pulse"
+                className="bg-yellow-950/80 hover:bg-yellow-900 border border-yellow-500/60 text-[#123550] font-black px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all animate-pulse"
                 title="Vincular telÃ©fono mediante cÃ³digo QR para móviles de exteriores"
               >
                 <span>📱 VINCULAR MÓVIL (QR)</span>
@@ -150,8 +150,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
               onClick={onTogglePlayoutMode}
               className={`px-3 py-1.5 rounded-lg text-xs font-black border transition-all flex items-center gap-1.5 ${
                 playoutMode === 'autopilot'
-                  ? 'bg-blue-600 text-white border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)] animate-pulse'
-                  : 'bg-[#12121e] text-yellow-400 border-cyan-800/60 hover:bg-cyan-900 hover:text-white'
+                  ? 'bg-blue-600 text-black font-extrabold border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)] animate-pulse'
+                  : 'bg-[#12121e] text-[#123550] font-black border-cyan-800/60 hover:bg-cyan-900 hover:text-black font-extrabold'
               }`}
               title="Alternar entre Piloto Automático y Control Manual"
             >
@@ -163,7 +163,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
           {/* Commercial Break Quick Button */}
           <button
             onClick={onTriggerCommercialBreak}
-            className="bg-yellow-500 hover:bg-yellow-500 text-white font-black text-xs px-3 py-1.5 rounded-lg shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-yellow-500 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
+            className="bg-yellow-500 hover:bg-yellow-500 text-black font-extrabold font-black text-xs px-3 py-1.5 rounded-lg shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-yellow-500 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
             title="Lanzar tanda publicitaria con tecla [C]"
           >
             <Film className="w-4 h-4" />
@@ -176,8 +176,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
               onClick={onTogglePanicMode}
               className={`px-3 py-1.5 rounded-lg text-xs font-black border flex items-center gap-1.5 transition-all active:scale-95 ${
                 isPanicMode
-                  ? 'bg-red-600 text-white border-red-300 animate-bounce shadow-[0_0_20px_rgba(239,68,68,0.9)]'
-                  : 'bg-red-950/70 text-red-400 border-red-700 hover:bg-red-700 hover:text-white'
+                  ? 'bg-red-600 text-black font-extrabold border-red-300 animate-bounce shadow-[0_0_20px_rgba(239,68,68,0.9)]'
+                  : 'bg-red-950/70 text-red-400 border-red-700 hover:bg-red-700 hover:text-black font-extrabold'
               }`}
               title="Placa institucional de espera de emergencia con tecla [P]"
             >
@@ -190,11 +190,11 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
 
       {/* Commercial Countdown Notice Banner if Active */}
       {commercialCountdown > 0 && (
-        <div className="mb-4 bg-amber-950/50 border border-amber-500/70 p-2.5 rounded-lg flex items-center justify-between text-xs text-amber-300 animate-pulse">
+        <div className="mb-4 bg-amber-950/50 border border-amber-500/70 p-2.5 rounded-lg flex items-center justify-between text-xs text-[#123550] font-black animate-pulse">
           <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-amber-400" />
+            <Clock className="w-4 h-4 text-[#123550] font-black" />
             <span>
-              PAUSA COMERCIAL EN CURSO: <strong className="text-white text-sm">00:{commercialCountdown < 10 ? '0' + commercialCountdown : commercialCountdown} seg</strong> restantes
+              PAUSA COMERCIAL EN CURSO: <strong className="text-black font-extrabold text-sm">00:{commercialCountdown < 10 ? '0' + commercialCountdown : commercialCountdown} seg</strong> restantes
             </span>
           </div>
           {onToggleAutoReturn && (
@@ -203,7 +203,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
               className={`text-[10px] font-bold px-2 py-1 rounded border ${
                 autoReturnToStudio
                   ? 'bg-emerald-950 text-emerald-300 border-emerald-500'
-                  : 'bg-gray-800 text-gray-400 border-gray-700'
+                  : 'bg-gray-800 text-black font-extrabold border-gray-700'
               }`}
             >
               <RotateCcw className="w-3 h-3 inline mr-1" />
@@ -234,13 +234,13 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                     onClick={() => onSelectPgm(src.id)}
                     className={`py-3 px-2 text-xs font-black rounded-lg transition-all border flex flex-col items-center justify-center gap-1 shadow-md ${
                       isActive
-                        ? 'bg-red-600 text-white border-red-400 shadow-[0_0_20px_rgba(239,68,68,0.8)] scale-105'
-                        : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white hover:border-red-900'
+                        ? 'bg-red-600 text-black font-extrabold border-red-400 shadow-[0_0_20px_rgba(239,68,68,0.8)] scale-105'
+                        : 'bg-[#12121c] text-black font-extrabold border-gray-800 hover:text-black font-extrabold hover:border-red-900'
                     }`}
                   >
                     <div className="flex items-center justify-between w-full px-1 text-[10px]">
                       <span className="opacity-75">{src.short}</span>
-                      <span className="bg-black/50 text-gray-300 px-1 rounded text-[9px]">[{src.keyNum}]</span>
+                      <span className="bg-black/50 text-black font-extrabold px-1 rounded text-[9px]">[{src.keyNum}]</span>
                     </div>
                     <span className="truncate w-full text-center">{src.label}</span>
                   </button>
@@ -267,13 +267,13 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                     onClick={() => onSelectPvw(src.id)}
                     className={`py-3 px-2 text-xs font-black rounded-lg transition-all border flex flex-col items-center justify-center gap-1 shadow-md ${
                       isActive
-                        ? 'bg-emerald-600 text-white border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.7)] scale-105'
-                        : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white hover:border-emerald-900'
+                        ? 'bg-emerald-600 text-black font-extrabold border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.7)] scale-105'
+                        : 'bg-[#12121c] text-black font-extrabold border-gray-800 hover:text-black font-extrabold hover:border-emerald-900'
                     }`}
                   >
                     <div className="flex items-center justify-between w-full px-1 text-[10px]">
                       <span className="opacity-75">{src.short}</span>
-                      <span className="bg-black/50 text-gray-300 px-1 rounded text-[9px]">[â‡§{src.keyNum}]</span>
+                      <span className="bg-black/50 text-black font-extrabold px-1 rounded text-[9px]">[â‡§{src.keyNum}]</span>
                     </div>
                     <span className="truncate w-full text-center">{src.label}</span>
                   </button>
@@ -284,7 +284,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
 
           {/* LAYOUT MODES (Full, Split 50/50, PIP) */}
           <div className="bg-[#050508] p-3 rounded-lg border border-gray-800 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-gray-400 text-xs font-bold uppercase flex items-center gap-1.5">
+            <span className="text-black font-extrabold text-xs font-bold uppercase flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-[#0055ff]" />
               COMPOSICIÃ“N DE VIDEO (LAYOUT):
             </span>
@@ -294,8 +294,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 onClick={() => onSetLayoutMode('full')}
                 className={`px-3 py-1.5 rounded text-xs font-bold transition-all border flex items-center gap-1 ${
                   layoutMode === 'full'
-                    ? 'bg-[#0055ff] text-white border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)]'
-                    : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white'
+                    ? 'bg-[#0055ff] text-black font-extrabold border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)]'
+                    : 'bg-[#12121c] text-black font-extrabold border-gray-800 hover:text-black font-extrabold'
                 }`}
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -306,8 +306,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 onClick={() => onSetLayoutMode('split')}
                 className={`px-3 py-1.5 rounded text-xs font-bold transition-all border flex items-center gap-1 ${
                   layoutMode === 'split'
-                    ? 'bg-[#0055ff] text-white border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)]'
-                    : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white'
+                    ? 'bg-[#0055ff] text-black font-extrabold border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)]'
+                    : 'bg-[#12121c] text-black font-extrabold border-gray-800 hover:text-black font-extrabold'
                 }`}
               >
                 <Split className="w-3.5 h-3.5" />
@@ -318,8 +318,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 onClick={() => onSetLayoutMode('pip')}
                 className={`px-3 py-1.5 rounded text-xs font-bold transition-all border flex items-center gap-1 ${
                   layoutMode === 'pip'
-                    ? 'bg-[#0055ff] text-white border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)]'
-                    : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white'
+                    ? 'bg-[#0055ff] text-black font-extrabold border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)]'
+                    : 'bg-[#12121c] text-black font-extrabold border-gray-800 hover:text-black font-extrabold'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -331,7 +331,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
 
         {/* T-BAR LEVER & TRANSITION ENGINE */}
         <div className="bg-[#050508] p-4 rounded-xl border border-gray-800 flex flex-col items-center justify-between h-full shadow-inner">
-          <span className="text-yellow-400 font-bold text-xs uppercase tracking-wider mb-2 text-center">
+          <span className="text-[#123550] font-black font-bold text-xs uppercase tracking-wider mb-2 text-center">
             PALANCA T-BAR // TRANSICIÓN
           </span>
 
@@ -356,7 +356,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-xs text-amber-400 font-mono font-bold bg-black p-1.5 rounded border border-gray-800">
+              <span className="text-xs text-[#123550] font-black font-mono font-bold bg-black p-1.5 rounded border border-gray-800">
                 {tbarPos}%
               </span>
             </div>
@@ -366,7 +366,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
           <div className="grid grid-cols-2 gap-2 w-full mt-2">
             <button
               onClick={onExecuteCut}
-              className="py-2.5 bg-red-600 hover:bg-red-500 text-white font-black text-xs rounded-lg shadow-[0_0_15px_rgba(239,68,68,0.6)] border border-red-400 transition-all uppercase tracking-wider active:scale-95 flex items-center justify-center gap-1"
+              className="py-2.5 bg-red-600 hover:bg-red-500 text-black font-extrabold font-black text-xs rounded-lg shadow-[0_0_15px_rgba(239,68,68,0.6)] border border-red-400 transition-all uppercase tracking-wider active:scale-95 flex items-center justify-center gap-1"
               title="Atajo de teclado: [BARRA ESPACIADORA] o [ENTER]"
             >
               <Zap className="w-3.5 h-3.5" />
@@ -375,7 +375,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
 
             <button
               onClick={onExecuteAuto}
-              className="py-2.5 bg-[#0055ff] hover:bg-blue-500 text-white font-black text-xs rounded-lg shadow-[0_0_15px_rgba(0,85,255,0.6)] border border-blue-400 transition-all uppercase tracking-wider active:scale-95 flex items-center justify-center gap-1"
+              className="py-2.5 bg-[#0055ff] hover:bg-blue-500 text-black font-extrabold font-black text-xs rounded-lg shadow-[0_0_15px_rgba(0,85,255,0.6)] border border-blue-400 transition-all uppercase tracking-wider active:scale-95 flex items-center justify-center gap-1"
               title="Atajo de teclado: Tecla [A]"
             >
               <Play className="w-3.5 h-3.5 fill-current" />

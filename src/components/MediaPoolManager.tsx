@@ -123,7 +123,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
       <div className="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-gray-900 gap-2">
         <div className="flex items-center gap-2">
           <Film className="w-5 h-5 text-yellow-500 animate-pulse" />
-          <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
+          <h2 className="text-black font-extrabold font-black text-sm uppercase tracking-widest flex items-center gap-2">
             <span>BANCO DE CONTENIDOS Y COMERCIALES (MEDIA POOL & ADS)</span>
           </h2>
         </div>
@@ -136,7 +136,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
               className={`text-xs px-3 py-1 rounded-lg border font-bold flex items-center gap-1.5 transition-all ${
                 autoReturnToStudio
                   ? 'bg-emerald-950 text-emerald-300 border-emerald-500'
-                  : 'bg-gray-900 text-gray-400 border-gray-700'
+                  : 'bg-white text-black font-extrabold border-gray-700'
               }`}
               title="Al terminar el comercial, regresa automÃ¡ticamente la señal al estudio (CAM 1)"
             >
@@ -154,8 +154,8 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
       {/* QUICK LAUNCH: RONDA DE ANUNCIANTES DEL VALLE DE YUNGUILLA */}
       <div className="mb-4 bg-[#06060c] p-3.5 rounded-xl border border-purple-900/60">
         <div className="flex items-center justify-between mb-2.5">
-          <span className="text-xs font-black text-amber-400 uppercase flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 text-amber-400" />
+          <span className="text-xs font-black text-[#123550] font-black uppercase flex items-center gap-1.5">
+            <Sparkles className="w-4 h-4 text-[#123550] font-black" />
             RONDA RÁPIDA DE ANUNCIANTES DEL VALLE (PAUTA LOCAL SANTA ISABEL)
           </span>
           <span className="text-[10px] text-gray-500">1-CLIC LANZAMIENTO EN AIRE</span>
@@ -174,20 +174,20 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                 }`}
               >
                 <div className="flex items-start justify-between gap-1">
-                  <span className="text-[10px] text-amber-400 font-bold uppercase truncate">
+                  <span className="text-[10px] text-[#123550] font-black font-bold uppercase truncate">
                     {spot.sponsor}
                   </span>
                   <span className="text-[9px] bg-purple-900 text-purple-200 px-1 rounded font-mono">
                     {spot.duration}
                   </span>
                 </div>
-                <p className="text-[10px] text-gray-400 line-clamp-2">{spot.tagline}</p>
+                <p className="text-[10px] text-black font-extrabold line-clamp-2">{spot.tagline}</p>
                 <button
                   onClick={() => handlePlaySponsorPreset(spot)}
                   className={`w-full py-1 text-[10px] font-black rounded flex items-center justify-center gap-1 mt-1 transition-all ${
                     isSpotActive
-                      ? 'bg-red-600 text-white animate-pulse'
-                      : 'bg-yellow-500 hover:bg-yellow-500 text-white shadow'
+                      ? 'bg-red-600 text-black font-extrabold animate-pulse'
+                      : 'bg-yellow-500 hover:bg-yellow-500 text-black font-extrabold shadow'
                   }`}
                 >
                   <Play className="w-3 h-3 fill-current" />
@@ -217,7 +217,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
               <Upload className="w-8 h-8 text-yellow-500 mx-auto mb-2 animate-bounce" />
-              <p className="text-xs text-gray-200 font-bold">
+              <p className="text-xs text-black font-extrabold font-bold">
                 Haz clic o arrastra un archivo de video MP4 / WebM
               </p>
               <p className="text-[10px] text-gray-500 my-1">
@@ -228,11 +228,11 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
             {/* URL Link Option */}
             <form onSubmit={handleUrlAdd} className="space-y-2 text-xs">
               <div>
-                <label className="text-gray-400 text-[10px] block mb-1">CategorÃ­a:</label>
+                <label className="text-black font-extrabold text-[10px] block mb-1">CategorÃ­a:</label>
                 <select
                   value={customCategory}
                   onChange={(e) => setCustomCategory(e.target.value as any)}
-                  className="w-full bg-[#111118] border border-gray-800 text-white p-2 rounded outline-none"
+                  className="w-full bg-[#111118] border border-gray-800 text-black font-extrabold p-2 rounded outline-none"
                 >
                   <option value="HIMNO">ðŸ‡ªðŸ‡¨ HIMNO NACIONAL / INSTITUCIONAL (05:00 AM)</option>
                   <option value="PELICULA">ðŸŽ¬ PELÃCULA COMPLETA / CARTELERA</option>
@@ -246,30 +246,30 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
               </div>
 
               <div>
-                <label className="text-gray-400 text-[10px] block mb-1">Nombre del Comercial:</label>
+                <label className="text-black font-extrabold text-[10px] block mb-1">Nombre del Comercial:</label>
                 <input
                   type="text"
                   placeholder="EJ: COMERCIAL FERRETERÃA LA UNIÃ“N"
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
-                  className="w-full bg-[#111118] border border-gray-800 focus:border-yellow-500 text-white p-2 rounded outline-none"
+                  className="w-full bg-[#111118] border border-gray-800 focus:border-yellow-500 text-black font-extrabold p-2 rounded outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-gray-400 text-[10px] block mb-1">URL de Video (si es remoto):</label>
+                <label className="text-black font-extrabold text-[10px] block mb-1">URL de Video (si es remoto):</label>
                 <input
                   type="url"
                   placeholder="https://servidor.com/video.mp4"
                   value={fileUrl}
                   onChange={(e) => setFileUrl(e.target.value)}
-                  className="w-full bg-[#111118] border border-gray-800 focus:border-yellow-500 text-white p-2 rounded outline-none"
+                  className="w-full bg-[#111118] border border-gray-800 focus:border-yellow-500 text-black font-extrabold p-2 rounded outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2 bg-yellow-500 hover:bg-yellow-500 text-white font-bold rounded flex items-center justify-center gap-1 shadow mt-2"
+                className="w-full py-2 bg-yellow-500 hover:bg-yellow-500 text-black font-extrabold font-bold rounded flex items-center justify-center gap-1 shadow mt-2"
               >
                 <Plus className="w-4 h-4" /> AGREGAR A LA BIBLIOTECA
               </button>
@@ -279,7 +279,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
 
         {/* RIGHT: CLIPS LIBRARY GRID & AIR TRIGGER BUTTONS */}
         <div className="lg:col-span-2 bg-[#050508] p-4 rounded-xl border border-gray-800">
-          <h3 className="text-white font-bold text-xs uppercase mb-3 flex items-center justify-between">
+          <h3 className="text-black font-extrabold font-bold text-xs uppercase mb-3 flex items-center justify-between">
             <span>BIBLIOTECA DE CLIPS Y COMERCIALES DISPONIBLES</span>
             <span className="text-yellow-500 text-[10px]">{clips.length} VIDEOS</span>
           </h3>
@@ -301,7 +301,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                       <span className="text-[9px] bg-purple-900 text-purple-200 px-1.5 py-0.5 rounded font-black uppercase block w-max mb-1">
                         {clip.category}
                       </span>
-                      <h4 className="text-xs font-bold text-white truncate max-w-[180px]">
+                      <h4 className="text-xs font-bold text-black font-extrabold truncate max-w-[180px]">
                         {clip.title}
                       </h4>
                     </div>
@@ -322,8 +322,8 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                       onClick={() => onPlayClipOnAir(clip)}
                       className={`px-3 py-1.5 text-xs font-bold rounded flex items-center gap-1.5 transition-all ${
                         isActive
-                          ? 'bg-red-600 text-white animate-pulse shadow'
-                          : 'bg-yellow-500 hover:bg-yellow-500 text-white shadow'
+                          ? 'bg-red-600 text-black font-extrabold animate-pulse shadow'
+                          : 'bg-yellow-500 hover:bg-yellow-500 text-black font-extrabold shadow'
                       }`}
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
