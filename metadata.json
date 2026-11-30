@@ -1,0 +1,11 @@
+{
+  "name": "cristal tv  3.0",
+  "description": "televisora  digital ",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
