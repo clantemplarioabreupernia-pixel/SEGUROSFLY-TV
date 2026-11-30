@@ -27,7 +27,7 @@ app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
     hasApiKey: !!process.env.GEMINI_API_KEY,
-    system: "Cristal TV - Master Control Server",
+    system: "SegurosFly TV - Master Control Server",
   });
 });
 
@@ -388,5 +388,6 @@ async function startServer() {
 }
 
 startServer();
+
 
 

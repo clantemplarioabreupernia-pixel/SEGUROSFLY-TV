@@ -16,7 +16,7 @@ import { ObsLivingOverlay } from './components/ObsLivingOverlay';
 import { StudioCamNarrationBar } from './components/StudioCamNarrationBar';
 import { DiagnosticPanel } from './components/DiagnosticPanel';
 import { CristalLogo as SEGUROSFLYLogo } from './components/CristalLogo';
-import { CristabelAudioOrb } from './components/CristabelAudioOrb';
+
 import { MasterControlBar } from './components/MasterControlBar';
 import { LiveRealityShoppingBar } from './components/LiveRealityShoppingBar';
 import { FloatingMcrDock } from './components/FloatingMcrDock';
@@ -1561,7 +1561,7 @@ export default function App() {
         )}
 
         {/* CRISTABEL AUDIO ORB (6D PHYSICAL GLASSMORPHISM & REAL-TIME CAUCHY PARTICLES) */}
-        <CristabelAudioOrb isAudioActive={isAudioUnmuted} />
+        <div className="w-full rounded-2xl bg-[#0A2540] border border-amber-400/50 p-4 flex flex-wrap items-center justify-between gap-4 shadow-lg"><div className="flex items-center gap-3"><span className="px-2.5 py-1 rounded bg-amber-400 text-[#0A2540] font-black text-xs">SEGUROSFLY LIVE</span><div><h2 className="text-sm font-black text-white uppercase">MÁS QUE UN SEGURO DE VIAJE • COBERTURA +190 PAÍSES</h2><p className="text-xs text-sky-300 font-mono">ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA</p></div></div><a href="https://segurosfly.com" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0A2540] font-black text-xs uppercase tracking-wider">COTIZADOR SEGUROSFLY.COM</a></div>
 
         {/* 50% / 50% SPLIT LAYOUT: LEFT SIDE (ALL INSTRUCTIONS, CONTROLS & MODULES) + RIGHT SIDE (PERSISTENT STICKY COMPACT DOCK) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start my-2">
@@ -1884,6 +1884,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
