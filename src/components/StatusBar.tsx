@@ -1,88 +1,55 @@
 ﻿import React, { useState, useEffect } from 'react';
-import { Radio, ShieldCheck, Clock, CheckCircle2, Activity, Wifi } from 'lucide-react';
-import { CristalLogo as SEGUROSFLYLogo } from './CristalLogo';
+import { Clock, ShieldCheck, Globe, PhoneCall } from 'lucide-react';
+import { CristalLogo } from './CristalLogo';
 
 interface StatusBarProps {
   nodeName?: string;
   isLive?: boolean;
   isAudioUnmuted?: boolean;
   onToggleAudioUnmute?: () => void;
-  isCameraActive?: boolean;
-  onToggleCamera?: () => void;
-  isMicActive?: boolean;
-  onToggleMic?: () => void;
-  onRefreshSignals?: () => void;
-  isPhoneConnected?: boolean;
-  onOpenMobileModal?: () => void;
-  onSwitchToReporter?: () => void;
 }
 
-export const StatusBar: React.FC<StatusBarProps> = ({
-  nodeName = 'SEGUROSFLY TV // COBERTURA GLOBAL +190 PAISES',
-  isLive = true,
-  isPhoneConnected = false,
-}) => {
+export const StatusBar: React.FC<StatusBarProps> = () => {
   const [timeStr, setTimeStr] = useState('');
-  const [ecuadorTimeStr, setEcuadorTimeStr] = useState('');
 
   useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      setTimeStr(now.toISOString().replace('T', ' ').substring(0, 19) + ' UTC');
-      setEcuadorTimeStr(now.toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
-    };
+    const update = () => setTimeStr(new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
     update();
-    const interval = setInterval(update, 1000);
-    return () => clearInterval(interval);
+    const t = setInterval(update, 1000);
+    return () => clearInterval(t);
   }, []);
 
   return (
-    <div className="bg-[#04060e] text-[#f472b6] text-xs py-1.5 px-3 sm:px-5 border-b border-pink-950/40 flex flex-wrap items-center justify-between tracking-wider font-mono select-none shadow-[0_2px_15px_rgba(0,0,0,0.8)] gap-2">
-      {/* Station Badge & Region */}
-      <div className="flex items-center gap-2.5">
-        <SEGUROSFLYLogo size="sm" showText={true} />
-
-        <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-pink-950/80">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
-          </span>
-          <span className="text-pink-300 text-[11px] font-bold">{nodeName}</span>
-        </div>
+    <header className="sticky top-0 z-40 w-full bg-white border-b-2 border-[#F8B133] shadow-sm">
+      {/* Cinta superior promocional idéntica a segurosfly.com/es */}
+      <div className="w-full bg-[#123550] text-white text-[11px] font-bold py-1 px-4 text-center tracking-wide">
+        <span className="text-[#F8B133]">✦</span> MÁS QUE UN SEGURO DE VIAJE — +2.900 VIAJEROS PROTEGIDOS EN +190 PAÍSES <span className="text-[#F8B133]">✦</span> EMERGENCIAS 24/7: +1 954 472 1895
       </div>
-
-      {/* Telemetry Status Indicators */}
-      <div className="flex items-center gap-2 sm:gap-3 text-[11px]">
-        {/* Signal Matriz Badge */}
-        <div className="flex items-center gap-1.5 text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded text-[10px] font-bold">
-          <Wifi className="w-3 h-3 text-emerald-400 animate-pulse" />
-          <span>SEÃ‘AL MATRIZ 1080P 60FPS</span>
-        </div>
-
-        {/* Mobile Link indicator if connected */}
-        {isPhoneConnected && (
-          <div className="flex items-center gap-1 bg-emerald-950/60 text-emerald-300 border border-emerald-500/50 px-2 py-0.5 rounded text-[10px] font-bold">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-            <span>MÃ“VIL ENLAZADO</span>
+      <div className="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+        <CristalLogo size="md" showText={true} />
+        <nav className="hidden xl:flex items-center gap-6 text-xs font-bold text-[#123550]">
+          <span className="border-b-2 border-[#F8B133] pb-0.5">Tipos de Asistencia</span>
+          <span>Requisitos de Viaje</span>
+          <span>eSIM de Viaje</span>
+          <span>Validar Certificado</span>
+          <span>Preguntas Frecuentes</span>
+        </nav>
+        <div className="flex items-center gap-2.5">
+          <div className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#eef2f8] text-[#123550] text-xs font-bold">
+            <Clock className="w-3.5 h-3.5 text-[#123550]" />
+            <span>{timeStr}</span>
           </div>
-        )}
-
-        {/* Official Ecuador Clock */}
-        <div className="flex items-center gap-1.5 font-mono text-[#fef08a] bg-[#0c1e38] border border-[#FACC15]/30 px-2 py-0.5 rounded text-[11px]">
-          <Clock className="w-3 h-3 text-[#FACC15]" />
-          <span>ðŸ•’ ECU: <strong>{ecuadorTimeStr}</strong></span>
+          <a
+            href="https://segurosfly.com/es"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F8B133] hover:bg-[#e5a12e] text-[#123550] font-extrabold text-xs transition shadow-sm"
+          >
+            <ShieldCheck className="w-4 h-4" />
+            <span>Cotizar Ahora</span>
+          </a>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
-
-
-
-
-
-
-
-
-
-

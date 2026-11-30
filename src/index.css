@@ -1,11 +1,51 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
-@keyframes marquee {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+:root {
+  --sf-navy: #123550;
+  --sf-navy-dark: #0d2740;
+  --sf-yellow: #f8b133;
+  --sf-yellow-hover: #e5a12e;
+  --sf-bg: #f4f7fb;
 }
 
-.animate-marquee {
-  animation: marquee 25s linear infinite;
+body {
+  background-color: #f4f7fb !important;
+  color: #123550 !important;
+  font-family: 'Nunito Sans', 'Exo 2', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
+/* Convertir paneles oscuros antiguos a tarjetas corporativas Azul Marino #123550 / Blanco */
+[class*="bg-slate-9"],
+[class*="bg-gray-9"],
+[class*="bg-zinc-9"],
+[class*="bg-[#0"],
+[class*="bg-[#1"] {
+  background-color: #123550 !important;
+  color: #ffffff !important;
+}
+
+[class*="border-cyan-"],
+[class*="border-sky-"],
+[class*="border-blue-"],
+[class*="border-purple-"],
+[class*="border-yellow-"] {
+  border-color: #f8b133 !important;
+}
+
+[class*="text-cyan-"],
+[class*="text-sky-"],
+[class*="text-yellow-"] {
+  color: #f8b133 !important;
+}
+
+/* Botones de acción en Amarillo Dorado #F8B133 con texto Azul Marino #123550 idénticos a segurosfly.com */
+[class*="bg-cyan-500"],
+[class*="bg-cyan-600"],
+[class*="bg-sky-500"],
+[class*="bg-blue-600"],
+[class*="bg-yellow-400"],
+[class*="bg-amber-400"] {
+  background-color: #f8b133 !important;
+  color: #123550 !important;
+  font-weight: 800 !important;
+}
