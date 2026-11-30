@@ -496,7 +496,7 @@ export default function App() {
   // Mobile WebRTC Reporter Connection State on Master Studio
   const [isPhoneConnected, setIsPhoneConnected] = useState<boolean>(false);
   const [mobileReporterName, setMobileReporterName] = useState<string>('REPORTERO MÃ“VIL (CALLE)');
-  const [mobileReporterLocation, setMobileReporterLocation] = useState<string>('LA UNIÃ“N â€” SANTA ISABEL');
+  const [mobileReporterLocation, setMobileReporterLocation] = useState<string>('COBERTURA MUNDIAL 24/7');
   const masterPeerRef = useRef<Peer | null>(null);
   const activeCallRef = useRef<MediaConnection | null>(null);
   const activeDataConnRef = useRef<DataConnection | null>(null);
@@ -718,7 +718,7 @@ export default function App() {
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '18px monospace';
-      ctx.fillText('NODO LA UNIÃ“N â€” SANTA ISABEL // SALA DE PRENSA SIMBIÃ“TICA', 640, 600);
+      ctx.fillText('CENTRAL GLOBAL 24/7 • +190 PAISES // ASISTENCIA AL VIAJERO 24/7', 640, 600);
 
       // Pulse badge
       ctx.fillStyle = frame % 40 < 20 ? '#f59e0b' : '#b45309';
@@ -1072,7 +1072,7 @@ export default function App() {
 
             setIsPhoneConnected(true);
             const metaName = (incomingCall.metadata && incomingCall.metadata.name) || 'REPORTERO MÃ“VIL (CALLE)';
-            const metaLoc = (incomingCall.metadata && incomingCall.metadata.location) || 'SANTA ISABEL â€” LA UNIÃ“N';
+            const metaLoc = (incomingCall.metadata && incomingCall.metadata.location) || 'ASISTENCIA INTERNACIONAL +190 PAISES';
             setMobileReporterName(metaName);
             setMobileReporterLocation(metaLoc);
 
@@ -1270,7 +1270,7 @@ export default function App() {
       enabled: true,
       title: clip.title,
       subtitle: clip.sponsor ? `PAUTA COMERCIAL // ${clip.sponsor}` : `ESPACIO PUBLICITARIO // ${clip.category}`,
-      location: 'SEGUROSFLY TV â€” SANTA ISABEL â€” LA UNIÃ“N',
+      location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
       theme: 'omega',
       maskHeight: 'tall_broadcast',
     });
@@ -1331,7 +1331,7 @@ export default function App() {
       enabled: true,
       title: targetTitle,
       subtitle: targetSponsor ? `AUSPICIA: ${targetSponsor} // EN VIVO` : (item.description || 'PROGRAMACIÃ“N CONTINUA 24/7'),
-      location: 'SEGUROSFLY TV â€” SANTA ISABEL â€” LA UNIÃ“N',
+      location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
       theme: 'omega',
       maskHeight: 'tall_broadcast',
     });
@@ -1513,7 +1513,7 @@ export default function App() {
       </div>
       {/* Top Header Status Bar */}
       <StatusBar
-        nodeName="NODO LA UNIÃ“N - SANTA ISABEL"
+        nodeName="CENTRAL GLOBAL 24/7 • +190 PAISES"
         isLive={true}
         isAudioUnmuted={isAudioUnmuted}
         onToggleAudioUnmute={handleToggleAudioUnmute}
@@ -1884,6 +1884,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 
