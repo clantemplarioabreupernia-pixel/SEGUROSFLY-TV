@@ -65,3 +65,4 @@ export const StatusBar: React.FC<StatusBarProps> = () => {
   );
 };
 
+

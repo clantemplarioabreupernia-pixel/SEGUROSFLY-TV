@@ -1,7 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Activity, ShieldCheck, Cpu, Radio, BarChart2, Info, Lock, Zap, RefreshCw, Layers } from 'lucide-react';
 import { PlayerStats, Channel } from '../types';
-import { globalSovereignNode, globalFormalLogicGuard, HARDWARE_PUF_ROOT, PUFVerificationResult, DataBandState } from '../services/qSEGUROSFLYCore';
+import { globalSovereignNode, globalFormalLogicGuard, HARDWARE_PUF_ROOT, PUFVerificationResult, DataBandState } from '../services/qOmegaCore';
 
 interface DiagnosticPanelProps {
   stats: PlayerStats;
@@ -235,6 +235,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
     </div>
   );
 };
+
 
 
 
