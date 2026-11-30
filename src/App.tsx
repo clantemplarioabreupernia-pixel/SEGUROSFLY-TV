@@ -45,21 +45,21 @@ const INITIAL_MEDIA_CLIPS: MediaClip[] = [
     id: 'clip-1',
     title: 'NASA TV // MISIÃ“N ESPACIAL & EXPLORACIÃ“N LUNAR ARTEMISA',
     duration: '00:30',
-    url: '/media-segurosfly/viajes-mundo-hd.mp4',
+    url: '/media-segurosfly/viajes-mundo-1.mp4',
     category: 'DOCUMENTAL',
   },
   {
     id: 'clip-2',
     title: 'CERN GINEBRA // GRAN COLISIONADOR DE HADRONES (LHC)',
     duration: '00:25',
-    url: '/media-segurosfly/viajes-mundo-hd.mp4',
+    url: '/media-segurosfly/viajes-mundo-1.mp4',
     category: 'DOCUMENTAL',
   },
   {
     id: 'clip-3',
     title: 'TELESCOPIO JAMES WEBB // IMÃGENES DEL COSMOS PROFUNDO',
     duration: '00:15',
-    url: '/media-segurosfly/viajes-mundo-hd.mp4',
+    url: '/media-segurosfly/viajes-mundo-1.mp4',
     category: 'INTRO',
   },
 ];
@@ -102,7 +102,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'ESPECIAL' as const,
       desc: 'Cadena oficial de apertura cÃ­vica con los sÃ­mbolos patrios de la RepÃºblica del Ecuador para inicio de jornada',
       sponsor: 'SEGUROSFLY TV - ProducciÃ³n Central',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'HIMNO_NACIONAL_ECUADOR.MP4',
       videoDuration: '03:30',
       videoDurationSeconds: 210,
@@ -113,7 +113,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '03:00',
           durationSeconds: 180,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'HIMNO_NACIONAL_ECUADOR.MP4',
           sponsor: 'Presidencia & Estado Ecuatoriano',
         },
@@ -123,7 +123,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_NODO_CIENTIFICO_30S.MP4',
           sponsor: 'Grupo FLY GROUP CORP',
         },
@@ -135,7 +135,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'DOCUMENTAL' as const,
       desc: 'Observaciones solares en ultra-alta definiciÃ³n, viento solar, eyecciones de masa coronal y auroras boreales',
       sponsor: 'NASA Science Mission Directorate',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'NASA_SOLAR_OBSERVATIONS.MP4',
       videoDuration: '20:30',
       videoDurationSeconds: 1230,
@@ -146,7 +146,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '10:00',
           durationSeconds: 600,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SDO_SOLAR_TELEMETRY.MP4',
           sponsor: 'NASA Solar Lab',
         },
@@ -156,7 +156,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_ESPACIO_CLIMA_30S.MP4',
           sponsor: 'DivulgaciÃ³n CientÃ­fica Austro',
         },
@@ -166,7 +166,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '10:00',
           durationSeconds: 600,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SOLAR_EARTH_IMPACT.MP4',
           sponsor: 'Agencia Espacial Civil',
         },
@@ -178,7 +178,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'DOCUMENTAL' as const,
       desc: 'IngenierÃ­a aeroespacial y propulsiÃ³n criogÃ©nica del programa Artemis para el retorno a la Luna',
       sponsor: 'CuradurÃ­a: Javier Abreu & SEGUROSFLY Pernia',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'NASA_ARTEMIS_MISSION_SLS.MP4',
       videoDuration: '20:30',
       videoDurationSeconds: 1230,
@@ -189,7 +189,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '20:00',
           durationSeconds: 1200,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'ARTEMIS_ORION_CISTERRESTRE.MP4',
           sponsor: 'NASA Kennedy Space Center',
         },
@@ -199,7 +199,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_ANALISIS_ABREU_30S.MP4',
           sponsor: 'FLY GROUP CORP',
         },
@@ -211,7 +211,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'DOCUMENTAL' as const,
       desc: 'Simposio sobre el Gran Colisionador de Hadrones, bosÃ³n de Higgs y nuevos descubrimientos en fÃ­sica teÃ³rica',
       sponsor: 'CERN Open Access Publications',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'CERN_LHC_PARTICLE_PHYSICS.MP4',
       videoDuration: '26:30',
       videoDurationSeconds: 1590,
@@ -222,7 +222,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '26:00',
           durationSeconds: 1560,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'CERN_DETECTOR_ATLAS.MP4',
           sponsor: 'CERN Research Geneva',
         },
@@ -232,7 +232,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_CERN_GRID_30S.MP4',
           sponsor: 'Instituto de FÃ­sica & Datos',
         },
@@ -244,7 +244,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'DOCUMENTAL' as const,
       desc: 'Modelos de lenguaje masivo, AlphaFold en biomedicina y algoritmos de optimizaciÃ³n para ciencia avanzada',
       sponsor: 'Google Cloud & Knight Center AI Cohort',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'AI_QUANTUM_DEEPMIND.MP4',
       videoDuration: '20:30',
       videoDurationSeconds: 1230,
@@ -255,7 +255,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '20:00',
           durationSeconds: 1200,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'AI_GEMINI_ARCHITECTURE.MP4',
           sponsor: 'Google Developers Community',
         },
@@ -265,7 +265,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_ETICA_IA_30S.MP4',
           sponsor: 'Knight Center for Journalism',
         },
@@ -277,7 +277,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'DOCUMENTAL' as const,
       desc: 'EspectrografÃ­a de atmÃ³sferas lejanas, primeras galaxias del Big Bang e imÃ¡genes astronÃ³micas en infrarrojo',
       sponsor: 'ESA & NASA Joint Observatory',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'JAMES_WEBB_DEEP_COSMOS.MP4',
       videoDuration: '45:30',
       videoDurationSeconds: 2730,
@@ -288,7 +288,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '45:00',
           durationSeconds: 2700,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'JWST_FIRST_GALAXIES.MP4',
           sponsor: 'Telescopio Espacial James Webb',
         },
@@ -298,7 +298,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_CIERRE_CIENCIA_30S.MP4',
           sponsor: 'Grupo FLY GROUP CORP',
         },
@@ -310,7 +310,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'DOCUMENTAL' as const,
       desc: 'ExploraciÃ³n de huracanes, corrientes oceÃ¡nicas y telemetrÃ­a de satÃ©lites GOES en dominio pÃºblico',
       sponsor: 'National Oceanic and Atmospheric Administration (NOAA)',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'NOAA_OCEAN_CLIMATE.MP4',
       videoDuration: '45:30',
       videoDurationSeconds: 2730,
@@ -321,7 +321,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '45:00',
           durationSeconds: 2700,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'NOAA_CLIMATE_DYNAMICS.MP4',
           sponsor: 'NOAA Official',
         },
@@ -331,7 +331,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_NOAA_OPEN_DATA.MP4',
           sponsor: 'SEGUROSFLY TV DivulgaciÃ³n',
         },
@@ -343,7 +343,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'DOCUMENTAL' as const,
       desc: 'Documentales histÃ³ricos, filmes pioneros de Edison e inventos de dominio pÃºblico',
       sponsor: 'US National Archives & Library of Congress',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'ARCHIVES_LOC_HISTORY.MP4',
       videoDuration: '45:30',
       videoDurationSeconds: 2730,
@@ -354,7 +354,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '45:00',
           durationSeconds: 2700,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'CENTURY_PIONEERS_VAULT.MP4',
           sponsor: 'National Archives Records',
         },
@@ -364,7 +364,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_CINEFILIA_INTRO_30S.MP4',
           sponsor: 'Cinefilia ClÃ¡sica',
         },
@@ -376,7 +376,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       type: 'CINE_CLASICO' as const,
       desc: 'Largometraje de drama o ciencia ficciÃ³n clÃ¡sica con derechos de autor vencidos para anÃ¡lisis cinematogrÃ¡fico',
       sponsor: 'Cinefilia (@Cinefiliablog) & Dominio PÃºblico',
-      mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       videoFileName: 'CINE_CLASICO_DOMINIO_PUBLICO.MP4',
       videoDuration: '90:30',
       videoDurationSeconds: 5430,
@@ -387,7 +387,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'PROGRAMA' as const,
           duration: '90:00',
           durationSeconds: 5400,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'CLASSIC_SCIFI_FEATURE.MP4',
           sponsor: 'Archivo de Cine ClÃ¡sico',
         },
@@ -397,7 +397,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
-          mediaUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+          mediaUrl: '/media-segurosfly/viajes-mundo-1.mp4',
           videoFileName: 'SPOT_CIERRE_NOCTURNO_30S.MP4',
           sponsor: 'Grupo FLY GROUP CORP',
         },
@@ -790,7 +790,7 @@ export default function App() {
             default:
               console.warn('Unrecoverable HLS error, switching to fallback:', data);
               hls.destroy();
-              video.src = matchedChannel.fallbackUrl || '/media-segurosfly/viajes-mundo-hd.mp4';
+              video.src = matchedChannel.fallbackUrl || '/media-segurosfly/viajes-mundo-1.mp4';
               video.play().catch(() => {});
               break;
           }
@@ -815,7 +815,7 @@ export default function App() {
       name: name || `Stream Personalizado`,
       category: 'GLOBAL',
       streamUrl: url,
-      fallbackUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+      fallbackUrl: '/media-segurosfly/viajes-mundo-1.mp4',
       badge: 'IPTV',
       country: 'ðŸŒ',
       description: 'Canal en vivo sintonizado manualmente',
@@ -860,7 +860,7 @@ export default function App() {
           setIsMicActive(true);
         })
         .catch(() => {
-          videoCam1.src = '/media-segurosfly/viajes-mundo-hd.mp4';
+          videoCam1.src = '/media-segurosfly/viajes-mundo-1.mp4';
           videoCam1.loop = true;
           videoCam1.play().catch(() => {});
         });
@@ -881,7 +881,7 @@ export default function App() {
       setIsMicActive(stream.getAudioTracks().some((t) => t.enabled));
     } else {
       videoCam1.srcObject = null;
-      videoCam1.src = '/media-segurosfly/viajes-mundo-hd.mp4';
+      videoCam1.src = '/media-segurosfly/viajes-mundo-1.mp4';
       videoCam1.loop = true;
       videoCam1.play().catch(() => {});
       setIsCameraActive(false);
@@ -909,7 +909,7 @@ export default function App() {
       })
       .catch((err) => {
         console.warn('CÃ¡mara/MicrÃ³fono de PC no detectados en inicio:', err);
-        videoCam1.src = '/media-segurosfly/viajes-mundo-hd.mp4';
+        videoCam1.src = '/media-segurosfly/viajes-mundo-1.mp4';
         videoCam1.loop = true;
         videoCam1.play().catch(() => {});
       });
@@ -929,7 +929,7 @@ export default function App() {
     videoExt.autoplay = true;
     videoExt.muted = !isAudioUnmuted;
     videoExt.playsInline = true;
-    const initialProgUrl = scheduleItems[0]?.mediaUrl || scheduleItems[0]?.items?.[0]?.mediaUrl || '/media-segurosfly/viajes-mundo-hd.mp4';
+    const initialProgUrl = scheduleItems[0]?.mediaUrl || scheduleItems[0]?.items?.[0]?.mediaUrl || '/media-segurosfly/viajes-mundo-1.mp4';
     videoExt.src = initialProgUrl;
     videoExt.onended = () => {
       if (playoutMode === 'loop' || (playoutMode as string) === 'autopilot') {
@@ -1278,7 +1278,7 @@ export default function App() {
   const handleDirectPlayScheduleItem = (item: ScheduleItem, specificClip?: ScheduleClipItem) => {
     const progVideo = sourcesMapRef.current.get('external');
     const targetClip = specificClip || item.items?.[0];
-    const targetUrl = targetClip?.mediaUrl || item.mediaUrl || '/media-segurosfly/viajes-mundo-hd.mp4';
+    const targetUrl = targetClip?.mediaUrl || item.mediaUrl || '/media-segurosfly/viajes-mundo-1.mp4';
     const targetTitle = targetClip?.title || item.title;
     const targetSponsor = targetClip?.sponsor || item.sponsor || 'SEGUROSFLY TV';
 
