@@ -1541,22 +1541,19 @@ export default function App() {
       <main className="flex-1 max-w-[1720px] w-full mx-auto px-2 sm:px-4 py-2">
         {/* Global Audio Helper Banner if Muted */}
         {!isAudioUnmuted && (
-          <div className="bg-red-950/80 border-2 border-red-500 text-white p-2.5 rounded-lg my-2 flex items-center justify-between font-mono text-xs shadow-[0_0_20px_rgba(239,68,68,0.5)] animate-pulse">
-            <div className="flex items-center gap-2 text-left">
-              <span className="text-xl">ðŸ”‡</span>
-              <div>
-                <strong className="text-red-300 uppercase">Audio silenciado por polÃ­ticas del navegador:</strong>
-                <p className="text-[11px] text-gray-300">Haz clic en el botÃ³n verde para escuchar la previa y la emisiÃ³n en vivo con sonido real.</p>
-              </div>
-            </div>
+        <div className="max-w-[1600px] mx-auto px-4 pt-2 flex justify-end">
+          <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#123550] border border-[#F8B133]/70 text-white text-xs shadow-md">
+            <span className="text-yellow-300 font-semibold">🔇 Audio silenciado por políticas del navegador:</span>
+            <span className="hidden sm:inline text-white/85">Haz clic para escuchar la previa y la emisión en vivo.</span>
             <button
               onClick={handleToggleAudioUnmute}
-              className="bg-emerald-500 hover:bg-emerald-400 text-black font-black px-4 py-1.5 rounded text-xs shadow-lg uppercase"
+              className="px-3 py-1 rounded-full bg-[#F8B133] hover:bg-[#e5a12e] text-[#123550] font-extrabold text-[11px] uppercase tracking-wider transition cursor-pointer shadow-sm"
             >
-              ðŸ”Š ACTIVAR SONIDO AHORA
+              🔊 Activar Sonido
             </button>
           </div>
-        )}
+        </div>
+      )}
 
         {/* SEGUROSFLY AUDIO ORB (6D PHYSICAL GLASSMORPHISM & REAL-TIME CAUCHY PARTICLES) */}
 
