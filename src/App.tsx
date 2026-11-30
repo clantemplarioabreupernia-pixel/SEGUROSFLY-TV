@@ -1505,61 +1505,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white font-sans flex flex-col pb-12 selection:bg-red-600 selection:text-white relative z-0">
-      <div className="absolute inset-0 z-[-1]">
-        <SEGUROSFLYTvPC />
-      </div>
-      {/* Top Header Status Bar */}
-      <StatusBar
-        nodeName="CENTRAL GLOBAL 24/7 • +190 PAISES"
-        isLive={true}
-        isAudioUnmuted={isAudioUnmuted}
-        onToggleAudioUnmute={handleToggleAudioUnmute}
-        isCameraActive={isCameraActive}
-        onToggleCamera={() => {
-          const videoCam1 = sourcesMapRef.current.get('cam1');
-          if (videoCam1 && videoCam1.srcObject instanceof MediaStream) {
-            const tracks = videoCam1.srcObject.getVideoTracks();
-            tracks.forEach((t) => (t.enabled = !t.enabled));
-            setIsCameraActive(tracks.some((t) => t.enabled));
-          }
-        }}
-        isMicActive={isMicActive}
-        onToggleMic={() => {
-          const videoCam1 = sourcesMapRef.current.get('cam1');
-          if (videoCam1 && videoCam1.srcObject instanceof MediaStream) {
-            const tracks = videoCam1.srcObject.getAudioTracks();
-            tracks.forEach((t) => (t.enabled = !t.enabled));
-            setIsMicActive(tracks.some((t) => t.enabled));
-          }
-        }}
-        isPhoneConnected={isPhoneConnected}
-        onOpenMobileModal={() => setIsMobileModalOpen(true)}
-        onSwitchToReporter={() => setIsReporterMode(true)}
-      />
-
-      <main className="flex-1 max-w-[1720px] w-full mx-auto px-2 sm:px-4 py-2">
-        {/* Global Audio Helper Banner if Muted */}
-        {!isAudioUnmuted && (
-          <div className="bg-red-950/80 border-2 border-red-500 text-white p-2.5 rounded-lg my-2 flex items-center justify-between font-mono text-xs shadow-[0_0_20px_rgba(239,68,68,0.5)] animate-pulse">
-            <div className="flex items-center gap-2 text-left">
-              <span className="text-xl">ðŸ”‡</span>
-              <div>
-                <strong className="text-red-300 uppercase">Audio silenciado por políticas del navegador:</strong>
-                <p className="text-[11px] text-gray-300">Haz clic en el botón verde para escuchar la previa y la emisión en vivo con sonido real.</p>
-              </div>
-            </div>
-            <button
-              onClick={handleToggleAudioUnmute}
-              className="bg-emerald-500 hover:bg-emerald-400 text-black font-black px-4 py-1.5 rounded text-xs shadow-lg uppercase"
-            >
-              ðŸ”Š ACTIVAR SONIDO AHORA
-            </button>
-          </div>
-        )}
-
-        {/* SEGUROSFLY AUDIO ORB (6D PHYSICAL GLASSMORPHISM & REAL-TIME CAUCHY PARTICLES) */}
-        <div className="w-full rounded-2xl bg-[#0A2540] border border-amber-400/50 p-4 flex flex-wrap items-center justify-between gap-4 shadow-lg"><div className="flex items-center gap-3"><span className="px-2.5 py-1 rounded bg-amber-400 text-[#0A2540] font-black text-xs">SEGUROSFLY LIVE</span><div><h2 className="text-sm font-black text-white uppercase">MÁS QUE UN SEGURO DE VIAJE • COBERTURA +190 PAÍSES</h2><p className="text-xs text-yellow-400 font-mono">ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA</p></div></div><a href="https://segurosfly.com" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0A2540] font-black text-xs uppercase tracking-wider">COTIZADOR SEGUROSFLY.COM</a></div>
+    
 
         {/* 50% / 50% SPLIT LAYOUT: LEFT SIDE (ALL INSTRUCTIONS, CONTROLS & MODULES) + RIGHT SIDE (PERSISTENT STICKY COMPACT DOCK) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start my-2">
