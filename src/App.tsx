@@ -512,9 +512,7 @@ export default function App() {
     } catch (_) {}
     return {
       enabled: true,
-      title: 'SEGUROSFLY // MAS QUE UN SEGURO DE VIAJE',
-      subtitle: 'INVESTIGADOR & DESARROLLADOR DE SOFTWARE // GOOGLE CLOUD INNOVATOR & KNIGHT CENTER',
-      location: 'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÓN & DIVULGACIÃ“N',
+      title: 'SEGUROSFLY LIVE • MÁS QUE UN SEGURO DE VIAJE', subtitle: 'ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA', location: 'COBERTURA +190 PAÍSES • ://segurosfly.com',
       theme: 'SEGUROSFLY',
       maskHeight: 'tall_broadcast',
     };
