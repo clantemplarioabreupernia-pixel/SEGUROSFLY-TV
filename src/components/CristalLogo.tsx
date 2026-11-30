@@ -153,3 +153,5 @@ export const SEGUROSFLYLogo: React.FC<SEGUROSFLYLogoProps> = ({
 
 
 
+
+export const CristalLogo = SEGUROSFLYLogo;
