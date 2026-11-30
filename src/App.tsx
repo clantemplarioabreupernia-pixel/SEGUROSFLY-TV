@@ -67,7 +67,7 @@ const INITIAL_MEDIA_CLIPS: MediaClip[] = [
 const INITIAL_TICKER_ITEMS: TickerItem[] = [
   {
     id: 't-1',
-    text: 'ðŸš€ SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N Y DIVULGACIÃ“N TECNOLÃ“GICA // DIRECCIÃ“N: SEGUROSFLY // MAS QUE UN SEGURO DE VIAJE',
+    text: 'ðŸš€ SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N Y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN',
     category: 'NOTICIA',
     active: true,
   },
@@ -119,13 +119,13 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-himno-spot',
-          title: 'CORTINILLA: NODO CIENTÃFICO OMEGA VISIÃ“N',
+          title: 'CORTINILLA: ASISTENCIA AL VIAJERO +190 PAISES',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4',
           videoFileName: 'SPOT_NODO_CIENTIFICO_30S.MP4',
-          sponsor: 'Grupo Omega VisiÃ³n',
+          sponsor: 'Grupo FLY GROUP CORP',
         },
       ],
     },
@@ -201,7 +201,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
           videoFileName: 'SPOT_ANALISIS_ABREU_30S.MP4',
-          sponsor: 'Omega VisiÃ³n Editorial',
+          sponsor: 'FLY GROUP CORP',
         },
       ],
     },
@@ -300,7 +300,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4',
           videoFileName: 'SPOT_CIERRE_CIENCIA_30S.MP4',
-          sponsor: 'Grupo Omega VisiÃ³n Central',
+          sponsor: 'Grupo FLY GROUP CORP',
         },
       ],
     },
@@ -393,13 +393,13 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-cine-spot',
-          title: 'CIERRE NOCTURNO // SEGUROSFLY TV NODO OMEGA VISIÃ“N',
+          title: 'CIERRE NOCTURNO // SEGUROSFLY TV NODO FLY GROUP CORP',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4',
           videoFileName: 'SPOT_CIERRE_NOCTURNO_30S.MP4',
-          sponsor: 'Grupo Omega VisiÃ³n Central',
+          sponsor: 'Grupo FLY GROUP CORP',
         },
       ],
     },
@@ -1830,13 +1830,12 @@ export default function App() {
           <div className="flex items-center gap-2 text-left">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
             <span>
-              <strong className="text-white font-bold">SEGUROSFLY TV</strong> â€” NODO CIENTÃFICO & AEROESPACIAL
-            </span>
+              <strong className="text-white font-bold">SEGUROSFLY TV</strong> â€” ASISTENCIA AL VIAJERO +190 PAISES</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
             <span>CURADURÃA PERIODÃSTICA: <strong className="text-cyan-300">JAVIER ALBERTO ABREU & CRISTABEL PERNIA</strong></span>
             <span>|</span>
-            <span>PRODUCCIÃ“N: <strong className="text-purple-300">GRUPO FAMILIAR OMEGA VISIÃ“N</strong></span>
+            <span>PRODUCCIÃ“N: <strong className="text-purple-300">GRUPO FAMILIAR FLY GROUP CORP</strong></span>
             <span>|</span>
             <span className="text-emerald-400 font-bold">1080p 60FPS</span>
           </div>
@@ -1885,6 +1884,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 

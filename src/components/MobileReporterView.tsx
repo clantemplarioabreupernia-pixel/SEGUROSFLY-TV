@@ -87,7 +87,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
   const [pocketActiveSource, setPocketActiveSource] = useState<'live_cam' | 'programming' | 'commercial' | 'pc_studio'>('live_cam');
   const [pocketLowerThird, setPocketLowerThird] = useState<LowerThirdConfig>({
     enabled: true,
-    title: 'SEGUROSFLY TV 2.5 // NODO CIENTÃFICO OMEGA VISIÃ“N',
+    title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
     subtitle: 'CURADURÃA PERIODÃSTICA: SEGUROSFLY & ASISTENCIA 24/7',
     location: 'CUENCA â€” ECUADOR // SEÃ‘AL AEROESPACIAL 24/7',
     theme: 'omega',
@@ -979,6 +979,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     </div>
   );
 };
+
 
 
 

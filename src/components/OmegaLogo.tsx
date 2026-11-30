@@ -41,16 +41,15 @@ export const OmegaLogo: React.FC<OmegaLogoProps> = ({
             </span>
           </div>
           <span className={`font-mono font-bold tracking-widest text-cyan-300 ${selected.sub}`}>
-            NODO CIENTÃFICO & AEROESPACIAL
-          </span>
+            ASISTENCIA AL VIAJERO +190 PAISES</span>
           <span className="text-[8px] text-cyan-400/80 font-mono tracking-normal">
-            UNA PRODUCCIÃ“N DEL GRUPO FAMILIAR OMEGA VISIÃ“N
-          </span>
+            UNA PRODUCCIÃ“N DEL GRUPO FAMILIAR FLY GROUP CORP</span>
         </div>
       )}
     </div>
   );
 };
+
 
 
 

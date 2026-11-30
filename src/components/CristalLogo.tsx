@@ -140,13 +140,13 @@ export const SEGUROSFLYLogo: React.FC<SEGUROSFLYLogoProps> = ({
             </span>
           </div>
           <span className={`font-mono font-bold tracking-widest text-cyan-300/90 uppercase mt-0.5 ${selected.sub}`}>
-            NODO CIENTÃFICO // OMEGA VISIÃ“N
-          </span>
+            ASISTENCIA AL VIAJERO +190 PAISES</span>
         </div>
       )}
     </div>
   );
 };
+
 
 
 

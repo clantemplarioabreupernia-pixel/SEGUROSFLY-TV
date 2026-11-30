@@ -18,7 +18,7 @@ interface StatusBarProps {
 }
 
 export const StatusBar: React.FC<StatusBarProps> = ({
-  nodeName = 'CUENCA // NODO CIENTÃFICO OMEGA // DIVULGACIÃ“N AEROESPACIAL & IA',
+  nodeName = 'SEGUROSFLY TV // COBERTURA GLOBAL +190 PAISES',
   isLive = true,
   isPhoneConnected = false,
 }) => {
@@ -76,6 +76,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
     </div>
   );
 };
+
 
 
 

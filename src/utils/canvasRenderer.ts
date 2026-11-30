@@ -511,7 +511,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#38bdf8';
   ctx.font = '900 10px monospace';
-  ctx.fillText('NODO CIENTÃFICO 2.5', 96, ribbonY + 58);
+  ctx.fillText('ASISTENCIA AL VIAJERO +190 PAISES', 96, ribbonY + 58);
 
   ctx.fillStyle = '#fde047';
   ctx.font = 'bold 9.5px monospace';
@@ -683,7 +683,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#67e8f9';
     ctx.font = '900 8.5px monospace';
-    ctx.fillText('NODO CIENTÃFICO 2.5', bugX + 59, bugY + 36);
+    ctx.fillText('ASISTENCIA AL VIAJERO +190 PAISES', bugX + 59, bugY + 36);
 
     // Live On-Air pulse dot
     const isBlink = Math.floor(Date.now() / 600) % 2 === 0;
@@ -798,7 +798,7 @@ function drawEmergencyPlate(
   ctx.fillStyle = '#00d2ff';
   ctx.font = '900 16px "Arial Black", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('ðŸš€ SEGUROSFLY TV 2.5 // NODO CIENTÃFICO EN ESPERA DE SEÃ‘AL', width / 2, cardY + 31);
+  ctx.fillText('ðŸš€ SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES', width / 2, cardY + 31);
 
   // SEGUROSFLY Faceted Diamond Vector Logo in Center
   drawFacetedDiamondLogo(ctx, width / 2 - 50, cardY + 68, 100, 75);
@@ -819,7 +819,7 @@ function drawEmergencyPlate(
   // Executive info
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 11px monospace';
-  ctx.fillText('CURADURÃA: JAVIER ALBERTO ABREU & CRISTABEL PERNIA | GRUPO FAMILIAR OMEGA VISIÃ“N', width / 2, cardY + 295);
+  ctx.fillText('CURADURÃA: JAVIER ALBERTO ABREU & CRISTABEL PERNIA | GRUPO FAMILIAR FLY GROUP CORP', width / 2, cardY + 295);
 
   // Live Clock
   const currentTime = timeStr || new Date().toLocaleTimeString('es-EC');
@@ -829,7 +829,7 @@ function drawEmergencyPlate(
 
   ctx.fillStyle = '#64748b';
   ctx.font = 'bold 11px sans-serif';
-  ctx.fillText('Â© SEGUROSFLY TV & GRUPO OMEGA VISIÃ“N â€” SEÃ‘AL OFICIAL', width / 2, cardY + 365);
+  ctx.fillText('Â© SEGUROSFLY TV & GRUPO FLY GROUP CORP', width / 2, cardY + 365);
 
   ctx.textAlign = 'left';
 }
@@ -906,6 +906,7 @@ function drawLabel(
   ctx.fillText(text, x + 10, y);
   ctx.restore();
 }
+
 
 
 

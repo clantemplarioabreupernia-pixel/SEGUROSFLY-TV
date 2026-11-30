@@ -74,7 +74,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
     {
       id: 'init-1',
       sender: 'agent',
-      text: 'Â¡Hola, Javier! Soy OMEGA-1, tu copiloto de producciÃ³n para SEGUROSFLY TV (Periodismo de InvestigaciÃ³n y DivulgaciÃ³n TecnolÃ³gica). Estoy calibrada para ayudarte con el anÃ¡lisis de ingenierÃ­a, verificaciÃ³n con Google Trends/Pinpoint, preparaciÃ³n de zÃ³calos para "CrÃ³nicas de la IA" y conmutaciÃ³n de seÃ±ales oficiales de la NASA, ESA, CERN y Google Developers.',
+      text: 'Â¡Hola, Javier! Soy OMEGA-1, tu copiloto de producciÃ³n para SEGUROSFLY TV (Periodismo de InvestigaciÃ³n y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN"CrÃ³nicas de la IA" y conmutaciÃ³n de seÃ±ales oficiales de la NASA, ESA, CERN y Google Developers.',
       time: '08:00',
     },
   ]);
@@ -1114,6 +1114,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
     </div>
   );
 };
+
 
 
 

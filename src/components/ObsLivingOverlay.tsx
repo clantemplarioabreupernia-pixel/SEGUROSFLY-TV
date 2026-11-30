@@ -90,7 +90,7 @@ export const ObsLivingOverlay: React.FC = () => {
   };
 
   const triggerBreakingNews = () => {
-    setBreakingNews("ALERTA CIENTÃFICA: DETECCIÃ“N DE ONDAS GRAVITACIONALES EN COINCIDENCIA CON EVENTO CÃ“SMICO // ANÃLISIS EN VIVO POR OMEGA VISIÃ“N");
+    setBreakingNews("ALERTA CIENTÃFICA: DETECCIÃ“N DE ONDAS GRAVITACIONALES EN COINCIDENCIA CON EVENTO CÃ“SMICO // ANÃLISIS EN VIVO POR FLY GROUP CORP");
     try {
       const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
       const osc = audioCtx.createOscillator();
@@ -311,6 +311,7 @@ export const ObsLivingOverlay: React.FC = () => {
 };
 
 export default ObsLivingOverlay;
+
 
 
 

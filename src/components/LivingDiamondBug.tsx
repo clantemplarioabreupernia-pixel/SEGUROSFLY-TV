@@ -70,8 +70,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
           </div>
           <div className="flex items-center gap-1.5 mt-0.5">
             <span className={`font-mono font-bold tracking-widest text-cyan-300 ${config.subSize}`}>
-              NODO CIENTÃFICO 2.5
-            </span>
+              ASISTENCIA AL VIAJERO +190 PAISES</span>
             <span className="text-[7px] font-mono bg-cyan-950/80 text-cyan-400 px-1 py-0.2 rounded border border-cyan-700/50">
               HD
             </span>
@@ -81,6 +80,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
     </div>
   );
 };
+
 
 
 

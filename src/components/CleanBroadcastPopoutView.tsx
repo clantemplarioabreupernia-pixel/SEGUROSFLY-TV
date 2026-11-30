@@ -38,7 +38,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
   // Character generator
   const [lowerThird, setLowerThird] = useState<LowerThirdConfig>({
     enabled: true,
-    title: 'SEGUROSFLY TV 2.5 // NODO CIENTÃFICO OMEGA VISIÃ“N',
+    title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
     subtitle: 'CURADURÃA PERIODÃSTICA: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD',
     location: 'CUENCA â€” ECUADOR // SEÃ‘AL AEROESPACIAL 24/7',
     theme: 'omega',
@@ -46,7 +46,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
   });
 
   const [tickerText, setTickerText] = useState(
-    'ðŸš€ SEGUROSFLY TV 2.5 // ESTACIÃ“N CIENTÃFICA & AEROESPACIAL // EMISIÃ“N EN DOMINIO PÃšBLICO & ACCESO ABIERTO: NASA TV, CERN, ESA & JAXA // CURADURÃA PERIODÃSTICA: JAVIER ABREU & CRISTABEL PERNIA'
+    'ðŸš€ SEGUROSFLY TV 2.5 // CANAL OFICIAL DE ASISTENCIA AL VIAJERO 24/7'
   );
   const [tickerOffset, setTickerOffset] = useState(0);
 
@@ -376,6 +376,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
     </div>
   );
 };
+
 
 
 

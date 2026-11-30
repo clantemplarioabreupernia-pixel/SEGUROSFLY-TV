@@ -566,7 +566,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onClick={() =>
                     applyPresetLT(
                       'LA EMISORA QUE UNE A LA FAMILIA',
-                      'UNA PRODUCCIÃ“N DE GRUPO OMEGA VISIÃ“N CENTRAL',
+                      'UNA PRODUCCIÃ“N DE GRUPO FLY GROUP CORP',
                       'SEGUROSFLY TV â€” SEÃ‘AL MATRIZ'
                     )
                   }
@@ -695,6 +695,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     </div>
   );
 };
+
 
 
 
