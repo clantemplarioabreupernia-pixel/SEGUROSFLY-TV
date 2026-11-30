@@ -1,5 +1,5 @@
 ﻿import React, { useEffect, useState } from 'react';
-import { SEGUROSFLYDiamondEmblem } from './SEGUROSFLYLogo';
+import { SEGUROSFLYDiamondEmblem } from './CristalLogo';
 
 interface LivingDiamondBugProps {
   className?: string;
@@ -81,6 +81,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
     </div>
   );
 };
+
 
 
 

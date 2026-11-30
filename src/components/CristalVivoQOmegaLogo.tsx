@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import { SEGUROSFLYDiamondEmblem } from './SEGUROSFLYLogo';
+import { SEGUROSFLYDiamondEmblem } from './CristalLogo';
 
 interface SEGUROSFLYVivoQOmegaLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -44,6 +44,7 @@ export const SEGUROSFLYVivoQOmegaLogo: React.FC<SEGUROSFLYVivoQOmegaLogoProps> =
     </div>
   );
 };
+
 
 
 
