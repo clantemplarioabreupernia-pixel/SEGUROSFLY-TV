@@ -45,7 +45,7 @@ export interface LowerThirdConfig {
   title: string;
   subtitle: string;
   location: string;
-  theme: 'omega' | 'classic' | 'gold' | 'minimal';
+  theme: 'SEGUROSFLY' | 'classic' | 'gold' | 'minimal';
   maskHeight?: 'normal' | 'tall_broadcast' | 'compact';
   showLocationPill?: boolean;
   locationPillPosition?: 'top_right' | 'lower_third' | 'hidden';
@@ -168,6 +168,7 @@ export interface LocalSponsorSpot {
   url: string;
   tagline: string;
 }
+
 
 
 

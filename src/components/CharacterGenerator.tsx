@@ -34,7 +34,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
   const [saveSuccessMsg, setSaveSuccessMsg] = useState<string | null>(null);
   const [customPresets, setCustomPresets] = useState<CustomPreset[]>(() => {
     try {
-      const saved = localStorage.getItem('omega_custom_presets_lt');
+      const saved = localStorage.getItem('SEGUROSFLY_custom_presets_lt');
       return saved ? JSON.parse(saved) : [];
     } catch (_) {
       return [];
@@ -51,8 +51,8 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
   // Guardar configuraciÃ³n completa actual en memoria permanente (LocalStorage)
   const handleSaveFullConfig = () => {
     try {
-      localStorage.setItem('omega_current_lower_third', JSON.stringify(lowerThird));
-      localStorage.setItem('omega_current_ticker_items', JSON.stringify(tickerItems));
+      localStorage.setItem('SEGUROSFLY_current_lower_third', JSON.stringify(lowerThird));
+      localStorage.setItem('SEGUROSFLY_current_ticker_items', JSON.stringify(tickerItems));
       showFeedback('Â¡ConfiguraciÃ³n de ZÃ³calos y Cinta Guardada!');
     } catch (e) {
       console.error(e);
@@ -63,8 +63,8 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
   // Restaurar configuraciÃ³n guardada
   const handleRestoreSavedConfig = () => {
     try {
-      const savedLt = localStorage.getItem('omega_current_lower_third');
-      const savedTickers = localStorage.getItem('omega_current_ticker_items');
+      const savedLt = localStorage.getItem('SEGUROSFLY_current_lower_third');
+      const savedTickers = localStorage.getItem('SEGUROSFLY_current_ticker_items');
       if (savedLt) {
         onUpdateLowerThird(JSON.parse(savedLt));
       }
@@ -92,7 +92,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     const updated = [...customPresets, newPreset];
     setCustomPresets(updated);
     try {
-      localStorage.setItem('omega_custom_presets_lt', JSON.stringify(updated));
+      localStorage.setItem('SEGUROSFLY_custom_presets_lt', JSON.stringify(updated));
       showFeedback(`Plantilla "${presetName}" guardada.`);
     } catch (_) {}
   };
@@ -102,7 +102,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     const updated = customPresets.filter((p) => p.id !== id);
     setCustomPresets(updated);
     try {
-      localStorage.setItem('omega_custom_presets_lt', JSON.stringify(updated));
+      localStorage.setItem('SEGUROSFLY_custom_presets_lt', JSON.stringify(updated));
     } catch (_) {}
   };
 
@@ -695,6 +695,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     </div>
   );
 };
+
 
 
 

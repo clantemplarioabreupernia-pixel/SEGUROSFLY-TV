@@ -83,12 +83,13 @@ export const fetchLiveNewsApi = async (): Promise<TickerItem[]> => {
     },
     {
       id: `sci-fb-5`,
-      text: 'ðŸ“œ AVISO EDITORIAL & LEGAL // SEÃ‘AL CURADA BAJO EL AMPARO DEL ART. 19 DDHH, LEY DE COMUNICACIÃ“N Y TRANSFORMACIÃ“N PERIODÃSTICA // DIRECCIÃ“N: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA',
+      text: 'ðŸ“œ AVISO EDITORIAL & LEGAL // SEÃ‘AL CURADA BAJO EL AMPARO DEL ART. 19 DDHH, LEY DE COMUNICACIÃ“N Y TRANSFORMACIÃ“N PERIODÃSTICA // DIRECCIÃ“N: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA',
       category: 'COMUNICADO',
       active: true,
     },
   ];
 };
+
 
 
 

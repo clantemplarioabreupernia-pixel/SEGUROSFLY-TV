@@ -1,7 +1,7 @@
 ﻿import React, { useEffect, useRef, useState } from 'react';
 import { SourceId, LayoutMode, LowerThirdConfig, Channel } from '../types';
 import { CURATED_CHANNELS } from '../data/curatedChannels';
-import { renderProgramCanvas, spawnCristabelHearts } from '../utils/canvasRenderer';
+import { renderProgramCanvas, spawnSEGUROSFLYHearts } from '../utils/canvasRenderer';
 import { Volume2, VolumeX, Maximize2, Minimize2, Disc, Download, Eye, EyeOff, Radio, Heart, Bell, BellOff, Grid } from 'lucide-react';
 import Hls from 'hls.js';
 import { getAcousticAudioEnabled, toggleAcousticAudio, subscribeAcousticAudioState } from '../utils/cristalAcousticPulse';
@@ -39,9 +39,9 @@ export const CleanBroadcastPopoutView: React.FC = () => {
   const [lowerThird, setLowerThird] = useState<LowerThirdConfig>({
     enabled: true,
     title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
-    subtitle: 'CURADURÃA PERIODÃSTICA: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD',
+    subtitle: 'CURADURÃA PERIODÃSTICA: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA // KNIGHT CENTER & GOOGLE CLOUD',
     location: 'CUENCA â€” ECUADOR // SEÃ‘AL AEROESPACIAL 24/7',
-    theme: 'omega',
+    theme: 'SEGUROSFLY',
     maskHeight: 'tall_broadcast',
   });
 
@@ -64,7 +64,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
   useEffect(() => {
     let bc: BroadcastChannel | null = null;
     try {
-      bc = new BroadcastChannel('omega_mcr_sync_channel');
+      bc = new BroadcastChannel('SEGUROSFLY_mcr_sync_channel');
       bc.onmessage = (event) => {
         const data = event.data;
         if (!data) return;
@@ -238,7 +238,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `OMEGA_VISION_BROADCAST_PGM_${Date.now()}.webm`;
+        a.download = `SEGUROSFLY_VISION_BROADCAST_PGM_${Date.now()}.webm`;
         a.click();
       };
       recorder.start();
@@ -376,6 +376,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
     </div>
   );
 };
+
 
 
 

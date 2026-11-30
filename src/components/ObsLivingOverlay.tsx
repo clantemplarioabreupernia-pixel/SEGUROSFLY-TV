@@ -138,7 +138,7 @@ export const ObsLivingOverlay: React.FC = () => {
                 <span className="text-[10px] px-1.5 py-0.2 bg-cyan-950 text-yellow-400 border border-cyan-700 rounded">CIENCIA 24/7</span>
               </div>
               <div className="text-[10px] text-cyan-200 font-bold">
-                NODO OMEGA // {currentChannel.name.substring(0, 42)}
+                NODO SEGUROSFLY // {currentChannel.name.substring(0, 42)}
               </div>
             </div>
           </div>
@@ -146,7 +146,7 @@ export const ObsLivingOverlay: React.FC = () => {
           {/* Legal Attribution Pill */}
           <div className="bg-purple-950/75 backdrop-blur-sm border border-yellow-500/40 px-3 py-1 rounded-lg text-[9px] text-purple-200 flex items-center gap-1.5">
             <ShieldCheck className="w-3 h-3 text-yellow-500 shrink-0" />
-            <span>CURADURÃA PERIODÃSTICA: JAVIER ABREU & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD</span>
+            <span>CURADURÃA PERIODÃSTICA: JAVIER ABREU & SEGUROSFLY PERNIA // KNIGHT CENTER & GOOGLE CLOUD</span>
           </div>
         </div>
 
@@ -258,7 +258,7 @@ export const ObsLivingOverlay: React.FC = () => {
           <div className="flex-1 overflow-hidden relative flex items-center py-3">
              <div className="animate-marquee whitespace-nowrap text-lg font-bold tracking-wide flex gap-16 text-cyan-100">
                <span>ðŸš€ SEÃ‘AL DE TRANSFERENCIA CIENTÃFICA Y TECNOLÃ“GICA // AMPARADA EN EL ART. 19 DE LA DECLARACIÃ“N UNIVERSAL DE DD.HH. Y LA LEY ORGÃNICA DE COMUNICACIÃ“N</span>
-               <span>ðŸ§¬ CURADURÃA PERIODÃSTICA & ANÃLISIS POR LOS ESPECIALISTAS: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA (KNIGHT CENTER & GOOGLE CLOUD)</span>
+               <span>ðŸ§¬ CURADURÃA PERIODÃSTICA & ANÃLISIS POR LOS ESPECIALISTAS: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA (KNIGHT CENTER & GOOGLE CLOUD)</span>
                <span>ðŸ›°ï¸ FUENTES OFICIALES EN DOMINIO PÃšBLICO Y ACCESO ABIERTO: NASA, CERN GINEBRA, ESA EUROPA, JAXA JAPÃ“N & INOCAR ECUADOR</span>
                <span>âš›ï¸ TRANSFORMANDO EL RUIDO INFORMATIVO EN CONOCIMIENTO SOBERANO Y RIGOR CIENTÃFICO</span>
              </div>
@@ -311,6 +311,7 @@ export const ObsLivingOverlay: React.FC = () => {
 };
 
 export default ObsLivingOverlay;
+
 
 
 

@@ -22,7 +22,7 @@ import {
   FolderOpen,
 } from 'lucide-react';
 import { LowerThirdConfig, BoutiqueProduct } from '../types';
-import { spawnCristabelHearts } from '../utils/canvasRenderer';
+import { spawnSEGUROSFLYHearts } from '../utils/canvasRenderer';
 
 export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
   {
@@ -130,14 +130,14 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   }, [catalog]);
 
   const [liveComments, setLiveComments] = useState<Array<{ user: string; text: string; network: string; time: string }>>([
-    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: 'Â¡Cristabel hermosa! Apartame el plan Europa Schengen por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
+    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: 'Â¡SEGUROSFLY hermosa! Apartame el plan Europa Schengen por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
     { user: 'Laura P. (Santa Isabel)', text: 'Â¿Hacen envÃ­os a La UniÃ³n y Yunguilla hoy mismo?', network: 'INSTAGRAM', time: 'Hace 1 min' },
     { user: 'Carmen Delgado (Gualaceo)', text: 'Â¡El plan VIP con Salas Priority Pass estÃ¡ divino! Â¿QuÃ© tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
   ]);
 
   const handleLaunchProduct = (p: BoutiqueProduct) => {
     setActiveProductId(p.id);
-    spawnCristabelHearts(10);
+    spawnSEGUROSFLYHearts(10);
     onPutProductOnAir(
       p.name,
       `ðŸ›ï¸ ${p.description} // PEDIDOS DIRECTOS`,
@@ -153,7 +153,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   };
 
   const handleSoldOut = (p: BoutiqueProduct) => {
-    spawnCristabelHearts(6);
+    spawnSEGUROSFLYHearts(6);
     onSetSoldOutOnAir(p.name);
   };
 
@@ -271,7 +271,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   };
 
   const handleProjectCommentOnAir = (c: { user: string; text: string }) => {
-    spawnCristabelHearts(10);
+    spawnSEGUROSFLYHearts(10);
     onSendCustomLiveMessage(`ðŸ’¬ ${c.user}: "${c.text}" // EN VIVO`);
   };
 
@@ -303,7 +303,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               </h2>
             </div>
             <p className="text-gray-400 text-[10px]">
-              Venta de joyas, plan VIP con Salas Priority Passs, tiendas y mercancÃ­a en vivo con Cristabel PernÃ­a
+              Venta de joyas, plan VIP con Salas Priority Passs, tiendas y mercancÃ­a en vivo con SEGUROSFLY PernÃ­a
             </p>
           </div>
         </div>
@@ -837,6 +837,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     </div>
   );
 };
+
 
 
 

@@ -1,13 +1,13 @@
 ﻿import React from 'react';
-import omegaLogoImg from '../assets/images/omega_logo_1786769454829.jpg';
+import SEGUROSFLYLogoImg from '../assets/images/SEGUROSFLY_logo_1786769454829.jpg';
 
-interface OmegaLogoProps {
+interface SEGUROSFLYLogoProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   showText?: boolean;
   className?: string;
 }
 
-export const OmegaLogo: React.FC<OmegaLogoProps> = ({
+export const SEGUROSFLYLogo: React.FC<SEGUROSFLYLogoProps> = ({
   size = 'md',
   showText = true,
   className = '',
@@ -27,7 +27,7 @@ export const OmegaLogo: React.FC<OmegaLogoProps> = ({
       <div className="relative group shrink-0">
         <div className="absolute -inset-0.5 bg-gradient-to-r from-[#FACC15] via-[#0099ff] to-[#00ff88] rounded-full blur-[4px] opacity-80 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
         <img
-          src={omegaLogoImg}
+          src={SEGUROSFLYLogoImg}
           alt="SEGUROSFLY TV - La emisora que une a la familia"
           className={`relative ${selected.img} rounded-full object-cover border border-[#FACC15] shadow-[0_0_15px_rgba(0,240,255,0.7)]`}
         />
@@ -49,6 +49,7 @@ export const OmegaLogo: React.FC<OmegaLogoProps> = ({
     </div>
   );
 };
+
 
 
 

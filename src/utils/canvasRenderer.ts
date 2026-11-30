@@ -1,17 +1,17 @@
 ﻿import { LayoutMode, LowerThirdConfig, SourceId } from '../types';
-import omegaLogoUrl from '../assets/images/omega_logo_1786769454829.jpg';
+import SEGUROSFLYLogoUrl from '../assets/images/SEGUROSFLY_logo_1786769454829.jpg';
 import SEGUROSFLYLogoUrl from '../assets/images/cristal_tv_logo_1786858596787.jpg';
 
 const SEGUROSFLYLogoImg = new Image();
 SEGUROSFLYLogoImg.src = SEGUROSFLYLogoUrl;
 
-const omegaWatermarkImg = new Image();
-omegaWatermarkImg.src = omegaLogoUrl;
+const SEGUROSFLYWatermarkImg = new Image();
+SEGUROSFLYWatermarkImg.src = SEGUROSFLYLogoUrl;
 
 // =========================================================================
-// BIO-QUANTUM CRISTABEL LIVING HEARTS ENGINE (PHYSICAL GLASSMORPHISM & CAUCHY DISPERSION)
+// BIO-QUANTUM SEGUROSFLY LIVING HEARTS ENGINE (PHYSICAL GLASSMORPHISM & CAUCHY DISPERSION)
 // =========================================================================
-export interface CristabelBioHeart {
+export interface SEGUROSFLYBioHeart {
   x: number;
   y: number;
   vx: number;
@@ -28,7 +28,7 @@ export interface CristabelBioHeart {
   sparkle: number;
 }
 
-let activeHearts: CristabelBioHeart[] = [];
+let activeHearts: SEGUROSFLYBioHeart[] = [];
 let floatingHeartsEnabled = false;
 let lastHeartSpawnTime = 0;
 
@@ -40,8 +40,8 @@ export function isFloatingHeartsEnabled(): boolean {
   return floatingHeartsEnabled;
 }
 
-export function spawnCristabelHearts(count = 8, originX?: number, originY?: number) {
-  const colorTypes: CristabelBioHeart['colorType'][] = ['magenta', 'rose_gold', 'opal_cyan', 'amethyst', 'champagne'];
+export function spawnSEGUROSFLYHearts(count = 8, originX?: number, originY?: number) {
+  const colorTypes: SEGUROSFLYBioHeart['colorType'][] = ['magenta', 'rose_gold', 'opal_cyan', 'amethyst', 'champagne'];
   for (let i = 0; i < count; i++) {
     const x = originX !== undefined ? originX + (Math.random() * 80 - 40) : Math.random() * 1200 + 40;
     const y = originY !== undefined ? originY + (Math.random() * 60 - 30) : 680 + Math.random() * 40;
@@ -74,7 +74,7 @@ function updateAndDrawHearts(ctx: CanvasRenderingContext2D, width: number, heigh
   // Ambient continuous generation of delicate crystal hearts
   if (floatingHeartsEnabled && activeHearts.length < 22 && now - lastHeartSpawnTime > 450) {
     lastHeartSpawnTime = now;
-    spawnCristabelHearts(1, Math.random() * (width - 160) + 80, height - 90);
+    spawnSEGUROSFLYHearts(1, Math.random() * (width - 160) + 80, height - 90);
   }
 
   for (let i = activeHearts.length - 1; i >= 0; i--) {
@@ -697,7 +697,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   }
 
   // =========================================================================
-  // 4. BIO-QUANTUM CRISTABEL LIVING HEARTS INJECTION
+  // 4. BIO-QUANTUM SEGUROSFLY LIVING HEARTS INJECTION
   // =========================================================================
   updateAndDrawHearts(ctx, width, height);
 
@@ -819,7 +819,7 @@ function drawEmergencyPlate(
   // Executive info
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 11px monospace';
-  ctx.fillText('CURADURÃA: JAVIER ALBERTO ABREU & CRISTABEL PERNIA | GRUPO FAMILIAR OMEGA VISIÃ“N', width / 2, cardY + 295);
+  ctx.fillText('CURADURÃA: JAVIER ALBERTO ABREU & SEGUROSFLY PERNIA | GRUPO FAMILIAR SEGUROSFLY VISIÃ“N', width / 2, cardY + 295);
 
   // Live Clock
   const currentTime = timeStr || new Date().toLocaleTimeString('es-EC');
@@ -829,7 +829,7 @@ function drawEmergencyPlate(
 
   ctx.fillStyle = '#64748b';
   ctx.font = 'bold 11px sans-serif';
-  ctx.fillText('Â© SEGUROSFLY TV & GRUPO OMEGA VISIÃ“N â€” SEÃ‘AL OFICIAL', width / 2, cardY + 365);
+  ctx.fillText('Â© SEGUROSFLY TV & GRUPO SEGUROSFLY VISIÃ“N â€” SEÃ‘AL OFICIAL', width / 2, cardY + 365);
 
   ctx.textAlign = 'left';
 }
@@ -906,6 +906,7 @@ function drawLabel(
   ctx.fillText(text, x + 10, y);
   ctx.restore();
 }
+
 
 
 

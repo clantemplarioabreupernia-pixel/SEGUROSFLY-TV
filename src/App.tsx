@@ -20,7 +20,7 @@ import { CristalLogo as SEGUROSFLYLogo } from './components/CristalLogo';
 import { MasterControlBar } from './components/MasterControlBar';
 import { LiveRealityShoppingBar } from './components/LiveRealityShoppingBar';
 import { FloatingMcrDock } from './components/FloatingMcrDock';
-import { OmegaUnifiedAgentPanel } from './components/OmegaUnifiedAgentPanel';
+import { SEGUROSFLYUnifiedAgentPanel } from './components/SEGUROSFLYUnifiedAgentPanel';
 import SEGUROSFLYTvPC from './components/CristalTvPC';
 import { fetchLiveNewsApi } from './services/newsService';
 import { CURATED_CHANNELS } from './data/curatedChannels';
@@ -177,7 +177,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       title: 'FRONTERA ARTEMISA // BASE LUNAR & COHETES SLS DE LA NASA',
       type: 'DOCUMENTAL' as const,
       desc: 'IngenierÃ­a aeroespacial y propulsiÃ³n criogÃ©nica del programa Artemis para el retorno a la Luna',
-      sponsor: 'CuradurÃ­a: Javier Abreu & Cristabel Pernia',
+      sponsor: 'CuradurÃ­a: Javier Abreu & SEGUROSFLY Pernia',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
       videoFileName: 'NASA_ARTEMIS_MISSION_SLS.MP4',
       videoDuration: '20:30',
@@ -515,7 +515,7 @@ export default function App() {
       title: 'SEGUROSFLY // MAS QUE UN SEGURO DE VIAJE',
       subtitle: 'INVESTIGADOR & DESARROLLADOR DE SOFTWARE // GOOGLE CLOUD INNOVATOR & KNIGHT CENTER',
       location: 'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N & DIVULGACIÃ“N',
-      theme: 'omega',
+      theme: 'SEGUROSFLY',
       maskHeight: 'tall_broadcast',
     };
   });
@@ -1023,7 +1023,7 @@ export default function App() {
     const initMasterPeer = () => {
       if (!isSubscribed) return;
 
-      const masterPeerId = `omega-master-${roomId}`;
+      const masterPeerId = `SEGUROSFLY-master-${roomId}`;
       try {
         peerInstance = new Peer(masterPeerId, {
           debug: 0,
@@ -1171,7 +1171,7 @@ export default function App() {
     // Heartbeat to server
     heartbeatInterval = setInterval(async () => {
       if (!isSubscribed) return;
-      registerWithServer(`omega-master-${roomId}`);
+      registerWithServer(`SEGUROSFLY-master-${roomId}`);
       try {
         const res = await fetch(`/api/webrtc/room/${encodeURIComponent(roomId)}`);
         const roomData = await res.json();
@@ -1271,7 +1271,7 @@ export default function App() {
       title: clip.title,
       subtitle: clip.sponsor ? `PAUTA COMERCIAL // ${clip.sponsor}` : `ESPACIO PUBLICITARIO // ${clip.category}`,
       location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
-      theme: 'omega',
+      theme: 'SEGUROSFLY',
       maskHeight: 'tall_broadcast',
     });
   };
@@ -1332,7 +1332,7 @@ export default function App() {
       title: targetTitle,
       subtitle: targetSponsor ? `AUSPICIA: ${targetSponsor} // EN VIVO` : (item.description || 'PROGRAMACIÃ“N CONTINUA 24/7'),
       location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
-      theme: 'omega',
+      theme: 'SEGUROSFLY',
       maskHeight: 'tall_broadcast',
     });
   };
@@ -1448,7 +1448,7 @@ export default function App() {
   useEffect(() => {
     let bc: BroadcastChannel | null = null;
     try {
-      bc = new BroadcastChannel('omega_mcr_sync_channel');
+      bc = new BroadcastChannel('SEGUROSFLY_mcr_sync_channel');
       const mediaVideo = sourcesMapRef.current.get('media');
       const currentMediaUrl = mediaVideo?.src || '';
 
@@ -1560,7 +1560,7 @@ export default function App() {
           </div>
         )}
 
-        {/* CRISTABEL AUDIO ORB (6D PHYSICAL GLASSMORPHISM & REAL-TIME CAUCHY PARTICLES) */}
+        {/* SEGUROSFLY AUDIO ORB (6D PHYSICAL GLASSMORPHISM & REAL-TIME CAUCHY PARTICLES) */}
         <div className="w-full rounded-2xl bg-[#0A2540] border border-amber-400/50 p-4 flex flex-wrap items-center justify-between gap-4 shadow-lg"><div className="flex items-center gap-3"><span className="px-2.5 py-1 rounded bg-amber-400 text-[#0A2540] font-black text-xs">SEGUROSFLY LIVE</span><div><h2 className="text-sm font-black text-white uppercase">MÁS QUE UN SEGURO DE VIAJE • COBERTURA +190 PAÍSES</h2><p className="text-xs text-yellow-400 font-mono">ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA</p></div></div><a href="https://segurosfly.com" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0A2540] font-black text-xs uppercase tracking-wider">COTIZADOR SEGUROSFLY.COM</a></div>
 
         {/* 50% / 50% SPLIT LAYOUT: LEFT SIDE (ALL INSTRUCTIONS, CONTROLS & MODULES) + RIGHT SIDE (PERSISTENT STICKY COMPACT DOCK) */}
@@ -1682,7 +1682,7 @@ export default function App() {
                   title: msg,
                   subtitle: 'INTERACCIÃ“N EN VIVO MULTIREDES (TIKTOK / INSTAGRAM / FACEBOOK)',
                   location: 'CUENCA â€” EN VIVO',
-                  theme: 'omega',
+                  theme: 'SEGUROSFLY',
                   maskHeight: 'tall_broadcast',
                 });
               }}
@@ -1718,8 +1718,8 @@ export default function App() {
               onSetLayout={setLayoutMode}
             />
 
-            {/* 4. EL TELAR CRISTABEL // CUADRO DE MANDO UNIFICADO DE AGENTES & INGESTA RÃPIDA */}
-            <OmegaUnifiedAgentPanel
+            {/* 4. EL TELAR SEGUROSFLY // CUADRO DE MANDO UNIFICADO DE AGENTES & INGESTA RÃPIDA */}
+            <SEGUROSFLYUnifiedAgentPanel
               onSwitchPgmSource={(src) => setPgmSourceId(src)}
               onTriggerCommercialBreak={(dur) => {
                 const clip = mediaClips[0] || INITIAL_MEDIA_CLIPS[0];
@@ -1750,7 +1750,7 @@ export default function App() {
                   title: title,
                   subtitle: sponsor ? `AUSPICIA: ${sponsor}` : (category ? `GÃ‰NERO: ${category}` : 'SEGUROSFLY TV â€” EN VIVO'),
                   location: 'CUENCA â€” SANTA ISABEL',
-                  theme: 'omega',
+                  theme: 'SEGUROSFLY',
                   maskHeight: 'tall_broadcast',
                 });
               }}
@@ -1833,7 +1833,7 @@ export default function App() {
               <strong className="text-white font-bold">SEGUROSFLY TV</strong> â€” ASISTENCIA AL VIAJERO +190 PAISES</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
-            <span>CURADURÃA PERIODÃSTICA: <strong className="text-yellow-400">JAVIER ALBERTO ABREU & CRISTABEL PERNIA</strong></span>
+            <span>CURADURÃA PERIODÃSTICA: <strong className="text-yellow-400">JAVIER ALBERTO ABREU & SEGUROSFLY PERNIA</strong></span>
             <span>|</span>
             <span>PRODUCCIÃ“N: <strong className="text-purple-300">GRUPO FAMILIAR FLY GROUP CORP</strong></span>
             <span>|</span>
@@ -1884,6 +1884,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 

@@ -1,7 +1,7 @@
 ﻿import React, { useRef, useEffect } from 'react';
 import { Volume2, VolumeX, Headphones, ExternalLink, Scissors, Radio, Sparkles } from 'lucide-react';
 import { SourceId, LayoutMode, LowerThirdConfig } from '../types';
-import { renderProgramCanvas, spawnCristabelHearts } from '../utils/canvasRenderer';
+import { renderProgramCanvas, spawnSEGUROSFLYHearts } from '../utils/canvasRenderer';
 
 interface FloatingMcrDockProps {
   pgmSourceId: SourceId;
@@ -126,7 +126,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                 u.searchParams.set('mode', 'broadcast');
                 window.open(
                   u.toString(),
-                  'OmegaBroadcastPGM',
+                  'SEGUROSFLYBroadcastPGM',
                   'width=1920,height=1080,menubar=no,toolbar=no,location=no,status=no,resizable=yes'
                 );
               }}
@@ -164,7 +164,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
             const rect = e.currentTarget.getBoundingClientRect();
             const clickX = ((e.clientX - rect.left) / rect.width) * 1920;
             const clickY = ((e.clientY - rect.top) / rect.height) * 1080;
-            spawnCristabelHearts(8, clickX, clickY);
+            spawnSEGUROSFLYHearts(8, clickX, clickY);
           }}
           className="relative aspect-video w-full max-h-[36vh] bg-black rounded-lg overflow-hidden border border-red-900/60 cursor-pointer group shadow-inner mx-auto"
           title="Haz clic sobre la pantalla para emitir corazones al aire"
@@ -246,6 +246,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
     </div>
   );
 };
+
 
 
 

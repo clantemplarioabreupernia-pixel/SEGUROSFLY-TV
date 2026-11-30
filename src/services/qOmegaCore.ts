@@ -1,5 +1,5 @@
 ﻿/**
- * Q-Omega Core Engine Module
+ * Q-SEGUROSFLY Core Engine Module
  * Implementation of PUF Hardware Integrity Validation,
  * Formal Logic Guard FSM, and High-Performance Flat Arrays Memory Management.
  */
@@ -109,6 +109,7 @@ export class FormalLogicGuard {
 
 export const globalSovereignNode = new SovereignNodeEngine();
 export const globalFormalLogicGuard = new FormalLogicGuard();
+
 
 
 

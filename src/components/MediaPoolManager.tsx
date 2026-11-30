@@ -34,7 +34,7 @@ const LOCAL_SPONSORS_PRESETS: LocalSponsorSpot[] = [
     tagline: 'EquÃ­pate para el torneo cantonal de Santa Isabel.',
   },
   {
-    id: 'spot-promo-omega',
+    id: 'spot-promo-SEGUROSFLY',
     name: 'Promo Institucional // Grupo SEGUROSFLY',
     category: 'PROMO',
     sponsor: 'Grupo SEGUROSFLY',
@@ -339,6 +339,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
     </div>
   );
 };
+
 
 
 

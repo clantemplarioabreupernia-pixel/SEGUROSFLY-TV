@@ -38,7 +38,7 @@ interface RawBatchVideo {
   type?: ScheduleItem['type'];
 }
 
-interface OmegaUnifiedAgentPanelProps {
+interface SEGUROSFLYUnifiedAgentPanelProps {
   onSwitchPgmSource?: (source: SourceId) => void;
   onTriggerCommercialBreak?: (durationSeconds?: number) => void;
   onApplyGeneratedSchedule?: (newItems: ScheduleItem[], replaceAllDays?: boolean) => void;
@@ -48,7 +48,7 @@ interface OmegaUnifiedAgentPanelProps {
   isPhoneConnected?: boolean;
 }
 
-export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
+export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelProps> = ({
   onSwitchPgmSource,
   onTriggerCommercialBreak,
   onApplyGeneratedSchedule,
@@ -58,7 +58,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
   isPhoneConnected = false,
 }) => {
   // Essence tab selection
-  const [activeTab, setActiveTab] = useState<'omega1' | 'architect' | 'l2'>('omega1');
+  const [activeTab, setActiveTab] = useState<'SEGUROSFLY1' | 'architect' | 'l2'>('SEGUROSFLY1');
 
   // Voice Interaction State
   const [isListening, setIsListening] = useState<boolean>(false);
@@ -74,7 +74,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
     {
       id: 'init-1',
       sender: 'agent',
-      text: 'Â¡Hola, Javier! Soy OMEGA-1, tu copiloto de producciÃ³n para SEGUROSFLY TV (Periodismo de InvestigaciÃ³n y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN"CrÃ³nicas de la IA" y conmutaciÃ³n de seÃ±ales oficiales de la NASA, ESA, CERN y Google Developers.',
+      text: 'Â¡Hola, Javier! Soy FLY-BOT, tu copiloto de producciÃ³n para SEGUROSFLY TV (Periodismo de InvestigaciÃ³n y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN"CrÃ³nicas de la IA" y conmutaciÃ³n de seÃ±ales oficiales de la NASA, ESA, CERN y Google Developers.',
       time: '08:00',
     },
   ]);
@@ -280,7 +280,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
         title: action.title || 'SEGUROSFLY TV EN VIVO',
         subtitle: action.subtitle || 'CUENCA â€” SANTA ISABEL',
         location: action.location || 'CUENCA // EN VIVO',
-        theme: 'omega',
+        theme: 'SEGUROSFLY',
         maskHeight: 'tall_broadcast',
       });
       return `ZÃ³calo al aire: "${action.title}"`;
@@ -306,8 +306,8 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
     setIsAiLoading(true);
 
     try {
-      // Call server backend endpoint for OMEGA-1
-      const res = await fetch('/api/agent/omega-1', {
+      // Call server backend endpoint for FLY-BOT
+      const res = await fetch('/api/agent/FLY-BOT', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -325,7 +325,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
 
       if (res.ok) {
         const data = await res.json();
-        agentText = data.response || 'Comando procesado por OMEGA-1.';
+        agentText = data.response || 'Comando procesado por FLY-BOT.';
         if (data.action) {
           actionApplied = executeMasterAction(data.action);
         }
@@ -346,7 +346,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
     } catch (err) {
       // Offline fallback handling
       const lower = text.toLowerCase();
-      let fallbackText = `[OMEGA-1]: Recibido operador. `;
+      let fallbackText = `[FLY-BOT]: Recibido operador. `;
       let actionApplied = '';
 
       if (lower.includes('mÃ³vil') || lower.includes('celular') || lower.includes('reportero')) {
@@ -365,7 +365,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
             title: 'CRÃ“NICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
             subtitle: 'ANÃLISIS DE INGENIERÃA: ARQUITECTURA DE AGENTES, VERTEX AI Y CLOUD',
             location: 'LABORATORIO DE DESARROLLO // JAVIER ABREU',
-            theme: 'omega',
+            theme: 'SEGUROSFLY',
             maskHeight: 'tall_broadcast',
           });
         }
@@ -378,7 +378,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
             title: 'PERIODISMO DE DATOS & FACT-CHECKING // GNI & PINPOINT',
             subtitle: 'VERIFICACIÃ“N TÃ‰CNICA DE FUENTES CON GOOGLE TRENDS Y HERRAMIENTAS GNI',
             location: 'SALA DE REDACCIÃ“N // INVESTIGACIÃ“N CIENTÃFICA',
-            theme: 'omega',
+            theme: 'SEGUROSFLY',
             maskHeight: 'tall_broadcast',
           });
         }
@@ -392,7 +392,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
             title: 'MISIÃ“N ARTEMIS // BASE LUNAR & PROPULSIÃ“N SLS',
             subtitle: 'SEÃ‘AL OFICIAL NASA TV EN DOMINIO PÃšBLICO // ANÃLISIS DE TELEMETRÃA',
             location: 'CABO CAÃ‘AVERAL â€” CENTRO KENNEDY',
-            theme: 'omega',
+            theme: 'SEGUROSFLY',
             maskHeight: 'tall_broadcast',
           });
         }
@@ -572,7 +572,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
                 ? 'bg-gradient-to-r from-red-600 via-amber-400 to-amber-500 scale-110 ring-4 ring-amber-400/50 animate-pulse'
                 : 'bg-gradient-to-r from-yellow-400 via-blue-600 to-yellow-500 hover:scale-105 ring-2 ring-yellow-400/40'
             }`}
-            title="Presiona para hablar con OMEGA-1 y Cristabel"
+            title="Presiona para hablar con FLY-BOT y SEGUROSFLY"
           >
             {isListening ? (
               <Mic className="w-5 h-5 text-white animate-bounce" />
@@ -627,17 +627,17 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
       {/* 2. ESSENCE SELECTOR (PESTAÃ‘AS DE AGENTES) */}
       <div className="flex flex-wrap items-center justify-between gap-2 mt-3 mb-3 bg-[#080d1d] p-1.5 rounded-xl border border-[#182240]">
         <div className="flex flex-wrap items-center gap-1 sm:gap-2">
-          {/* Tab 1: OMEGA-1 & Cristabel */}
+          {/* Tab 1: FLY-BOT & SEGUROSFLY */}
           <button
-            onClick={() => setActiveTab('omega1')}
+            onClick={() => setActiveTab('SEGUROSFLY1')}
             className={`px-3 py-2 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all ${
-              activeTab === 'omega1'
+              activeTab === 'SEGUROSFLY1'
                 ? 'bg-gradient-to-r from-yellow-400 to-blue-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]'
                 : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
             }`}
           >
             <Sparkles className="w-4 h-4 text-yellow-400" />
-            <span>1. CRISTABEL & OMEGA-1 (VOZ Y CONTROL)</span>
+            <span>1. SEGUROSFLY & FLY-BOT (VOZ Y CONTROL)</span>
           </button>
 
           {/* Tab 2: El Arquitecto (Batch Ingest & Grid Sequencer) */}
@@ -692,9 +692,9 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* PESTAÃ‘A 1: CRISTABEL & OMEGA-1 (DIÃLOGO POR VOZ Y CONSOLA DE EMISIÃ“N)     */}
+      {/* PESTAÃ‘A 1: SEGUROSFLY & FLY-BOT (DIÃLOGO POR VOZ Y CONSOLA DE EMISIÃ“N)     */}
       {/* ========================================================================= */}
-      {activeTab === 'omega1' && (
+      {activeTab === 'SEGUROSFLY1' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
           {/* Left Column: Quick TV Command Chips */}
           <div className="lg:col-span-4 bg-[#080d1d] border border-[#1a2548] p-3 rounded-xl flex flex-col gap-2">
@@ -703,7 +703,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
               Ã“rdenes RÃ¡pidas al MÃ¡ster
             </span>
             <p className="text-[11px] text-gray-400">
-              Haz clic o pÃ­dele por voz a OMEGA-1 cualquiera de estas acciones:
+              Haz clic o pÃ­dele por voz a FLY-BOT cualquiera de estas acciones:
             </p>
 
             <div className="grid grid-cols-1 gap-1.5 mt-1">
@@ -767,7 +767,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
                   className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div className="flex items-center gap-1.5 text-[10px] text-gray-400 font-mono mb-0.5">
-                    <span>{msg.sender === 'user' ? 'OPERADOR' : 'CRISTABEL & OMEGA-1'}</span>
+                    <span>{msg.sender === 'user' ? 'OPERADOR' : 'SEGUROSFLY & FLY-BOT'}</span>
                     <span>â€¢ {msg.time}</span>
                   </div>
 
@@ -1114,6 +1114,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
     </div>
   );
 };
+
 
 
 

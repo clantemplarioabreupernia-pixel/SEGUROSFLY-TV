@@ -111,7 +111,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `PROGRAMA_OMEGA_VISION_${new Date().toISOString().substring(0, 10)}.webm`;
+        a.download = `PROGRAMA_SEGUROSFLY_VISION_${new Date().toISOString().substring(0, 10)}.webm`;
         a.click();
       };
 
@@ -145,7 +145,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
     u.searchParams.set('mode', 'broadcast');
     window.open(
       u.toString(),
-      'OmegaBroadcastPGM',
+      'SEGUROSFLYBroadcastPGM',
       'width=1920,height=1080,menubar=no,toolbar=no,location=no,status=no,resizable=yes'
     );
   };
@@ -310,6 +310,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
     </div>
   );
 };
+
 
 
 

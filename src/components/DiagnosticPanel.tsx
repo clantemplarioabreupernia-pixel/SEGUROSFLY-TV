@@ -1,7 +1,7 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Activity, ShieldCheck, Cpu, Radio, BarChart2, Info, Lock, Zap, RefreshCw, Layers } from 'lucide-react';
 import { PlayerStats, Channel } from '../types';
-import { globalSovereignNode, globalFormalLogicGuard, HARDWARE_PUF_ROOT, PUFVerificationResult, DataBandState } from '../services/qOmegaCore';
+import { globalSovereignNode, globalFormalLogicGuard, HARDWARE_PUF_ROOT, PUFVerificationResult, DataBandState } from '../services/qSEGUROSFLYCore';
 
 interface DiagnosticPanelProps {
   stats: PlayerStats;
@@ -9,7 +9,7 @@ interface DiagnosticPanelProps {
 }
 
 export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, currentChannel }) => {
-  const [activeTab, setActiveTab] = useState<'telemetry' | 'audio' | 'qomega' | 'nodeInfo'>('qomega');
+  const [activeTab, setActiveTab] = useState<'telemetry' | 'audio' | 'qSEGUROSFLY' | 'nodeInfo'>('qSEGUROSFLY');
   const [pufResult, setPufResult] = useState<PUFVerificationResult>(() =>
     globalSovereignNode.verifyHardwarePUF(HARDWARE_PUF_ROOT)
   );
@@ -31,15 +31,15 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
         <div className="flex flex-wrap items-center justify-between border-b border-gray-900 pb-2 mb-4 gap-2">
           <div className="flex flex-wrap items-center gap-1 sm:gap-2 text-xs">
             <button
-              onClick={() => setActiveTab('qomega')}
+              onClick={() => setActiveTab('qSEGUROSFLY')}
               className={`px-3 py-1.5 rounded font-bold transition-all flex items-center gap-1.5 ${
-                activeTab === 'qomega'
+                activeTab === 'qSEGUROSFLY'
                   ? 'bg-gradient-to-r from-yellow-400 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.5)]'
                   : 'bg-[#0f0f18] text-gray-400 hover:text-white'
               }`}
             >
               <Cpu className="w-3.5 h-3.5 text-yellow-400 animate-pulse" />
-              <span>ARQUITECTURA Q-OMEGA</span>
+              <span>ARQUITECTURA Q-SEGUROSFLY</span>
             </button>
 
             <button
@@ -85,8 +85,8 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
           </div>
         </div>
 
-        {/* Tab: Q-Omega Core Architecture */}
-        {activeTab === 'qomega' && (
+        {/* Tab: Q-SEGUROSFLY Core Architecture */}
+        {activeTab === 'qSEGUROSFLY' && (
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* PUF Hardware Root */}
@@ -154,7 +154,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
             {/* Action Bar for PUF Verification */}
             <div className="bg-[#0a1020] border border-cyan-800/40 p-3 rounded-lg flex items-center justify-between flex-wrap gap-2">
               <div className="text-[11px] text-gray-300">
-                <span className="text-yellow-400 font-bold">NÃšCLEO SOBERANO Q-OMEGA:</span> Operando en silicio local con autarquÃ­a total de emisiÃ³n 24/7.
+                <span className="text-yellow-400 font-bold">NÃšCLEO SOBERANO Q-SEGUROSFLY:</span> Operando en silicio local con autarquÃ­a total de emisiÃ³n 24/7.
               </div>
               <button
                 onClick={handleReverifyPUF}
@@ -221,7 +221,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
           <div className="p-4 bg-[#0b0b12] border border-gray-900 rounded text-xs text-gray-300 leading-relaxed">
             <div className="flex items-center gap-2 font-bold text-red-500 text-sm mb-2 uppercase">
               <Radio className="w-4 h-4" />
-              <span>CENTRO DE MEDIOS OMEGA // NODO BROADCAST CENTRAL</span>
+              <span>CENTRO DE MEDIOS SEGUROSFLY // NODO BROADCAST CENTRAL</span>
             </div>
             <p className="mb-2">
               <strong className="text-white">PROCESAMIENTO:</strong> Plataforma de emisiÃ³n de video en alta definiciÃ³n con integraciÃ³n de protocolos HLS y sincronizaciÃ³n directa AETHER-9.
@@ -235,6 +235,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
     </div>
   );
 };
+
 
 
 

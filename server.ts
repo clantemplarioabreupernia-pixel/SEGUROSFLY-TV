@@ -31,8 +31,8 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Agent 1: OMEGA-1 (Conversational Guide & Studio Director)
-app.post("/api/agent/omega-1", async (req, res) => {
+// Agent 1: FLY-BOT (Conversational Guide & Studio Director)
+app.post("/api/agent/FLY-BOT", async (req, res) => {
   try {
     const { message, context } = req.body;
     const client = getGenAIClient();
@@ -40,7 +40,7 @@ app.post("/api/agent/omega-1", async (req, res) => {
     if (!client) {
       // Deterministic Local Fallback Mode (Zero latency / Offline)
       const cleanMsg = (message || "").toLowerCase();
-      let responseText = `[OMEGA-1]: Recibido operador. El canal Cristal TV transmite de forma continua. `;
+      let responseText = `[FLY-BOT]: Recibido operador. El canal Cristal TV transmite de forma continua. `;
       let action: any = null;
 
       if (cleanMsg.includes("cÃ¡mara 1") || cleanMsg.includes("estudio") || cleanMsg.includes("pc")) {
@@ -63,7 +63,7 @@ app.post("/api/agent/omega-1", async (req, res) => {
       }
 
       return res.json({
-        agent: "OMEGA-1",
+        agent: "FLY-BOT",
         mode: "LOCAL_DETERMINISTIC",
         response: responseText,
         action,
@@ -71,7 +71,7 @@ app.post("/api/agent/omega-1", async (req, res) => {
     }
 
     // Inferencia con Gemini 3.7 Flash
-    const systemPrompt = `Eres OMEGA-1 y Cristabel, la inteligencia artificial de cabecera y directora tÃ©cnica de emisiÃ³n de 'Cristal TV' (La emisora que une a la familia, transmitiendo en vivo desde Cuenca y Santa Isabel, Ecuador).
+    const systemPrompt = `Eres FLY-BOT y SEGUROSFLY, la inteligencia artificial de cabecera y directora tÃ©cnica de emisiÃ³n de 'Cristal TV' (La emisora que une a la familia, transmitiendo en vivo desde Cuenca y Santa Isabel, Ecuador).
 Tu tono es empÃ¡tico, profesional, claro y Ã¡gil. Respondes en espaÃ±ol.
 Puedes conversar con el operador de televisiÃ³n y ademÃ¡s ejecutar comandos del mÃ¡ster de emisiÃ³n.
 
@@ -89,13 +89,13 @@ Contexto del canal actual: ${JSON.stringify(context || {})}`;
 
     const aiRes = await client.models.generateContent({
       model: "gemini-3.7-flash",
-      contents: message || "Hola OMEGA-1, Â¿cuÃ¡l es el estado de la transmisiÃ³n?",
+      contents: message || "Hola FLY-BOT, Â¿cuÃ¡l es el estado de la transmisiÃ³n?",
       config: {
         systemInstruction: systemPrompt,
       },
     });
 
-    const rawText = aiRes.text || "Comando procesado por OMEGA-1.";
+    const rawText = aiRes.text || "Comando procesado por FLY-BOT.";
     
     // Parse any action block
     let action: any = null;
@@ -109,16 +109,16 @@ Contexto del canal actual: ${JSON.stringify(context || {})}`;
     }
 
     return res.json({
-      agent: "OMEGA-1",
+      agent: "FLY-BOT",
       mode: "AI_GEMINI",
       response: cleanText,
       action,
     });
   } catch (error: any) {
     return res.json({
-      agent: "OMEGA-1",
+      agent: "FLY-BOT",
       mode: "FALLBACK_ON_ERROR",
-      response: `[OMEGA-1]: He recibido tu mensaje. Transmitiendo en vivo a 60 FPS con alta fidelidad.`,
+      response: `[FLY-BOT]: He recibido tu mensaje. Transmitiendo en vivo a 60 FPS con alta fidelidad.`,
       action: null,
     });
   }
@@ -297,7 +297,7 @@ app.post("/api/webrtc/reporter-heartbeat", (req, res) => {
 
   const room: RoomState = activeRooms.get(roomId) || {
     roomId,
-    masterPeerId: `omega-master-${roomId}`,
+    masterPeerId: `SEGUROSFLY-master-${roomId}`,
     masterActiveAt: Date.now(),
   };
 
@@ -326,7 +326,7 @@ app.get("/api/webrtc/room/:roomId", (req, res) => {
     return res.json({
       exists: false,
       roomId,
-      suggestedMasterPeerId: `omega-master-${roomId}`,
+      suggestedMasterPeerId: `SEGUROSFLY-master-${roomId}`,
       masterOnline: false,
     });
   }
@@ -388,6 +388,7 @@ async function startServer() {
 }
 
 startServer();
+
 
 
 

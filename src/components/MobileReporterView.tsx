@@ -47,7 +47,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
       const urlRoom = p.get('room');
       if (urlRoom) return urlRoom;
     }
-    return propRoomId || (typeof window !== 'undefined' ? localStorage.getItem('omega_studio_room_id') || 'SEGUROSFLY-tv-central' : 'SEGUROSFLY-tv-central');
+    return propRoomId || (typeof window !== 'undefined' ? localStorage.getItem('SEGUROSFLY_studio_room_id') || 'SEGUROSFLY-tv-central' : 'SEGUROSFLY-tv-central');
   });
 
   // Mode Selector: 'reporter' (Transmisor a PC MÃ¡ster) vs 'pocket_master' (Consola de Bolsillo AutÃ³noma)
@@ -69,7 +69,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
   const [tallyState, setTallyState] = useState<'pgm' | 'pvw' | 'standby'>('pgm');
   const [studioMessage, setStudioMessage] = useState<string>('');
   const [masterOnline, setMasterOnline] = useState<boolean>(false);
-  const [targetMasterPeerId, setTargetMasterPeerId] = useState<string>(`omega-master-${currentRoomId}`);
+  const [targetMasterPeerId, setTargetMasterPeerId] = useState<string>(`SEGUROSFLY-master-${currentRoomId}`);
 
   // Return Video from Master PC (IFB / SeÃ±al de Retorno de la EmisiÃ³n)
   const [returnStream, setReturnStream] = useState<MediaStream | null>(null);
@@ -77,7 +77,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
   const [returnAudioMuted, setReturnAudioMuted] = useState(false);
 
   // Reporter / Presenter Identity
-  const [reporterName, setReporterName] = useState('CRISTABEL PERNÃA (REALITY CUENCA)');
+  const [reporterName, setReporterName] = useState('SEGUROSFLY PERNÃA (REALITY CUENCA)');
   const [reporterLocation, setReporterLocation] = useState('CUENCA â€” SANTA ISABEL');
   const [isEditingMeta, setIsEditingMeta] = useState(false);
   const [isEditingRoom, setIsEditingRoom] = useState(false);
@@ -90,7 +90,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
     subtitle: 'CURADURÃA PERIODÃSTICA: SEGUROSFLY & ASISTENCIA 24/7',
     location: 'CUENCA â€” ECUADOR // SEÃ‘AL AEROESPACIAL 24/7',
-    theme: 'omega',
+    theme: 'SEGUROSFLY',
     maskHeight: 'tall_broadcast',
   });
   const [pocketLogoActive, setPocketLogoActive] = useState(true);
@@ -233,7 +233,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
       } catch (_) {}
 
       const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-      const myReporterId = `omega-reporter-${currentRoomId}-${randomSuffix}`;
+      const myReporterId = `SEGUROSFLY-reporter-${currentRoomId}-${randomSuffix}`;
       setPeerId(myReporterId);
 
       peer = new Peer(myReporterId, {
@@ -336,7 +336,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
   const connectToStudio = (peerInstance: Peer, localStream: MediaStream) => {
     try {
-      const masterTargetId = `omega-master-${currentRoomId}`;
+      const masterTargetId = `SEGUROSFLY-master-${currentRoomId}`;
       setConnectionStatus('connecting');
 
       // 1. Initiate Outgoing Audio/Video Call to Master PC
@@ -825,7 +825,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                       title: reporterName.toUpperCase(),
                       subtitle: 'REPORTERO DE EXTERIORES // TRANSMISIÃ“N EN DIRECTO',
                       location: reporterLocation.toUpperCase(),
-                      theme: 'omega',
+                      theme: 'SEGUROSFLY',
                       maskHeight: 'tall_broadcast',
                     },
                   });
@@ -979,6 +979,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     </div>
   );
 };
+
 
 
 
