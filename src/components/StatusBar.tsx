@@ -1,6 +1,6 @@
 ﻿import React, { useState, useEffect } from 'react';
 import { Radio, ShieldCheck, Clock, CheckCircle2, Activity, Wifi } from 'lucide-react';
-import { SEGUROSFLYLogo } from './SEGUROSFLYLogo';
+import { CristalLogo as SEGUROSFLYLogo } from './SEGUROSFLYLogo';
 
 interface StatusBarProps {
   nodeName?: string;
@@ -76,6 +76,7 @@ export const StatusBar: React.FC<StatusBarProps> = ({
     </div>
   );
 };
+
 
 
 

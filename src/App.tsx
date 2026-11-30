@@ -15,7 +15,7 @@ import { CleanBroadcastPopoutView } from './components/CleanBroadcastPopoutView'
 import { ObsLivingOverlay } from './components/ObsLivingOverlay';
 import { StudioCamNarrationBar } from './components/StudioCamNarrationBar';
 import { DiagnosticPanel } from './components/DiagnosticPanel';
-import { SEGUROSFLYLogo } from './components/CristalLogo';
+import { CristalLogo as SEGUROSFLYLogo } from './components/CristalLogo';
 import { CristabelAudioOrb } from './components/CristabelAudioOrb';
 import { MasterControlBar } from './components/MasterControlBar';
 import { LiveRealityShoppingBar } from './components/LiveRealityShoppingBar';
@@ -1885,6 +1885,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 

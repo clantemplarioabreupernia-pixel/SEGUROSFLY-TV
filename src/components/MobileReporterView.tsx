@@ -28,7 +28,7 @@ import {
   CheckCircle2,
   AlertTriangle,
 } from 'lucide-react';
-import { SEGUROSFLYLogo } from './SEGUROSFLYLogo';
+import { CristalLogo as SEGUROSFLYLogo } from './SEGUROSFLYLogo';
 import { ScheduleItem, LowerThirdConfig } from '../types';
 
 interface MobileReporterViewProps {
@@ -979,6 +979,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     </div>
   );
 };
+
 
 
 
