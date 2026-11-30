@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+﻿import React, { useRef, useState, useEffect } from 'react';
 import { Monitor, Video, Disc, Download, X, Maximize2, Radio, Volume2, VolumeX, ExternalLink, Eye, EyeOff, Sparkles, Tv, Bell, BellOff } from 'lucide-react';
 import { LayoutMode, LowerThirdConfig, SourceId } from '../types';
 import { renderProgramCanvas } from '../utils/canvasRenderer';
@@ -67,7 +67,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
             tickerText,
             tickerOffset,
             showBugLogo: localBugLogo,
-            stationName: 'OMEGA VISION',
+            stationName: 'SEGUROSFLY',
           });
         }
       }
@@ -120,7 +120,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
       setIsRecording(true);
     } catch (e) {
       console.error(e);
-      alert('Error al iniciar la grabación local.');
+      alert('Error al iniciar la grabaciÃ³n local.');
     }
   };
 
@@ -175,11 +175,11 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
               <h2 className="text-white font-black text-xs sm:text-sm uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-200 to-cyan-300">
-                CRISTAL TV // SALIDA MASTER AL AIRE (1080p 60FPS)
+                SEGUROSFLY TV // SALIDA MASTER AL AIRE (1080p 60FPS)
               </h2>
             </div>
             <p className="text-[10px] text-pink-400 font-bold">
-              DIAMANTE DE CRISTAL VIVO &bull; DISPERSIÓN CAUCHY n(λ)=A+B/λ²
+              DIAMANTE DE SEGUROSFLY VIVO &bull; DISPERSIÃ“N CAUCHY n(Î»)=A+B/Î»Â²
             </p>
           </div>
         </div>
@@ -310,6 +310,10 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
     </div>
   );
 };
+
+
+
+
 
 
 

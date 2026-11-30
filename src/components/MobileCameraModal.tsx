@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Smartphone,
   QrCode,
@@ -32,8 +32,8 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
   onClose,
   onConnectCustomStream,
   isPhoneConnected = false,
-  reporterName = 'CAM 2 // REPORTERO MÓVIL',
-  roomId = 'cristal-tv-central',
+  reporterName = 'CAM 2 // REPORTERO MÃ“VIL',
+  roomId = 'SEGUROSFLY-tv-central',
   onChangeRoomId,
 }) => {
   const [copied, setCopied] = useState(false);
@@ -57,7 +57,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
         },
       })
         .then((url) => setQrCodeDataUrl(url))
-        .catch((err) => console.error('Error generando código QR:', err));
+        .catch((err) => console.error('Error generando cÃ³digo QR:', err));
     }
   }, [isOpen, roomLink]);
 
@@ -90,7 +90,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
   };
 
   const handleGenerateRandomPin = () => {
-    const randomPin = `cristal-${Math.floor(1000 + Math.random() * 9000)}`;
+    const randomPin = `SEGUROSFLY-${Math.floor(1000 + Math.random() * 9000)}`;
     setInputRoom(randomPin);
     if (onChangeRoomId) {
       onChangeRoomId(randomPin);
@@ -112,14 +112,14 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
           <div className="flex items-center gap-2">
             <Smartphone className="w-5 h-5 text-emerald-400 animate-pulse" />
             <h2 className="text-white font-black text-sm sm:text-base uppercase tracking-wider">
-              ENLACE MÓVIL ⇄ PC // CAM 2
+              ENLACE MÃ“VIL â‡„ PC // CAM 2
             </h2>
           </div>
 
           {isPhoneConnected ? (
             <span className="bg-emerald-500 text-black text-[10px] font-black px-2.5 py-1 rounded-full flex items-center gap-1 shadow-[0_0_12px_rgba(16,185,129,0.8)]">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>MÓVIL EN VIVO</span>
+              <span>MÃ“VIL EN VIVO</span>
             </span>
           ) : (
             <span className="bg-amber-950/80 text-amber-300 border border-amber-600/80 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
@@ -134,7 +134,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
           <div className="flex items-center gap-2">
             <Radio className="w-4 h-4 text-cyan-400" />
             <div className="text-left">
-              <span className="text-[9px] text-gray-400 uppercase block font-bold">CÓDIGO DE SALA / PIN DE TRANSMISIÓN:</span>
+              <span className="text-[9px] text-gray-400 uppercase block font-bold">CÃ“DIGO DE SALA / PIN DE TRANSMISIÃ“N:</span>
               <strong className="text-cyan-300 text-xs font-mono tracking-wider uppercase">{roomId}</strong>
             </div>
           </div>
@@ -150,7 +150,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
             <button
               onClick={handleGenerateRandomPin}
               className="bg-cyan-950 hover:bg-cyan-900 text-cyan-300 text-[10px] px-2 py-1 rounded border border-cyan-800 font-bold flex items-center gap-1"
-              title="Generar nuevo PIN único"
+              title="Generar nuevo PIN Ãºnico"
             >
               <RefreshCw className="w-3 h-3" />
               NUEVO PIN
@@ -164,7 +164,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
               type="text"
               value={inputRoom}
               onChange={(e) => setInputRoom(e.target.value)}
-              placeholder="Ejemplo: cristal-vivo-1"
+              placeholder="Ejemplo: SEGUROSFLY-vivo-1"
               className="flex-1 bg-black border border-cyan-800 text-xs text-cyan-300 p-2 rounded outline-none font-mono"
             />
             <button
@@ -177,7 +177,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
         )}
 
         <p className="text-xs text-gray-300 leading-relaxed mb-4">
-          Transmite la cámara y micrófono de cualquier celular directamente a la PC en <strong className="text-emerald-400">CAM 2</strong> con video de retorno de estudio bidireccional y latencia ultra baja.
+          Transmite la cÃ¡mara y micrÃ³fono de cualquier celular directamente a la PC en <strong className="text-emerald-400">CAM 2</strong> con video de retorno de estudio bidireccional y latencia ultra baja.
         </p>
 
         {/* QR Code and Quick Scan Box */}
@@ -200,10 +200,10 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
           <div className="flex flex-col gap-2 text-xs text-left">
             <span className="text-emerald-400 font-bold uppercase flex items-center gap-1.5">
               <Zap className="w-4 h-4 text-yellow-400" />
-              1. ESCANEA EL CÓDIGO QR CON EL CELULAR
+              1. ESCANEA EL CÃ“DIGO QR CON EL CELULAR
             </span>
             <p className="text-gray-300 text-[11px] leading-relaxed">
-              Abre la cámara de tu teléfono y enfoca este código QR. Se abrirá la consola móvil en vivo y se enlazará automáticamente con esta PC.
+              Abre la cÃ¡mara de tu telÃ©fono y enfoca este cÃ³digo QR. Se abrirÃ¡ la consola mÃ³vil en vivo y se enlazarÃ¡ automÃ¡ticamente con esta PC.
             </p>
             <div className="flex items-center gap-2 pt-1">
               <button
@@ -211,7 +211,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
                 className="bg-emerald-950 hover:bg-emerald-800 text-emerald-300 hover:text-white border border-emerald-600 px-3 py-1.5 rounded text-[11px] font-bold flex items-center gap-1.5 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>PROBAR EN OTRA PESTAÑA / VENTANA</span>
+                <span>PROBAR EN OTRA PESTAÃ‘A / VENTANA</span>
               </button>
             </div>
           </div>
@@ -244,7 +244,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
         <form onSubmit={handleConnectStream} className="bg-[#04060f] p-3.5 rounded-xl border border-gray-800 text-left">
           <span className="text-cyan-400 font-bold text-xs uppercase block mb-2 flex items-center gap-1.5">
             <Globe className="w-4 h-4 text-cyan-400" />
-            OPCIÓN 3: ENLACE RTMP / HLS / RTSP PERSONALIZADO
+            OPCIÃ“N 3: ENLACE RTMP / HLS / RTSP PERSONALIZADO
           </span>
           <div className="space-y-2">
             <input
@@ -266,3 +266,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
     </div>
   );
 };
+
+
+
+

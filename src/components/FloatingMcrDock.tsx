@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react';
+﻿import React, { useRef, useEffect } from 'react';
 import { Volume2, VolumeX, Headphones, ExternalLink, Scissors, Radio, Sparkles } from 'lucide-react';
 import { SourceId, LayoutMode, LowerThirdConfig } from '../types';
 import { renderProgramCanvas, spawnCristabelHearts } from '../utils/canvasRenderer';
@@ -60,7 +60,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
             tickerText,
             tickerOffset,
             showBugLogo,
-            stationName: 'OMEGA VISION',
+            stationName: 'SEGUROSFLY TV',
           });
         }
       }
@@ -145,7 +145,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                     ? 'bg-red-600 text-white border-red-300 shadow-[0_0_8px_rgba(239,68,68,0.8)]'
                     : 'bg-red-950/60 text-red-300 border-red-800 hover:bg-red-800'
                 }`}
-                title="Escuchar audio de la señal al aire"
+                title="Escuchar audio de la seÃ±al al aire"
               >
                 <Volume2 className="w-2.5 h-2.5" />
                 <span>{audioMonitorSource === 'pgm' && isAudioUnmuted ? 'AUDIO ON' : 'AUDIO'}</span>
@@ -178,7 +178,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
 
           {/* Interaction Cue */}
           <div className="absolute bottom-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-black/85 border border-pink-500/50 text-pink-300 text-[8.5px] px-1.5 py-0.5 rounded pointer-events-none">
-            ❤️ Clic: corazones
+            â¤ï¸ Clic: corazones
           </div>
         </div>
       </div>
@@ -205,10 +205,10 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                     ? 'bg-emerald-500 text-black border-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.8)]'
                     : 'bg-emerald-950/60 text-emerald-300 border-emerald-800 hover:bg-emerald-800'
                 }`}
-                title="Escuchar audio de la señal en Previa"
+                title="Escuchar audio de la seÃ±al en Previa"
               >
                 <Headphones className="w-2.5 h-2.5" />
-                <span>{audioMonitorSource === 'pvw' && isAudioUnmuted ? 'AUDÍFONOS' : 'AUDÍFONOS'}</span>
+                <span>{audioMonitorSource === 'pvw' && isAudioUnmuted ? 'AUDÃFONOS' : 'AUDÃFONOS'}</span>
               </button>
             )}
 
@@ -238,7 +238,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
             title="Conmutar Preview directamente a Programa (Corte Directo)"
           >
             <Scissors className="w-3.5 h-3.5" />
-            <span>CORTE RÁPIDO (CUT DIRECTO A PGM)</span>
+            <span>CORTE RÃPIDO (CUT DIRECTO A PGM)</span>
           </button>
         </div>
       )}
@@ -246,3 +246,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
     </div>
   );
 };
+
+
+
+

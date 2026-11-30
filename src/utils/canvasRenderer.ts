@@ -1,9 +1,9 @@
-import { LayoutMode, LowerThirdConfig, SourceId } from '../types';
+﻿import { LayoutMode, LowerThirdConfig, SourceId } from '../types';
 import omegaLogoUrl from '../assets/images/omega_logo_1786769454829.jpg';
-import cristalLogoUrl from '../assets/images/cristal_tv_logo_1786858596787.jpg';
+import SEGUROSFLYLogoUrl from '../assets/images/cristal_tv_logo_1786858596787.jpg';
 
-const cristalLogoImg = new Image();
-cristalLogoImg.src = cristalLogoUrl;
+const SEGUROSFLYLogoImg = new Image();
+SEGUROSFLYLogoImg.src = SEGUROSFLYLogoUrl;
 
 const omegaWatermarkImg = new Image();
 omegaWatermarkImg.src = omegaLogoUrl;
@@ -184,11 +184,11 @@ function getSourceLabel(id: SourceId): string {
     case 'cam1':
       return 'CAM 1: ESTUDIO / MASTER';
     case 'cam2':
-      return 'CAM 2: REPORTERO MÓVIL';
+      return 'CAM 2: REPORTERO MÃ“VIL';
     case 'external':
-      return 'SEÑAL 3: CANAL NOTICIAS / TV';
+      return 'SEÃ‘AL 3: CANAL NOTICIAS / TV';
     case 'media':
-      return 'SEÑAL 4: ARCHIVO LOCAL / ADS';
+      return 'SEÃ‘AL 4: ARCHIVO LOCAL / ADS';
     default:
       return String(id).toUpperCase();
   }
@@ -256,7 +256,7 @@ function drawMiniQRCode(ctx: CanvasRenderingContext2D, x: number, y: number, siz
 }
 
 // ---------------------------------------------------------------------------
-// Helper: Draw New Official CRISTAL TV Faceted Diamond Vector Logo
+// Helper: Draw New Official SEGUROSFLY TV Faceted Diamond Vector Logo
 // ---------------------------------------------------------------------------
 export function drawFacetedDiamondLogo(
   ctx: CanvasRenderingContext2D,
@@ -266,93 +266,37 @@ export function drawFacetedDiamondLogo(
   h: number
 ) {
   ctx.save();
-  // Outer Diamond geometry
-  // Top center facet (table)
-  ctx.fillStyle = '#00b4d8';
-  ctx.beginPath();
-  ctx.moveTo(x + w * 0.25, y);
-  ctx.lineTo(x + w * 0.75, y);
-  ctx.lineTo(x + w * 0.65, y + h * 0.38);
-  ctx.lineTo(x + w * 0.35, y + h * 0.38);
-  ctx.closePath();
-  ctx.fill();
+  const cx = x + w / 2;
+  const cy = y + h / 2;
+  const r = Math.min(w, h) * 0.48;
 
-  // Top left facet
-  ctx.fillStyle = '#0077b6';
+  // Escudo circular Azul Marino SegurosFly
+  ctx.fillStyle = '#0A2540';
   ctx.beginPath();
-  ctx.moveTo(x, y + h * 0.38);
-  ctx.lineTo(x + w * 0.25, y);
-  ctx.lineTo(x + w * 0.35, y + h * 0.38);
-  ctx.closePath();
+  ctx.arc(cx, cy, r, 0, Math.PI * 2);
   ctx.fill();
-
-  // Top right facet
-  ctx.fillStyle = '#48cae4';
-  ctx.beginPath();
-  ctx.moveTo(x + w * 0.75, y);
-  ctx.lineTo(x + w, y + h * 0.38);
-  ctx.lineTo(x + w * 0.65, y + h * 0.38);
-  ctx.closePath();
-  ctx.fill();
-
-  // Lower center facet
-  ctx.fillStyle = '#90e0ef';
-  ctx.beginPath();
-  ctx.moveTo(x + w * 0.35, y + h * 0.38);
-  ctx.lineTo(x + w * 0.65, y + h * 0.38);
-  ctx.lineTo(x + w * 0.5, y + h);
-  ctx.closePath();
-  ctx.fill();
-
-  // Lower left facet
-  ctx.fillStyle = '#0096c7';
-  ctx.beginPath();
-  ctx.moveTo(x, y + h * 0.38);
-  ctx.lineTo(x + w * 0.35, y + h * 0.38);
-  ctx.lineTo(x + w * 0.5, y + h);
-  ctx.closePath();
-  ctx.fill();
-
-  // Lower right facet
-  ctx.fillStyle = '#023e8a';
-  ctx.beginPath();
-  ctx.moveTo(x + w * 0.65, y + h * 0.38);
-  ctx.lineTo(x + w, y + h * 0.38);
-  ctx.lineTo(x + w * 0.5, y + h);
-  ctx.closePath();
-  ctx.fill();
-
-  // Crystal facet lines
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-  ctx.lineWidth = Math.max(0.8, w * 0.015);
-  ctx.beginPath();
-  ctx.moveTo(x, y + h * 0.38);
-  ctx.lineTo(x + w, y + h * 0.38);
-  ctx.moveTo(x + w * 0.35, y + h * 0.38);
-  ctx.lineTo(x + w * 0.5, y + h);
-  ctx.moveTo(x + w * 0.65, y + h * 0.38);
-  ctx.lineTo(x + w * 0.5, y + h);
-  ctx.moveTo(x + w * 0.25, y);
-  ctx.lineTo(x + w * 0.35, y + h * 0.38);
-  ctx.moveTo(x + w * 0.75, y);
-  ctx.lineTo(x + w * 0.65, y + h * 0.38);
+  ctx.strokeStyle = '#F59E0B';
+  ctx.lineWidth = 2;
   ctx.stroke();
 
-  // Inset TV screen inside diamond
-  ctx.strokeStyle = '#00ffff';
-  ctx.lineWidth = Math.max(1.8, w * 0.045);
-  ctx.shadowColor = '#00ffff';
-  ctx.shadowBlur = 8;
+  // Plumas estilizadas del ala
+  ctx.fillStyle = '#E0F2FE';
   ctx.beginPath();
-  ctx.roundRect(x + w * 0.26, y + h * 0.22, w * 0.48, h * 0.44, Math.max(2, w * 0.06));
-  ctx.stroke();
+  ctx.ellipse(cx - r * 0.1, cy - r * 0.25, r * 0.45, r * 0.14, -0.4, 0, Math.PI * 2);
+  ctx.fill();
 
-  // Notch / stand
+  ctx.fillStyle = '#7DD3FC';
   ctx.beginPath();
-  ctx.moveTo(x + w * 0.68, y + h * 0.5);
-  ctx.lineTo(x + w * 0.74, y + h * 0.5);
-  ctx.stroke();
+  ctx.ellipse(cx - r * 0.05, cy + r * 0.05, r * 0.42, r * 0.13, -0.35, 0, Math.PI * 2);
+  ctx.fill();
 
+  // Estela dorada ascendente
+  ctx.strokeStyle = '#F59E0B';
+  ctx.lineWidth = Math.max(2.5, r * 0.14);
+  ctx.beginPath();
+  ctx.moveTo(cx - r * 0.55, cy + r * 0.35);
+  ctx.quadraticCurveTo(cx, cy - r * 0.1, cx + r * 0.58, cy - r * 0.3);
+  ctx.stroke();
   ctx.restore();
 }
 
@@ -392,7 +336,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     isPanicMode = false,
     commercialCountdown = 0,
     ecuadorTimeStr,
-    weatherText = '☀️ 24°C YUNGUILLA',
+    weatherText = 'â˜€ï¸ 24Â°C YUNGUILLA',
     showSafeAreas = false,
   } = options;
 
@@ -417,7 +361,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     if (primaryVideo && primaryVideo.readyState >= 2) {
       ctx.drawImage(primaryVideo, 0, 0, width, height);
     } else {
-      drawNoSignal(ctx, width, height, `SEÑAL ${pgmSourceId.toUpperCase()} SINTONIZANDO...`);
+      drawNoSignal(ctx, width, height, `SEÃ‘AL ${pgmSourceId.toUpperCase()} SINTONIZANDO...`);
     }
   } else if (layoutMode === 'split') {
     // 50/50 Split Screen
@@ -431,7 +375,7 @@ export function renderProgramCanvas(options: RenderOptions) {
       drawCoverVideo(ctx, primaryVideo, 0, 0, halfWidth - 2, height);
       ctx.restore();
     } else {
-      drawNoSignal(ctx, halfWidth - 2, height, `SEÑAL A`, 0, 0);
+      drawNoSignal(ctx, halfWidth - 2, height, `SEÃ‘AL A`, 0, 0);
     }
 
     // Divider Line (Cyan & Emerald Cyber Glow)
@@ -449,7 +393,7 @@ export function renderProgramCanvas(options: RenderOptions) {
       drawCoverVideo(ctx, secondaryVideo, halfWidth + 3, 0, halfWidth - 3, height);
       ctx.restore();
     } else {
-      drawNoSignal(ctx, halfWidth - 3, height, `SEÑAL B (CALLE / EXTERNA)`, halfWidth + 3, 0);
+      drawNoSignal(ctx, halfWidth - 3, height, `SEÃ‘AL B (CALLE / EXTERNA)`, halfWidth + 3, 0);
     }
 
     // Split labels overlay
@@ -462,7 +406,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     if (primaryVideo && primaryVideo.readyState >= 2) {
       ctx.drawImage(primaryVideo, 0, 0, width, height);
     } else {
-      drawNoSignal(ctx, width, height, `SEÑAL PRINCIPAL (${getSourceLabel(pgmSourceId)})`);
+      drawNoSignal(ctx, width, height, `SEÃ‘AL PRINCIPAL (${getSourceLabel(pgmSourceId)})`);
     }
 
     // Picture-in-Picture window (Top Right)
@@ -509,13 +453,13 @@ export function renderProgramCanvas(options: RenderOptions) {
 
     ctx.fillStyle = commercialCountdown <= 5 ? '#ef4444' : '#00ff88';
     ctx.font = '900 18px monospace';
-    ctx.fillText(`⏱️ 00:${commercialCountdown < 10 ? '0' + commercialCountdown : commercialCountdown} SEG`, timerX + 16, timerY + 41);
+    ctx.fillText(`â±ï¸ 00:${commercialCountdown < 10 ? '0' + commercialCountdown : commercialCountdown} SEG`, timerX + 16, timerY + 41);
   }
 
   // =========================================================================
-  // 2. UNIFIED SINGLE AMPLIFIED BROADCAST RIBBON (CINTA ÚNICA AMPLIADA CON PRODUCTOS/FOTOS/QR)
+  // 2. UNIFIED SINGLE AMPLIFIED BROADCAST RIBBON (CINTA ÃšNICA AMPLIADA CON PRODUCTOS/FOTOS/QR)
   // =========================================================================
-  // Una sola cinta ampliada de 108px de altura con 100% de opacidad y diseño de alta gama
+  // Una sola cinta ampliada de 108px de altura con 100% de opacidad y diseÃ±o de alta gama
   const ribbonHeight = 108;
   const ribbonY = height - ribbonHeight;
 
@@ -542,7 +486,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   ctx.fillStyle = borderGrad;
   ctx.fillRect(0, ribbonY - 4, width, 4);
 
-  // --- SECCIÓN IZQUIERDA: LOGO Y BADGE DE LA EMISORA ---
+  // --- SECCIÃ“N IZQUIERDA: LOGO Y BADGE DE LA EMISORA ---
   const stationBadgeWidth = 250;
   const stationGrad = ctx.createLinearGradient(0, ribbonY, stationBadgeWidth, ribbonY);
   stationGrad.addColorStop(0, '#030817');
@@ -553,7 +497,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   // New Official Faceted Diamond Vector Logo
   drawFacetedDiamondLogo(ctx, 14, ribbonY + 24, 72, 54);
 
-  // Official CRISTAL TV Typography in Ribbon
+  // Official SEGUROSFLY TV Typography in Ribbon
   const ribbonTextGrad = ctx.createLinearGradient(96, ribbonY + 38, 240, ribbonY + 38);
   ribbonTextGrad.addColorStop(0, '#00d2ff');
   ribbonTextGrad.addColorStop(0.5, '#48cae4');
@@ -562,22 +506,22 @@ export function renderProgramCanvas(options: RenderOptions) {
   ctx.font = '900 17px "Arial Black", sans-serif';
   ctx.shadowColor = 'rgba(0, 210, 255, 0.8)';
   ctx.shadowBlur = 8;
-  ctx.fillText('CRISTAL TV', 96, ribbonY + 40);
+  ctx.fillText('SEGUROSFLY TV', 96, ribbonY + 40);
 
   ctx.shadowBlur = 0;
   ctx.fillStyle = '#38bdf8';
   ctx.font = '900 10px monospace';
-  ctx.fillText('NODO CIENTÍFICO 2.5', 96, ribbonY + 58);
+  ctx.fillText('NODO CIENTÃFICO 2.5', 96, ribbonY + 58);
 
   ctx.fillStyle = '#fde047';
   ctx.font = 'bold 9.5px monospace';
-  ctx.fillText(lowerThird.location || 'CUENCA — ECUADOR // 24/7', 96, ribbonY + 76);
+  ctx.fillText(lowerThird.location || 'CUENCA â€” ECUADOR // 24/7', 96, ribbonY + 76);
 
   // Divider Line
   ctx.fillStyle = borderGrad;
   ctx.fillRect(stationBadgeWidth, ribbonY, 3, ribbonHeight);
 
-  // --- SECCIÓN CENTRAL: PRODUCTO / FOTO / TITULARES / WHATSAPP ---
+  // --- SECCIÃ“N CENTRAL: PRODUCTO / FOTO / TITULARES / WHATSAPP ---
   let contentStartX = stationBadgeWidth + 16;
   const availableWidth = width - stationBadgeWidth - 280; // Reserve room for right QR/Catalog block
 
@@ -644,7 +588,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   // Row 2: Main Title (Headline / Product Name)
   const titleText = lowerThird.enabled && lowerThird.title
     ? lowerThird.title
-    : 'CRISTAL TV // TRANSMISIÓN CONTINUA EN ALTA DEFINICIÓN';
+    : 'SEGUROSFLY TV // TRANSMISIÃ“N CONTINUA EN ALTA DEFINICIÃ“N';
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 22px "Arial Black", sans-serif';
@@ -659,7 +603,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   ctx.font = 'bold 13px monospace';
   ctx.fillText(subtitleText, contentStartX, ribbonY + 84);
 
-  // --- SECCIÓN DERECHA: WHATSAPP DIRECTO + CÓDIGO QR ESCANEABLE ---
+  // --- SECCIÃ“N DERECHA: WHATSAPP DIRECTO + CÃ“DIGO QR ESCANEABLE ---
   const rightBoxWidth = 260;
   const rightBoxX = width - rightBoxWidth - 10;
   const qrSize = 76;
@@ -677,7 +621,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   const infoX = rightBoxX;
   ctx.fillStyle = '#22c55e';
   ctx.font = '900 12px "Arial Black", sans-serif';
-  ctx.fillText('📱 PEDIDOS WHATSAPP:', infoX, ribbonY + 34);
+  ctx.fillText('ðŸ“± PEDIDOS WHATSAPP:', infoX, ribbonY + 34);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 14px monospace';
@@ -685,15 +629,15 @@ export function renderProgramCanvas(options: RenderOptions) {
 
   ctx.fillStyle = '#fde047';
   ctx.font = 'bold 10px sans-serif';
-  ctx.fillText('📷 ESCANEA EL QR EN VIVO', infoX, ribbonY + 76);
+  ctx.fillText('ðŸ“· ESCANEA EL QR EN VIVO', infoX, ribbonY + 76);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '8px monospace';
-  ctx.fillText('CATÁLOGO & COMPRA DIRECTA', infoX, ribbonY + 90);
+  ctx.fillText('CATÃLOGO & COMPRA DIRECTA', infoX, ribbonY + 90);
 
   // =========================================================================
   // 3. MAIN OFFICIAL STATION IDENTIFIER (TOP-RIGHT CORNER BUG ON CANVAS)
-  // Direct High-Resolution 1080p Canvas Rendering of Official CRISTAL TV Emblem
+  // Direct High-Resolution 1080p Canvas Rendering of Official SEGUROSFLY TV Emblem
   // =========================================================================
   if (showBugLogo) {
     ctx.save();
@@ -722,7 +666,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
 
-    // "CRISTAL TV" with glowing cyan-white gradient (82% opacity)
+    // "SEGUROSFLY TV" with glowing cyan-white gradient (82% opacity)
     ctx.save();
     ctx.globalAlpha = 0.82;
     const textGrad = ctx.createLinearGradient(bugX + 58, bugY + 19, bugX + 160, bugY + 19);
@@ -733,13 +677,13 @@ export function renderProgramCanvas(options: RenderOptions) {
     ctx.font = '900 16px "Arial Black", sans-serif';
     ctx.shadowColor = 'rgba(0, 210, 255, 0.7)';
     ctx.shadowBlur = 8;
-    ctx.fillText('CRISTAL TV', bugX + 58, bugY + 20);
+    ctx.fillText('SEGUROSFLY TV', bugX + 58, bugY + 20);
 
     // Node & Quality Subtitle
     ctx.shadowBlur = 0;
     ctx.fillStyle = '#67e8f9';
     ctx.font = '900 8.5px monospace';
-    ctx.fillText('NODO CIENTÍFICO 2.5', bugX + 59, bugY + 36);
+    ctx.fillText('NODO CIENTÃFICO 2.5', bugX + 59, bugY + 36);
 
     // Live On-Air pulse dot
     const isBlink = Math.floor(Date.now() / 600) % 2 === 0;
@@ -854,38 +798,38 @@ function drawEmergencyPlate(
   ctx.fillStyle = '#00d2ff';
   ctx.font = '900 16px "Arial Black", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('🚀 CRISTAL TV 2.5 // NODO CIENTÍFICO EN ESPERA DE SEÑAL', width / 2, cardY + 31);
+  ctx.fillText('ðŸš€ SEGUROSFLY TV 2.5 // NODO CIENTÃFICO EN ESPERA DE SEÃ‘AL', width / 2, cardY + 31);
 
-  // Cristal Faceted Diamond Vector Logo in Center
+  // SEGUROSFLY Faceted Diamond Vector Logo in Center
   drawFacetedDiamondLogo(ctx, width / 2 - 50, cardY + 68, 100, 75);
 
   // Clean Standby Text
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 20px sans-serif';
-  ctx.fillText('ENLACE CIENTÍFICO DIRECTO EN CURADURÍA', width / 2, cardY + 180);
+  ctx.fillText('ENLACE CIENTÃFICO DIRECTO EN CURADURÃA', width / 2, cardY + 180);
 
   ctx.fillStyle = '#38bdf8';
   ctx.font = '900 14px monospace';
-  ctx.fillText('FUENTES: NASA TV • CERN • ESA • JAXA • GOOGLE DEEPMIND', width / 2, cardY + 215);
+  ctx.fillText('FUENTES: NASA TV â€¢ CERN â€¢ ESA â€¢ JAXA â€¢ GOOGLE DEEPMIND', width / 2, cardY + 215);
 
   ctx.fillStyle = '#fef08a';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('CUENCA — ECUADOR // TRANSMISIÓN GLOBAL 24/7', width / 2, cardY + 255);
+  ctx.fillText('CUENCA â€” ECUADOR // TRANSMISIÃ“N GLOBAL 24/7', width / 2, cardY + 255);
 
   // Executive info
   ctx.fillStyle = '#94a3b8';
   ctx.font = 'bold 11px monospace';
-  ctx.fillText('CURADURÍA: JAVIER ALBERTO ABREU & CRISTABEL PERNIA | GRUPO FAMILIAR OMEGA VISIÓN', width / 2, cardY + 295);
+  ctx.fillText('CURADURÃA: JAVIER ALBERTO ABREU & CRISTABEL PERNIA | GRUPO FAMILIAR OMEGA VISIÃ“N', width / 2, cardY + 295);
 
   // Live Clock
   const currentTime = timeStr || new Date().toLocaleTimeString('es-EC');
   ctx.fillStyle = '#00ff88';
   ctx.font = '900 16px monospace';
-  ctx.fillText(`🕒 HORA LOCAL: ${currentTime} (ECUADOR)`, width / 2, cardY + 335);
+  ctx.fillText(`ðŸ•’ HORA LOCAL: ${currentTime} (ECUADOR)`, width / 2, cardY + 335);
 
   ctx.fillStyle = '#64748b';
   ctx.font = 'bold 11px sans-serif';
-  ctx.fillText('© CRISTAL TV & GRUPO OMEGA VISIÓN — SEÑAL OFICIAL', width / 2, cardY + 365);
+  ctx.fillText('Â© SEGUROSFLY TV & GRUPO OMEGA VISIÃ“N â€” SEÃ‘AL OFICIAL', width / 2, cardY + 365);
 
   ctx.textAlign = 'left';
 }
@@ -920,7 +864,7 @@ function drawNoSignal(
 
   ctx.fillStyle = '#00ff88';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('SISTEMA SIMBIÓTICO EN ESPERA DE SEÑAL', x + w / 2, y + h / 2 + 20);
+  ctx.fillText('SISTEMA SIMBIÃ“TICO EN ESPERA DE SEÃ‘AL', x + w / 2, y + h / 2 + 20);
 
   ctx.restore();
 }
@@ -962,4 +906,9 @@ function drawLabel(
   ctx.fillText(text, x + 10, y);
   ctx.restore();
 }
+
+
+
+
+
 

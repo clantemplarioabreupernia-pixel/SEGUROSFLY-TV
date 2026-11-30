@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import {
   Smartphone,
   Activity,
@@ -75,7 +75,7 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             </div>
             <span className="text-xs text-slate-300 font-medium tracking-wide">
-              Comandos de Ingesta, Monitoreo & Conmutación PGM
+              Comandos de Ingesta, Monitoreo & ConmutaciÃ³n PGM
             </span>
           </div>
         </div>
@@ -83,13 +83,13 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
         {/* Functional Control Groups */}
         <div className="flex flex-wrap items-center gap-3 font-mono text-xs w-full xl:w-auto justify-start xl:justify-end">
           
-          {/* GROUP 1: FUENTES & PERIFÉRICOS */}
+          {/* GROUP 1: FUENTES & PERIFÃ‰RICOS */}
           <div className="flex items-center gap-1.5 bg-[#0b1022] p-1.5 rounded-lg border border-slate-800">
             <span className="text-[9px] text-slate-500 font-bold uppercase px-1.5 hidden sm:inline">
               INGESTA
             </span>
 
-            {/* Cámara PC */}
+            {/* CÃ¡mara PC */}
             <button
               type="button"
               onClick={onToggleCamera}
@@ -98,13 +98,13 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
                   ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/80 shadow-[0_0_8px_rgba(16,185,129,0.3)]'
                   : 'bg-red-950/60 text-red-300 border-red-800/80 hover:bg-red-900/60'
               }`}
-              title={isCameraActive ? 'Desactivar cámara de estudio' : 'Activar cámara de estudio'}
+              title={isCameraActive ? 'Desactivar cÃ¡mara de estudio' : 'Activar cÃ¡mara de estudio'}
             >
               {isCameraActive ? <Camera className="w-3.5 h-3.5 text-emerald-400" /> : <CameraOff className="w-3.5 h-3.5 text-red-400" />}
-              <span>{isCameraActive ? 'CÁM ON' : 'CÁM OFF'}</span>
+              <span>{isCameraActive ? 'CÃM ON' : 'CÃM OFF'}</span>
             </button>
 
-            {/* Micrófono PC */}
+            {/* MicrÃ³fono PC */}
             <button
               type="button"
               onClick={onToggleMic}
@@ -113,13 +113,13 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
                   ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/80 shadow-[0_0_8px_rgba(16,185,129,0.3)]'
                   : 'bg-red-950/60 text-red-300 border-red-800/80 hover:bg-red-900/60'
               }`}
-              title={isMicActive ? 'Silenciar micrófono de cabina' : 'Activar micrófono de cabina'}
+              title={isMicActive ? 'Silenciar micrÃ³fono de cabina' : 'Activar micrÃ³fono de cabina'}
             >
               {isMicActive ? <Mic className="w-3.5 h-3.5 text-emerald-400" /> : <MicOff className="w-3.5 h-3.5 text-red-400" />}
               <span>{isMicActive ? 'MIC ON' : 'MIC MUTE'}</span>
             </button>
 
-            {/* Móvil QR */}
+            {/* MÃ³vil QR */}
             <button
               type="button"
               onClick={onOpenMobileModal}
@@ -128,14 +128,14 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
                   ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]'
                   : 'bg-[#18112b] hover:bg-[#251a42] text-pink-200 border-pink-500/50 hover:border-pink-400'
               }`}
-              title="Vincular teléfono por código QR para enlaces en vivo"
+              title="Vincular telÃ©fono por cÃ³digo QR para enlaces en vivo"
             >
               <Smartphone className="w-3.5 h-3.5 text-pink-400" />
-              <span>{isPhoneConnected ? '📱 MÓVIL OK' : '📱 MÓVIL (QR)'}</span>
+              <span>{isPhoneConnected ? 'ðŸ“± MÃ“VIL OK' : 'ðŸ“± MÃ“VIL (QR)'}</span>
             </button>
           </div>
 
-          {/* GROUP 2: AUDIO & DIAGNÓSTICO */}
+          {/* GROUP 2: AUDIO & DIAGNÃ“STICO */}
           <div className="flex items-center gap-1.5 bg-[#0b1022] p-1.5 rounded-lg border border-slate-800">
             <span className="text-[9px] text-slate-500 font-bold uppercase px-1.5 hidden sm:inline">
               AUDIO & RED
@@ -156,7 +156,7 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
               <span>{isAudioUnmuted ? 'AUDIO ON' : 'ACTIVAR AUDIO'}</span>
             </button>
 
-            {/* Sonido Jingle Acústico Diamante ON/OFF */}
+            {/* Sonido Jingle AcÃºstico Diamante ON/OFF */}
             <button
               type="button"
               onClick={() => toggleAcousticAudio()}
@@ -171,7 +171,7 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
               <span>{isAcousticOn ? 'JINGLE ON' : 'JINGLE MUTE'}</span>
             </button>
 
-            {/* Telemetría */}
+            {/* TelemetrÃ­a */}
             <button
               type="button"
               onClick={onToggleDiagnostic}
@@ -180,10 +180,10 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
                   ? 'bg-cyan-950 text-cyan-200 border-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
                   : 'bg-[#0e162e] hover:bg-[#152349] text-cyan-300 border-cyan-500/40'
               }`}
-              title="Panel de telemetría de stream y latencia"
+              title="Panel de telemetrÃ­a de stream y latencia"
             >
               <Activity className="w-3.5 h-3.5 text-cyan-400" />
-              <span>TELEMETRÍA</span>
+              <span>TELEMETRÃA</span>
             </button>
 
             {/* Reconectar */}
@@ -209,7 +209,7 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
                     ? 'bg-purple-950 text-purple-200 border-purple-500/60'
                     : 'bg-slate-900 text-slate-400 border-slate-700'
                 }`}
-                title="Conmutar entre señal con grafismo completo o señal limpia (Clean Feed)"
+                title="Conmutar entre seÃ±al con grafismo completo o seÃ±al limpia (Clean Feed)"
               >
                 <Layers className="w-3.5 h-3.5 text-purple-400" />
                 <span className="hidden sm:inline">{isGraphicsActive ? 'CG ON' : 'CLEAN'}</span>
@@ -232,3 +232,7 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
     </div>
   );
 };
+
+
+
+

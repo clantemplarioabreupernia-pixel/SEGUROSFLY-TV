@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Q-Omega Core Engine Module
  * Implementation of PUF Hardware Integrity Validation,
  * Formal Logic Guard FSM, and High-Performance Flat Arrays Memory Management.
@@ -9,8 +9,8 @@ export const CRITICAL_LATENCY_THRESHOLD_US = 380; // 380 microseconds
 export const AXIOM_FRAME_BUDGET_MS = 16.667; // 60 FPS determinism
 
 export enum DataBandState {
-  Inert = 0,   // Banda de Valencia: P≈0, no procesable
-  Active = 1,  // Banda de Conducción: Procesable en Ring 0 / Canvas Core
+  Inert = 0,   // Banda de Valencia: Pâ‰ˆ0, no procesable
+  Active = 1,  // Banda de ConducciÃ³n: Procesable en Ring 0 / Canvas Core
 }
 
 export interface PUFVerificationResult {
@@ -109,3 +109,6 @@ export class FormalLogicGuard {
 
 export const globalSovereignNode = new SovereignNodeEngine();
 export const globalFormalLogicGuard = new FormalLogicGuard();
+
+
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Type, Radio, Plus, Trash2, Eye, EyeOff, Edit3, Sparkles, Globe, Download, Key, Save, Check, RotateCcw, BookmarkPlus, FolderDown, FolderUp, Upload } from 'lucide-react';
 import { LowerThirdConfig, TickerItem } from '../types';
 import { fetchLiveNewsApi } from '../services/newsService';
@@ -48,19 +48,19 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     setTimeout(() => setSaveSuccessMsg(null), 3000);
   };
 
-  // Guardar configuración completa actual en memoria permanente (LocalStorage)
+  // Guardar configuraciÃ³n completa actual en memoria permanente (LocalStorage)
   const handleSaveFullConfig = () => {
     try {
       localStorage.setItem('omega_current_lower_third', JSON.stringify(lowerThird));
       localStorage.setItem('omega_current_ticker_items', JSON.stringify(tickerItems));
-      showFeedback('¡Configuración de Zócalos y Cinta Guardada!');
+      showFeedback('Â¡ConfiguraciÃ³n de ZÃ³calos y Cinta Guardada!');
     } catch (e) {
       console.error(e);
       showFeedback('Error al guardar');
     }
   };
 
-  // Restaurar configuración guardada
+  // Restaurar configuraciÃ³n guardada
   const handleRestoreSavedConfig = () => {
     try {
       const savedLt = localStorage.getItem('omega_current_lower_third');
@@ -71,14 +71,14 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
       if (savedTickers && onSetAllTickerItems) {
         onSetAllTickerItems(JSON.parse(savedTickers));
       }
-      showFeedback('¡Configuración restaurada con éxito!');
+      showFeedback('Â¡ConfiguraciÃ³n restaurada con Ã©xito!');
     } catch (e) {
       console.error(e);
       showFeedback('No se pudo restaurar');
     }
   };
 
-  // Guardar zócalo actual como Plantilla Personalizada
+  // Guardar zÃ³calo actual como Plantilla Personalizada
   const handleSaveAsCustomPreset = () => {
     const presetName = prompt('Nombre para la nueva plantilla:', lowerThird.title || 'Mi Titular');
     if (!presetName || !presetName.trim()) return;
@@ -146,7 +146,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
         <div className="flex items-center gap-2">
           <Type className="w-5 h-5 text-yellow-400 animate-pulse" />
           <h2 className="text-white font-black text-sm uppercase tracking-widest">
-            GENERADOR DE CARACTERES Y CINTA LED (ZÓCALOS Y PUBLICIDAD)
+            GENERADOR DE CARACTERES Y CINTA LED (ZÃ“CALOS Y PUBLICIDAD)
           </h2>
         </div>
 
@@ -162,7 +162,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
           <button
             onClick={handleRestoreSavedConfig}
             className="bg-[#121626] hover:bg-[#1c233c] text-cyan-300 hover:text-white border border-cyan-700/60 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow transition-all"
-            title="Cargar la última configuración guardada de zócalos y cintillo"
+            title="Cargar la Ãºltima configuraciÃ³n guardada de zÃ³calos y cintillo"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>RESTAURAR GUARDADO</span>
@@ -171,22 +171,22 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
           <button
             onClick={handleSaveFullConfig}
             className="bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white border border-emerald-300 px-4 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow-[0_0_15px_rgba(16,185,129,0.5)] transition-all active:scale-95"
-            title="Guardar permanente la configuración actual en el navegador"
+            title="Guardar permanente la configuraciÃ³n actual en el navegador"
           >
             <Save className="w-4 h-4" />
-            <span>GUARDAR CONFIGURACIÓN</span>
+            <span>GUARDAR CONFIGURACIÃ“N</span>
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* LEFT: LOWER THIRD EDITOR (ZÓCALOS DE NOMBRE Y UBICACIÓN) */}
+        {/* LEFT: LOWER THIRD EDITOR (ZÃ“CALOS DE NOMBRE Y UBICACIÃ“N) */}
         <div className="bg-[#030611] p-4 rounded-xl border border-[#00d2ff]/30 shadow-[0_0_20px_rgba(0,210,255,0.1)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 border-b border-[#0f274a] pb-2">
               <span className="text-[#00d2ff] font-bold text-xs uppercase flex items-center gap-1.5">
                 <Edit3 className="w-4 h-4 text-[#00ff88]" />
-                ZÓCALO / BARRAS DE TITULACIÓN Y COBERTURA
+                ZÃ“CALO / BARRAS DE TITULACIÃ“N Y COBERTURA
               </span>
 
               <div className="flex items-center gap-2">
@@ -205,7 +205,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   }`}
                   title="Activar cobertura alta de 116px para tapar al 100% los cintillos de otros canales retransmitidos"
                 >
-                  🛡️ {lowerThird.maskHeight !== 'compact' ? 'CINTA ALTA ANTI-CANALES (100% TAPA)' : 'CINTA COMPACTA'}
+                  ðŸ›¡ï¸ {lowerThird.maskHeight !== 'compact' ? 'CINTA ALTA ANTI-CANALES (100% TAPA)' : 'CINTA COMPACTA'}
                 </button>
 
                 <button
@@ -228,7 +228,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
             <div className="space-y-3 my-2 text-xs">
               <div>
                 <label className="text-cyan-300 text-[11px] block mb-1">
-                  Ubicación / Badge Superior:
+                  UbicaciÃ³n / Badge Superior:
                 </label>
                 <input
                   type="text"
@@ -236,14 +236,14 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     onUpdateLowerThird({ ...lowerThird, location: e.target.value })
                   }
-                  placeholder="EJ: SANTA ISABEL — LA UNIÓN"
+                  placeholder="EJ: SANTA ISABEL â€” LA UNIÃ“N"
                   className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#00d2ff] text-white p-2 rounded outline-none"
                 />
               </div>
 
               <div>
                 <label className="text-cyan-300 text-[11px] block mb-1">
-                  Título Principal / Nombre del Programa o Entrevistado:
+                  TÃ­tulo Principal / Nombre del Programa o Entrevistado:
                 </label>
                 <input
                   type="text"
@@ -251,14 +251,14 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     onUpdateLowerThird({ ...lowerThird, title: e.target.value })
                   }
-                  placeholder="EJ: ABG. CARLOS PERNÍA / NOCHE DE CINE"
+                  placeholder="EJ: ABG. CARLOS PERNÃA / NOCHE DE CINE"
                   className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#00d2ff] text-white p-2 rounded outline-none font-bold"
                 />
               </div>
 
               <div>
                 <label className="text-cyan-300 text-[11px] block mb-1">
-                  Subtítulo / Auspiciador o Descripción:
+                  SubtÃ­tulo / Auspiciador o DescripciÃ³n:
                 </label>
                 <input
                   type="text"
@@ -266,7 +266,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     onUpdateLowerThird({ ...lowerThird, subtitle: e.target.value })
                   }
-                  placeholder="EJ: AUSPICIA: FERRETERÍA YUNGUILLA // EN VIVO"
+                  placeholder="EJ: AUSPICIA: FERRETERÃA YUNGUILLA // EN VIVO"
                   className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#00ff88] text-[#00ff88] p-2 rounded outline-none"
                 />
               </div>
@@ -308,7 +308,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
               <div className="p-2 bg-[#091024] rounded-lg border border-cyan-900/40">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[10px] text-cyan-300 font-bold">
-                    📸 FOTO DE LA MERCANCÍA EN CINTA:
+                    ðŸ“¸ FOTO DE LA MERCANCÃA EN CINTA:
                   </span>
                   {lowerThird.imageUrl && (
                     <button
@@ -363,7 +363,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
             <div className="mt-3 pt-3 border-t border-gray-900">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[10px] text-gray-500 font-bold uppercase">
-                  PLANTILLAS RÁPIDAS DE EJECUTIVOS Y COBERTURA:
+                  PLANTILLAS RÃPIDAS DE EJECUTIVOS Y COBERTURA:
                 </span>
                 <button
                   type="button"
@@ -411,168 +411,168 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     applyPresetLT(
                       'JAVIER ALBERTO ABREU MOLINA',
                       'INVESTIGADOR & DESARROLLADOR DE SOFTWARE // GOOGLE CLOUD INNOVATOR & KNIGHT CENTER',
-                      'CRISTAL TV // PERIODISMO DE INVESTIGACIÓN & DATOS'
+                      'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N & DATOS'
                     )
                   }
                   className="px-2 py-1 bg-gradient-to-r from-cyan-950 to-blue-950 hover:from-cyan-900 hover:to-blue-900 text-cyan-200 text-[10px] rounded border border-cyan-500/60 font-bold"
                 >
-                  🧬 JAVIER ABREU (GOOGLE INNOVATOR & KNIGHT CENTER)
+                  ðŸ§¬ JAVIER ABREU (GOOGLE INNOVATOR & KNIGHT CENTER)
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'CRÓNICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
-                      'ANÁLISIS DE INGENIERÍA: ARQUITECTURA DE AGENTES, VERTEX AI Y CLOUD',
+                      'CRÃ“NICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
+                      'ANÃLISIS DE INGENIERÃA: ARQUITECTURA DE AGENTES, VERTEX AI Y CLOUD',
                       'LABORATORIO DE DESARROLLO // JAVIER ABREU'
                     )
                   }
                   className="px-2 py-1 bg-gradient-to-r from-emerald-950 to-teal-950 hover:from-emerald-900 hover:to-teal-900 text-emerald-200 text-[10px] rounded border border-emerald-500/60 font-bold"
                 >
-                  ⚡ CRÓNICAS DE LA IA (GEMINI ENTERPRISE)
+                  âš¡ CRÃ“NICAS DE LA IA (GEMINI ENTERPRISE)
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
                       'PERIODISMO DE DATOS & FACT-CHECKING // GNI & PINPOINT',
-                      'VERIFICACIÓN TÉCNICA DE FUENTES CON GOOGLE TRENDS Y HERRAMIENTAS GNI',
-                      'SALA DE REDACCIÓN // INVESTIGACIÓN CIENTÍFICA'
+                      'VERIFICACIÃ“N TÃ‰CNICA DE FUENTES CON GOOGLE TRENDS Y HERRAMIENTAS GNI',
+                      'SALA DE REDACCIÃ“N // INVESTIGACIÃ“N CIENTÃFICA'
                     )
                   }
                   className="px-2 py-1 bg-[#151928] hover:bg-cyan-950 text-cyan-300 text-[10px] rounded border border-cyan-700/60 font-bold"
                 >
-                  📊 FACT-CHECKING & GOOGLE TRENDS
+                  ðŸ“Š FACT-CHECKING & GOOGLE TRENDS
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'MISIÓN ARTEMIS // BASE LUNAR & PROPULSIÓN SLS',
-                      'SEÑAL OFICIAL NASA TV EN DOMINIO PÚBLICO // ANÁLISIS DE TELEMETRÍA',
-                      'CABO CAÑAVERAL — CENTRO KENNEDY'
+                      'MISIÃ“N ARTEMIS // BASE LUNAR & PROPULSIÃ“N SLS',
+                      'SEÃ‘AL OFICIAL NASA TV EN DOMINIO PÃšBLICO // ANÃLISIS DE TELEMETRÃA',
+                      'CABO CAÃ‘AVERAL â€” CENTRO KENNEDY'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-amber-900/60 text-amber-300 text-[10px] rounded border border-amber-900/50"
                 >
-                  🚀 NASA ARTEMIS (DOMINIO PÚBLICO)
+                  ðŸš€ NASA ARTEMIS (DOMINIO PÃšBLICO)
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'NOAA // SATÉLITES METEOROLÓGICOS & CLIMA GLOBAL',
-                      'EXPLORACIÓN OCEÁNICA Y MODELADO CLIMÁTICO EN DOMINIO PÚBLICO OFICIAL',
+                      'NOAA // SATÃ‰LITES METEOROLÃ“GICOS & CLIMA GLOBAL',
+                      'EXPLORACIÃ“N OCEÃNICA Y MODELADO CLIMÃTICO EN DOMINIO PÃšBLICO OFICIAL',
                       'WASHINGTON D.C. // AGENCIA FEDERAL NOAA'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-blue-900/60 text-blue-300 text-[10px] rounded border border-blue-900/50"
                 >
-                  🌊 NOAA CLIMA Y OCÉANOS
+                  ðŸŒŠ NOAA CLIMA Y OCÃ‰ANOS
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
                       'US NATIONAL ARCHIVES // HISTORIA & CIENCIA',
-                      'DOCUMENTALES HISTÓRICOS Y REGISTROS GUBERNAMENTALES DE DOMINIO PÚBLICO',
-                      'ARCHIVOS NACIONALES DE EE.UU. // CUSTODIA HISTÓRICA'
+                      'DOCUMENTALES HISTÃ“RICOS Y REGISTROS GUBERNAMENTALES DE DOMINIO PÃšBLICO',
+                      'ARCHIVOS NACIONALES DE EE.UU. // CUSTODIA HISTÃ“RICA'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-amber-900/60 text-amber-200 text-[10px] rounded border border-amber-800/50"
                 >
-                  🏛️ US NATIONAL ARCHIVES
+                  ðŸ›ï¸ US NATIONAL ARCHIVES
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
                       'LIBRARY OF CONGRESS // JOYAS AUDIOVISUALES',
-                      'FILMES PIONEROS DE EDISON Y REGISTROS CIENTÍFICOS LIBRES DE COPYRIGHT',
-                      'BIBLIOTECA DEL CONGRESO // ARCHIVO DE DOMINIO PÚBLICO'
+                      'FILMES PIONEROS DE EDISON Y REGISTROS CIENTÃFICOS LIBRES DE COPYRIGHT',
+                      'BIBLIOTECA DEL CONGRESO // ARCHIVO DE DOMINIO PÃšBLICO'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-yellow-900/60 text-yellow-200 text-[10px] rounded border border-yellow-800/50"
                 >
-                  📜 LIBRARY OF CONGRESS
+                  ðŸ“œ LIBRARY OF CONGRESS
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'CINE CLÁSICO & CIENCIA FICCIÓN // DOMINIO PÚBLICO',
-                      'RETRANSMISIÓN TRANSFORMADORA DE OBRAS AUDIOVISUALES CON DERECHOS EXPIRADOS',
-                      'CINEFILIA // ESPACIO CINEMATOGRÁFICO HISTÓRICO'
+                      'CINE CLÃSICO & CIENCIA FICCIÃ“N // DOMINIO PÃšBLICO',
+                      'RETRANSMISIÃ“N TRANSFORMADORA DE OBRAS AUDIOVISUALES CON DERECHOS EXPIRADOS',
+                      'CINEFILIA // ESPACIO CINEMATOGRÃFICO HISTÃ“RICO'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-rose-900/60 text-rose-300 text-[10px] rounded border border-rose-900/50"
                 >
-                  🎬 CINE DOMINIO PÚBLICO (CINEFILIA)
+                  ðŸŽ¬ CINE DOMINIO PÃšBLICO (CINEFILIA)
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
                       'CERN // GRAN COLISIONADOR DE HADRONES (LHC)',
-                      'COLISIONES A 13.6 TEV // BÚSQUEDA DE MATERIA OSCURA Y FÍSICA CUÁNTICA',
-                      'GINEBRA — SUIZA // DETECTOR ATLAS'
+                      'COLISIONES A 13.6 TEV // BÃšSQUEDA DE MATERIA OSCURA Y FÃSICA CUÃNTICA',
+                      'GINEBRA â€” SUIZA // DETECTOR ATLAS'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-purple-900/60 text-purple-300 text-[10px] rounded border border-purple-900/50"
                 >
-                  ⚛️ CERN FÍSICA CUÁNTICA
+                  âš›ï¸ CERN FÃSICA CUÃNTICA
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
                       'JAMES WEBB (JWST) // COSMOS PROFUNDO',
-                      'ESPECTROGRAFÍA INFRARROJA Y DESCUBRIMIENTO DE EXOPLANETAS',
+                      'ESPECTROGRAFÃA INFRARROJA Y DESCUBRIMIENTO DE EXOPLANETAS',
                       'OBSERVATORIO ESPACIAL // ESA - NASA'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-cyan-900/60 text-cyan-300 text-[10px] rounded border border-cyan-900/50"
                 >
-                  🔭 JAMES WEBB JWST
+                  ðŸ”­ JAMES WEBB JWST
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'NVIDIA AI & COMPUTACIÓN ACELERADA',
-                      'ARQUITECTURA DE TENSORES BLACKWELL, MODELOS FUNDACIONALES Y ROBÓTICA',
+                      'NVIDIA AI & COMPUTACIÃ“N ACELERADA',
+                      'ARQUITECTURA DE TENSORES BLACKWELL, MODELOS FUNDACIONALES Y ROBÃ“TICA',
                       'CONFERENCIA DE DESARROLLADORES // NVIDIA'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-green-900/60 text-green-300 text-[10px] rounded border border-green-900/50"
                 >
-                  🟢 NVIDIA COMPUTE & AI
+                  ðŸŸ¢ NVIDIA COMPUTE & AI
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'INOCAR // RESERVA MARINA GALÁPAGOS & ANTÁRTIDA',
-                      'INVESTIGACIÓN OCEANOGRÁFICA Y BIODIVERSIDAD SOBERANA',
-                      'ECUADOR // ESTACIÓN PEDRO VICENTE MALDONADO'
+                      'INOCAR // RESERVA MARINA GALÃPAGOS & ANTÃRTIDA',
+                      'INVESTIGACIÃ“N OCEANOGRÃFICA Y BIODIVERSIDAD SOBERANA',
+                      'ECUADOR // ESTACIÃ“N PEDRO VICENTE MALDONADO'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-emerald-900/60 text-emerald-300 text-[10px] rounded border border-emerald-900/50"
                 >
-                  🌊 INOCAR & GALÁPAGOS
+                  ðŸŒŠ INOCAR & GALÃPAGOS
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
                       'LA EMISORA QUE UNE A LA FAMILIA',
-                      'UNA PRODUCCIÓN DE GRUPO OMEGA VISIÓN CENTRAL',
-                      'CRISTAL TV — SEÑAL MATRIZ'
+                      'UNA PRODUCCIÃ“N DE GRUPO OMEGA VISIÃ“N CENTRAL',
+                      'SEGUROSFLY TV â€” SEÃ‘AL MATRIZ'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-emerald-900/60 text-emerald-300 text-[10px] rounded border border-emerald-900/50"
                 >
-                  👨‍👩‍👧‍👦 MENSAJE A LA FAMILIA
+                  ðŸ‘¨â€ðŸ‘©â€ðŸ‘§â€ðŸ‘¦ MENSAJE A LA FAMILIA
                 </button>
               </div>
             </div>
@@ -602,7 +602,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 title="Cargar titulares en vivo desde News API con VITE_NEWS_API_KEY"
               >
                 <Globe className="w-3 h-3 text-yellow-400" />
-                <span>{isLoadingNews ? 'CARGANDO...' : '📥 CARGAR ULTIMAS NOTICIAS EN VIVO'}</span>
+                <span>{isLoadingNews ? 'CARGANDO...' : 'ðŸ“¥ CARGAR ULTIMAS NOTICIAS EN VIVO'}</span>
               </button>
             </div>
 
@@ -695,3 +695,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     </div>
   );
 };
+
+
+
+

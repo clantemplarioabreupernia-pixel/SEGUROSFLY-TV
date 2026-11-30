@@ -1,5 +1,5 @@
-// ============================================================================
-// CRISTAL TV ACOUSTIC HARMONIC PULSE SYNTHESIZER
+﻿// ============================================================================
+// SEGUROSFLY TV ACOUSTIC HARMONIC PULSE SYNTHESIZER
 // Generates crystalline harmonic chimes, pirouette swirls, wink pings,
 // and broadcast opening chords using Web Audio API (zero external assets).
 // ============================================================================
@@ -7,7 +7,7 @@
 let audioCtx: AudioContext | null = null;
 let isAudioEnabled: boolean = (() => {
   if (typeof window !== 'undefined') {
-    const saved = localStorage.getItem('cristal_tv_acoustic_enabled');
+    const saved = localStorage.getItem('SEGUROSFLY_tv_acoustic_enabled');
     // Default to true or saved state
     return saved !== null ? saved === 'true' : true;
   }
@@ -33,7 +33,7 @@ const getAudioContext = (): AudioContext | null => {
 export const setAcousticAudioEnabled = (enabled: boolean) => {
   isAudioEnabled = enabled;
   if (typeof window !== 'undefined') {
-    localStorage.setItem('cristal_tv_acoustic_enabled', String(enabled));
+    localStorage.setItem('SEGUROSFLY_tv_acoustic_enabled', String(enabled));
   }
   listeners.forEach((fn) => fn(isAudioEnabled));
 };
@@ -53,7 +53,7 @@ export const subscribeAcousticAudioState = (cb: (enabled: boolean) => void): (()
   };
 };
 
-// 1. Playful Wink Acoustic Twinkle (✨ Campana cristalina con trino suave)
+// 1. Playful Wink Acoustic Twinkle (âœ¨ Campana SEGUROSFLYina con trino suave)
 export const playAcousticWinkTwinkle = () => {
   if (!isAudioEnabled) return;
   const ctx = getAudioContext();
@@ -87,7 +87,7 @@ export const playAcousticWinkTwinkle = () => {
   });
 };
 
-// 2. Pirouette Dance Swirl & Glissando (🌀 Remolino armónico de giro 3D)
+// 2. Pirouette Dance Swirl & Glissando (ðŸŒ€ Remolino armÃ³nico de giro 3D)
 export const playAcousticDanceSwirl = () => {
   if (!isAudioEnabled) return;
   const ctx = getAudioContext();
@@ -121,7 +121,7 @@ export const playAcousticDanceSwirl = () => {
   osc.stop(now + 1.9);
 };
 
-// 3. Supernova Dissolve Sparkle Burst (💥 Desvanecimiento estelar de partículas)
+// 3. Supernova Dissolve Sparkle Burst (ðŸ’¥ Desvanecimiento estelar de partÃ­culas)
 export const playAcousticDissolveBurst = () => {
   if (!isAudioEnabled) return;
   const ctx = getAudioContext();
@@ -150,7 +150,7 @@ export const playAcousticDissolveBurst = () => {
   });
 };
 
-// 4. TV Professional Opening Chime: "CRISTAL TV" Broadcast Chime (🎵 Acorde de Cristal Mayor Familiar)
+// 4. TV Professional Opening Chime: "SEGUROSFLY TV" Broadcast Chime (ðŸŽµ Acorde de SEGUROSFLY Mayor Familiar)
 export const playAcousticBroadcastChime = () => {
   if (!isAudioEnabled) return;
   const ctx = getAudioContext();
@@ -184,3 +184,7 @@ export const playAcousticBroadcastChime = () => {
     osc.stop(now + idx * 0.05 + 1.9);
   });
 };
+
+
+
+

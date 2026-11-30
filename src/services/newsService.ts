@@ -1,4 +1,4 @@
-import { TickerItem } from '../types';
+﻿import { TickerItem } from '../types';
 
 export const fetchLiveNewsApi = async (): Promise<TickerItem[]> => {
   const apiKey = (import.meta as any).env?.VITE_NEWS_API_KEY || 'c32950f1905249019a8656ed629b60a0';
@@ -18,7 +18,7 @@ export const fetchLiveNewsApi = async (): Promise<TickerItem[]> => {
           const uniqueId = `scinews-${Date.now()}-${idx}-${Math.random().toString(36).substring(2, 7)}`;
           newItems.push({
             id: uniqueId,
-            text: `CIENCIA & TECNOLOGÍA // ${sourceName}${art.title.trim().toUpperCase()}`,
+            text: `CIENCIA & TECNOLOGÃA // ${sourceName}${art.title.trim().toUpperCase()}`,
             category: 'NOTICIA',
             active: true,
           });
@@ -59,33 +59,36 @@ export const fetchLiveNewsApi = async (): Promise<TickerItem[]> => {
   return [
     {
       id: `sci-fb-1`,
-      text: '🚀 NASA ARTEMIS // PREPARACIÓN DE TELEMETRÍA Y SISTEMAS AUTÓNOMOS PARA LA BASE LUNAR PERMANENTE // SEÑAL OFICIAL EN DOMINIO PÚBLICO',
+      text: 'ðŸš€ NASA ARTEMIS // PREPARACIÃ“N DE TELEMETRÃA Y SISTEMAS AUTÃ“NOMOS PARA LA BASE LUNAR PERMANENTE // SEÃ‘AL OFICIAL EN DOMINIO PÃšBLICO',
       category: 'NOTICIA',
       active: true,
     },
     {
       id: `sci-fb-2`,
-      text: '⚛️ CERN GINEBRA // EL GRAN COLISIONADOR DE HADRONES (LHC) MONITOREA COLISIONES A 13.6 TEV EN BÚSQUEDA DE NUEVA FÍSICA Y MATERIA OSCURA',
+      text: 'âš›ï¸ CERN GINEBRA // EL GRAN COLISIONADOR DE HADRONES (LHC) MONITOREA COLISIONES A 13.6 TEV EN BÃšSQUEDA DE NUEVA FÃSICA Y MATERIA OSCURA',
       category: 'NOTICIA',
       active: true,
     },
     {
       id: `sci-fb-3`,
-      text: '🔭 JAMES WEBB (JWST) // DETECCIÓN DE MOLÉCULAS DE CARBONO Y AGUA EN LA ATMÓSFERA DE EXOPLANETAS EN ZONA DE HABITABILIDAD',
+      text: 'ðŸ”­ JAMES WEBB (JWST) // DETECCIÃ“N DE MOLÃ‰CULAS DE CARBONO Y AGUA EN LA ATMÃ“SFERA DE EXOPLANETAS EN ZONA DE HABITABILIDAD',
       category: 'NOTICIA',
       active: true,
     },
     {
       id: `sci-fb-4`,
-      text: '🧠 IA & SUPERCOMPUTACIÓN // GOOGLE DEEPMIND Y GEMINI EXPANDEN LA INVESTIGACIÓN EN PLEGAMIENTO DE PROTEÍNAS Y MODELOS CUÁNTICOS',
+      text: 'ðŸ§  IA & SUPERCOMPUTACIÃ“N // GOOGLE DEEPMIND Y GEMINI EXPANDEN LA INVESTIGACIÃ“N EN PLEGAMIENTO DE PROTEÃNAS Y MODELOS CUÃNTICOS',
       category: 'NOTICIA',
       active: true,
     },
     {
       id: `sci-fb-5`,
-      text: '📜 AVISO EDITORIAL & LEGAL // SEÑAL CURADA BAJO EL AMPARO DEL ART. 19 DDHH, LEY DE COMUNICACIÓN Y TRANSFORMACIÓN PERIODÍSTICA // DIRECCIÓN: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA',
+      text: 'ðŸ“œ AVISO EDITORIAL & LEGAL // SEÃ‘AL CURADA BAJO EL AMPARO DEL ART. 19 DDHH, LEY DE COMUNICACIÃ“N Y TRANSFORMACIÃ“N PERIODÃSTICA // DIRECCIÃ“N: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA',
       category: 'COMUNICADO',
       active: true,
     },
   ];
 };
+
+
+

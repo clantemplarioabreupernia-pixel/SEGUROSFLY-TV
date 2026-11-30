@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { CristalDiamondEmblem } from './CristalLogo';
+﻿import React, { useEffect, useState } from 'react';
+import { SEGUROSFLYDiamondEmblem } from './SEGUROSFLYLogo';
 
 interface LivingDiamondBugProps {
   className?: string;
@@ -53,10 +53,10 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
       {/* Official Faceted Diamond with TV Screen Inside */}
       <div className="relative shrink-0 flex items-center justify-center">
         <div className="absolute -inset-1 bg-cyan-400/40 rounded-full blur-sm animate-pulse pointer-events-none" />
-        <CristalDiamondEmblem sizePx={config.emblemPx} />
+        <SEGUROSFLYDiamondEmblem sizePx={config.emblemPx} />
       </div>
 
-      {/* Official CRISTAL TV Typography */}
+      {/* Official SEGUROSFLY TV Typography */}
       {showText && (
         <div className="flex flex-col text-left leading-none">
           <div className="flex items-center gap-1.5">
@@ -64,13 +64,13 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
               className={`font-black tracking-tight ${config.textSize} text-transparent bg-clip-text bg-gradient-to-r from-[#00d2ff] via-[#48cae4] to-white drop-shadow-[0_0_10px_rgba(0,210,255,0.8)]`}
               style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
             >
-              CRISTAL TV
+              SEGUROSFLY TV
             </span>
             <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping shrink-0" />
           </div>
           <div className="flex items-center gap-1.5 mt-0.5">
             <span className={`font-mono font-bold tracking-widest text-cyan-300 ${config.subSize}`}>
-              NODO CIENTÍFICO 2.5
+              NODO CIENTÃFICO 2.5
             </span>
             <span className="text-[7px] font-mono bg-cyan-950/80 text-cyan-400 px-1 py-0.2 rounded border border-cyan-700/50">
               HD
@@ -81,3 +81,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
     </div>
   );
 };
+
+
+
+

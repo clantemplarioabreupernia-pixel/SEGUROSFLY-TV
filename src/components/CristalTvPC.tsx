@@ -1,11 +1,11 @@
-'use client';
+﻿'use client';
 import React, { useEffect, useRef } from 'react';
 
 /**
- * CristalTvPC: Motor WebGL de ultra-bajo consumo para PC.
- * Memoria contigua en Float32Array y Shader de Dispersión de Cauchy.
+ * SEGUROSFLYTvPC: Motor WebGL de ultra-bajo consumo para PC.
+ * Memoria contigua en Float32Array y Shader de DispersiÃ³n de Cauchy.
  */
-export default function CristalTvPC() {
+export default function SEGUROSFLYTvPC() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export default function CristalTvPC() {
       uniform vec2 u_resolution;
       uniform float u_tension;
 
-      // Ecuación de Cauchy simplificada (pre-calculada)
+      // EcuaciÃ³n de Cauchy simplificada (pre-calculada)
       const float n_R_base = 1.46638;
       const float n_B_base = 1.47548;
 
@@ -46,7 +46,7 @@ export default function CristalTvPC() {
         vec2 offset_R = vec2(dispersion / n_R, 0.0);
         vec2 offset_B = vec2(-dispersion / n_B, 0.0);
 
-        // Muestreo procedural de aberración cromática
+        // Muestreo procedural de aberraciÃ³n cromÃ¡tica
         float r = clamp(uv.x + offset_R.x, 0.0, 1.0);
         float g = uv.x;
         float b = clamp(uv.x + offset_B.x, 0.0, 1.0);
@@ -64,7 +64,7 @@ export default function CristalTvPC() {
       }
     `;
 
-    // 2. Compilación de Shaders
+    // 2. CompilaciÃ³n de Shaders
     function createShader(gl: WebGLRenderingContext, type: number, source: string) {
       const shader = gl.createShader(type);
       if (!shader) return null;
@@ -88,7 +88,7 @@ export default function CristalTvPC() {
     gl.attachShader(program, fragShader);
     gl.linkProgram(program);
 
-    // 3. Geometría Plana (2 Triángulos para el Viewport)
+    // 3. GeometrÃ­a Plana (2 TriÃ¡ngulos para el Viewport)
     const positions = new Float32Array([
       -1.0, -1.0,
        1.0, -1.0,
@@ -108,7 +108,7 @@ export default function CristalTvPC() {
     const tensionLocation = gl.getUniformLocation(program, 'u_tension');
 
     // 5. Memoria Plana en JS (Cero alocaciones por frame)
-    const particlesData = new Float32Array(1 * 7); // Stride = 7 (Pos, Rot, Tensión)
+    const particlesData = new Float32Array(1 * 7); // Stride = 7 (Pos, Rot, TensiÃ³n)
     let animationFrameId: number;
     let tensionActual = 0.0;
 
@@ -124,7 +124,7 @@ export default function CristalTvPC() {
 
     // Bucle de Renderizado de Ultra-Baja Latencia
     function render() {
-      // Disipación elástica simétrica
+      // DisipaciÃ³n elÃ¡stica simÃ©trica
       if (tensionActual > 0.001) {
         tensionActual -= tensionActual * 0.02;
       } else {
@@ -161,3 +161,7 @@ export default function CristalTvPC() {
     </div>
   );
 }
+
+
+
+

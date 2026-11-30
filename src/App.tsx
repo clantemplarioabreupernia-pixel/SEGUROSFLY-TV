@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import Peer, { MediaConnection, DataConnection } from 'peerjs';
 import { StatusBar } from './components/StatusBar';
 import { Multiviewer } from './components/Multiviewer';
@@ -15,13 +15,13 @@ import { CleanBroadcastPopoutView } from './components/CleanBroadcastPopoutView'
 import { ObsLivingOverlay } from './components/ObsLivingOverlay';
 import { StudioCamNarrationBar } from './components/StudioCamNarrationBar';
 import { DiagnosticPanel } from './components/DiagnosticPanel';
-import { CristalLogo } from './components/CristalLogo';
+import { SEGUROSFLYLogo } from './components/CristalLogo';
 import { CristabelAudioOrb } from './components/CristabelAudioOrb';
 import { MasterControlBar } from './components/MasterControlBar';
 import { LiveRealityShoppingBar } from './components/LiveRealityShoppingBar';
 import { FloatingMcrDock } from './components/FloatingMcrDock';
 import { OmegaUnifiedAgentPanel } from './components/OmegaUnifiedAgentPanel';
-import CristalTvPC from './components/CristalTvPC';
+import SEGUROSFLYTvPC from './components/CristalTvPC';
 import { fetchLiveNewsApi } from './services/newsService';
 import { CURATED_CHANNELS } from './data/curatedChannels';
 
@@ -43,7 +43,7 @@ import Hls from 'hls.js';
 const INITIAL_MEDIA_CLIPS: MediaClip[] = [
   {
     id: 'clip-1',
-    title: 'NASA TV // MISIÓN ESPACIAL & EXPLORACIÓN LUNAR ARTEMISA',
+    title: 'NASA TV // MISIÃ“N ESPACIAL & EXPLORACIÃ“N LUNAR ARTEMISA',
     duration: '00:30',
     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     category: 'DOCUMENTAL',
@@ -57,7 +57,7 @@ const INITIAL_MEDIA_CLIPS: MediaClip[] = [
   },
   {
     id: 'clip-3',
-    title: 'TELESCOPIO JAMES WEBB // IMÁGENES DEL COSMOS PROFUNDO',
+    title: 'TELESCOPIO JAMES WEBB // IMÃGENES DEL COSMOS PROFUNDO',
     duration: '00:15',
     url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     category: 'INTRO',
@@ -67,25 +67,25 @@ const INITIAL_MEDIA_CLIPS: MediaClip[] = [
 const INITIAL_TICKER_ITEMS: TickerItem[] = [
   {
     id: 't-1',
-    text: '🚀 CRISTAL TV // PERIODISMO DE INVESTIGACIÓN Y DIVULGACIÓN TECNOLÓGICA // DIRECCIÓN: JAVIER ALBERTO ABREU MOLINA',
+    text: 'ðŸš€ SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N Y DIVULGACIÃ“N TECNOLÃ“GICA // DIRECCIÃ“N: SEGUROSFLY // MAS QUE UN SEGURO DE VIAJE',
     category: 'NOTICIA',
     active: true,
   },
   {
     id: 't-2',
-    text: '⚡ CRÓNICAS DE LA IA: ANÁLISIS DE INGENIERÍA EN ARQUITECTURAS CLOUD, GEMINI ENTERPRISE & GOOGLE FOR DEVELOPERS POR JAVIER ABREU (GOOGLE CLOUD INNOVATOR & KNIGHT CENTER)',
+    text: 'âš¡ CRÃ“NICAS DE LA IA: ANÃLISIS DE INGENIERÃA EN ARQUITECTURAS CLOUD, GEMINI ENTERPRISE & GOOGLE FOR DEVELOPERS POR JAVIER ABREU (GOOGLE CLOUD INNOVATOR & KNIGHT CENTER)',
     category: 'COMUNICADO',
     active: true,
   },
   {
     id: 't-3',
-    text: '🛰️ RETRANSMISIÓN Y CURADURÍA CIENTÍFICA EN DOMINIO PÚBLICO Y ACCESO ABIERTO: NASA TV, CERN SUIZA, ESA EUROPA, JAXA JAPÓN & INOCAR ECUADOR',
+    text: 'ðŸ›°ï¸ RETRANSMISIÃ“N Y CURADURÃA CIENTÃFICA EN DOMINIO PÃšBLICO Y ACCESO ABIERTO: NASA TV, CERN SUIZA, ESA EUROPA, JAXA JAPÃ“N & INOCAR ECUADOR',
     category: 'NOTICIA',
     active: true,
   },
   {
     id: 't-4',
-    text: '📊 PERIODISMO DE DATOS Y FACT-CHECKING CON HERRAMIENTAS GOOGLE NEWS INITIATIVE (GNI) Y PINPOINT // DERECHO AL DESARROLLO INTELECTUAL Y LIBERTAD DE INFORMACIÓN',
+    text: 'ðŸ“Š PERIODISMO DE DATOS Y FACT-CHECKING CON HERRAMIENTAS GOOGLE NEWS INITIATIVE (GNI) Y PINPOINT // DERECHO AL DESARROLLO INTELECTUAL Y LIBERTAD DE INFORMACIÃ“N',
     category: 'COMUNICADO',
     active: true,
   },
@@ -94,14 +94,14 @@ const INITIAL_TICKER_ITEMS: TickerItem[] = [
 const generateDefault15DaySchedule = (): ScheduleItem[] => {
   const items: ScheduleItem[] = [];
 
-  // Plantilla oficial científica de 24 horas y 15 días
+  // Plantilla oficial cientÃ­fica de 24 horas y 15 dÃ­as
   const baseDayTemplates = [
     {
       time: '06:00',
-      title: 'HIMNO NACIONAL DEL ECUADOR & APERTURA CÍVICA CIENTÍFICA',
+      title: 'HIMNO NACIONAL DEL ECUADOR & APERTURA CÃVICA CIENTÃFICA',
       type: 'ESPECIAL' as const,
-      desc: 'Cadena oficial de apertura cívica con los símbolos patrios de la República del Ecuador para inicio de jornada',
-      sponsor: 'Cristal TV - Producción Central',
+      desc: 'Cadena oficial de apertura cÃ­vica con los sÃ­mbolos patrios de la RepÃºblica del Ecuador para inicio de jornada',
+      sponsor: 'SEGUROSFLY TV - ProducciÃ³n Central',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
       videoFileName: 'HIMNO_NACIONAL_ECUADOR.MP4',
       videoDuration: '03:30',
@@ -119,13 +119,13 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-himno-spot',
-          title: 'CORTINILLA: NODO CIENTÍFICO OMEGA VISIÓN',
+          title: 'CORTINILLA: NODO CIENTÃFICO OMEGA VISIÃ“N',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4',
           videoFileName: 'SPOT_NODO_CIENTIFICO_30S.MP4',
-          sponsor: 'Grupo Omega Visión',
+          sponsor: 'Grupo Omega VisiÃ³n',
         },
       ],
     },
@@ -133,7 +133,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       time: '06:15',
       title: 'SOL & CLIMA ESPACIAL // OBSERVACIONES DE LA NASA & SDO',
       type: 'DOCUMENTAL' as const,
-      desc: 'Observaciones solares en ultra-alta definición, viento solar, eyecciones de masa coronal y auroras boreales',
+      desc: 'Observaciones solares en ultra-alta definiciÃ³n, viento solar, eyecciones de masa coronal y auroras boreales',
       sponsor: 'NASA Science Mission Directorate',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
       videoFileName: 'NASA_SOLAR_OBSERVATIONS.MP4',
@@ -142,7 +142,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-sol-1',
-          title: 'PARTE 1: TELEMETRÍA DEL OBSERVATORIO DE DINÁMICA SOLAR (SDO)',
+          title: 'PARTE 1: TELEMETRÃA DEL OBSERVATORIO DE DINÃMICA SOLAR (SDO)',
           type: 'PROGRAMA' as const,
           duration: '10:00',
           durationSeconds: 600,
@@ -152,17 +152,17 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-sol-spot',
-          title: 'MICRO-INFORME: RADIACIÓN & CLIMA ESPACIAL',
+          title: 'MICRO-INFORME: RADIACIÃ“N & CLIMA ESPACIAL',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
           videoFileName: 'SPOT_ESPACIO_CLIMA_30S.MP4',
-          sponsor: 'Divulgación Científica Austro',
+          sponsor: 'DivulgaciÃ³n CientÃ­fica Austro',
         },
         {
           id: 'clip-sol-2',
-          title: 'PARTE 2: IMPACTO EN SATÉLITES Y REDES TERRESTRES',
+          title: 'PARTE 2: IMPACTO EN SATÃ‰LITES Y REDES TERRESTRES',
           type: 'PROGRAMA' as const,
           duration: '10:00',
           durationSeconds: 600,
@@ -176,8 +176,8 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       time: '09:00',
       title: 'FRONTERA ARTEMISA // BASE LUNAR & COHETES SLS DE LA NASA',
       type: 'DOCUMENTAL' as const,
-      desc: 'Ingeniería aeroespacial y propulsión criogénica del programa Artemis para el retorno a la Luna',
-      sponsor: 'Curaduría: Javier Abreu & Cristabel Pernia',
+      desc: 'IngenierÃ­a aeroespacial y propulsiÃ³n criogÃ©nica del programa Artemis para el retorno a la Luna',
+      sponsor: 'CuradurÃ­a: Javier Abreu & Cristabel Pernia',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
       videoFileName: 'NASA_ARTEMIS_MISSION_SLS.MP4',
       videoDuration: '20:30',
@@ -185,7 +185,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-artemis-1',
-          title: 'MISIÓN ARTEMIS // NAVE ORION & ENTORNO CISTERRESTRE',
+          title: 'MISIÃ“N ARTEMIS // NAVE ORION & ENTORNO CISTERRESTRE',
           type: 'PROGRAMA' as const,
           duration: '20:00',
           durationSeconds: 1200,
@@ -195,21 +195,21 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-artemis-spot',
-          title: 'ANÁLISIS DE AUTOR: SOBERANÍA Y TECNOLOGÍA ESPACIAL',
+          title: 'ANÃLISIS DE AUTOR: SOBERANÃA Y TECNOLOGÃA ESPACIAL',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
           videoFileName: 'SPOT_ANALISIS_ABREU_30S.MP4',
-          sponsor: 'Omega Visión Editorial',
+          sponsor: 'Omega VisiÃ³n Editorial',
         },
       ],
     },
     {
       time: '12:00',
-      title: 'CERN GINEBRA // FÍSICA DE PARTÍCULAS & MATERIA OSCURA',
+      title: 'CERN GINEBRA // FÃSICA DE PARTÃCULAS & MATERIA OSCURA',
       type: 'DOCUMENTAL' as const,
-      desc: 'Simposio sobre el Gran Colisionador de Hadrones, bosón de Higgs y nuevos descubrimientos en física teórica',
+      desc: 'Simposio sobre el Gran Colisionador de Hadrones, bosÃ³n de Higgs y nuevos descubrimientos en fÃ­sica teÃ³rica',
       sponsor: 'CERN Open Access Publications',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
       videoFileName: 'CERN_LHC_PARTICLE_PHYSICS.MP4',
@@ -228,21 +228,21 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-cern-spot',
-          title: 'MICRO-EXPLICACIÓN: COMPUTACIÓN DISTRIBUIDA EN EL CERN',
+          title: 'MICRO-EXPLICACIÃ“N: COMPUTACIÃ“N DISTRIBUIDA EN EL CERN',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
           videoFileName: 'SPOT_CERN_GRID_30S.MP4',
-          sponsor: 'Instituto de Física & Datos',
+          sponsor: 'Instituto de FÃ­sica & Datos',
         },
       ],
     },
     {
       time: '15:00',
-      title: 'INTELIGENCIA ARTIFICIAL & COMPUTACIÓN CUÁNTICA // DEEPMIND',
+      title: 'INTELIGENCIA ARTIFICIAL & COMPUTACIÃ“N CUÃNTICA // DEEPMIND',
       type: 'DOCUMENTAL' as const,
-      desc: 'Modelos de lenguaje masivo, AlphaFold en biomedicina y algoritmos de optimización para ciencia avanzada',
+      desc: 'Modelos de lenguaje masivo, AlphaFold en biomedicina y algoritmos de optimizaciÃ³n para ciencia avanzada',
       sponsor: 'Google Cloud & Knight Center AI Cohort',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4',
       videoFileName: 'AI_QUANTUM_DEEPMIND.MP4',
@@ -261,7 +261,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-ai-spot',
-          title: 'CERTIFICACIÓN & ÉTICA: INTELIGENCIA EN MEDIOS',
+          title: 'CERTIFICACIÃ“N & Ã‰TICA: INTELIGENCIA EN MEDIOS',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
@@ -275,7 +275,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       time: '18:00',
       title: 'TELESCOPIO JAMES WEBB // COSMOS PROFUNDO & EXOPLANETAS',
       type: 'DOCUMENTAL' as const,
-      desc: 'Espectrografía de atmósferas lejanas, primeras galaxias del Big Bang e imágenes astronómicas en infrarrojo',
+      desc: 'EspectrografÃ­a de atmÃ³sferas lejanas, primeras galaxias del Big Bang e imÃ¡genes astronÃ³micas en infrarrojo',
       sponsor: 'ESA & NASA Joint Observatory',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
       videoFileName: 'JAMES_WEBB_DEEP_COSMOS.MP4',
@@ -284,7 +284,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-jwst-1',
-          title: 'JAMES WEBB (JWST) // VIAJE A TRAVÉS DE 13 MIL MILLONES DE AÑOS',
+          title: 'JAMES WEBB (JWST) // VIAJE A TRAVÃ‰S DE 13 MIL MILLONES DE AÃ‘OS',
           type: 'PROGRAMA' as const,
           duration: '45:00',
           durationSeconds: 2700,
@@ -294,21 +294,21 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-jwst-spot',
-          title: 'AVANCE: ARCHIVO HISTÓRICO & CIENCIA DE LA COMUNICACIÓN',
+          title: 'AVANCE: ARCHIVO HISTÃ“RICO & CIENCIA DE LA COMUNICACIÃ“N',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4',
           videoFileName: 'SPOT_CIERRE_CIENCIA_30S.MP4',
-          sponsor: 'Grupo Omega Visión Central',
+          sponsor: 'Grupo Omega VisiÃ³n Central',
         },
       ],
     },
     {
       time: '20:00',
-      title: 'NOAA // SATÉLITES METEOROLÓGICOS, CLIMA GLOBAL & FONDOS MARINOS',
+      title: 'NOAA // SATÃ‰LITES METEOROLÃ“GICOS, CLIMA GLOBAL & FONDOS MARINOS',
       type: 'DOCUMENTAL' as const,
-      desc: 'Exploración de huracanes, corrientes oceánicas y telemetría de satélites GOES en dominio público',
+      desc: 'ExploraciÃ³n de huracanes, corrientes oceÃ¡nicas y telemetrÃ­a de satÃ©lites GOES en dominio pÃºblico',
       sponsor: 'National Oceanic and Atmospheric Administration (NOAA)',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
       videoFileName: 'NOAA_OCEAN_CLIMATE.MP4',
@@ -317,7 +317,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-noaa-1',
-          title: 'NOAA // DINÁMICA CLIMÁTICA Y TELEMETRÍA GEOESTACIONARIA',
+          title: 'NOAA // DINÃMICA CLIMÃTICA Y TELEMETRÃA GEOESTACIONARIA',
           type: 'PROGRAMA' as const,
           duration: '45:00',
           durationSeconds: 2700,
@@ -327,21 +327,21 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-noaa-spot',
-          title: 'MICRO-CORTE: DATOS ABIERTOS Y CIENCIA PÚBLICA',
+          title: 'MICRO-CORTE: DATOS ABIERTOS Y CIENCIA PÃšBLICA',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
           videoFileName: 'SPOT_NOAA_OPEN_DATA.MP4',
-          sponsor: 'Cristal TV Divulgación',
+          sponsor: 'SEGUROSFLY TV DivulgaciÃ³n',
         },
       ],
     },
     {
       time: '21:00',
-      title: 'US NATIONAL ARCHIVES & LIBRARY OF CONGRESS // MEMORIA HISTÓRICA',
+      title: 'US NATIONAL ARCHIVES & LIBRARY OF CONGRESS // MEMORIA HISTÃ“RICA',
       type: 'DOCUMENTAL' as const,
-      desc: 'Documentales históricos, filmes pioneros de Edison e inventos de dominio público',
+      desc: 'Documentales histÃ³ricos, filmes pioneros de Edison e inventos de dominio pÃºblico',
       sponsor: 'US National Archives & Library of Congress',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
       videoFileName: 'ARCHIVES_LOC_HISTORY.MP4',
@@ -350,7 +350,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-archives-1',
-          title: 'REGISTROS PIONEROS // EVOLUCIÓN CIENTÍFICA DEL SIGLO XX',
+          title: 'REGISTROS PIONEROS // EVOLUCIÃ“N CIENTÃFICA DEL SIGLO XX',
           type: 'PROGRAMA' as const,
           duration: '45:00',
           durationSeconds: 2700,
@@ -360,22 +360,22 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
         },
         {
           id: 'clip-archives-spot',
-          title: 'CORTINILLA: CINEFILIA DE DOMINIO PÚBLICO',
+          title: 'CORTINILLA: CINEFILIA DE DOMINIO PÃšBLICO',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4',
           videoFileName: 'SPOT_CINEFILIA_INTRO_30S.MP4',
-          sponsor: 'Cinefilia Clásica',
+          sponsor: 'Cinefilia ClÃ¡sica',
         },
       ],
     },
     {
       time: '22:00',
-      title: 'CINE CLÁSICO & SCI-FI // CINEFILIA DOMINIO PÚBLICO',
+      title: 'CINE CLÃSICO & SCI-FI // CINEFILIA DOMINIO PÃšBLICO',
       type: 'CINE_CLASICO' as const,
-      desc: 'Largometraje de drama o ciencia ficción clásica con derechos de autor vencidos para análisis cinematográfico',
-      sponsor: 'Cinefilia (@Cinefiliablog) & Dominio Público',
+      desc: 'Largometraje de drama o ciencia ficciÃ³n clÃ¡sica con derechos de autor vencidos para anÃ¡lisis cinematogrÃ¡fico',
+      sponsor: 'Cinefilia (@Cinefiliablog) & Dominio PÃºblico',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
       videoFileName: 'CINE_CLASICO_DOMINIO_PUBLICO.MP4',
       videoDuration: '90:30',
@@ -383,23 +383,23 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-cine-1',
-          title: 'OBRA CINEMATOGRÁFICA CLÁSICA // RETRANSMISIÓN TRANSFORMADORA',
+          title: 'OBRA CINEMATOGRÃFICA CLÃSICA // RETRANSMISIÃ“N TRANSFORMADORA',
           type: 'PROGRAMA' as const,
           duration: '90:00',
           durationSeconds: 5400,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4',
           videoFileName: 'CLASSIC_SCIFI_FEATURE.MP4',
-          sponsor: 'Archivo de Cine Clásico',
+          sponsor: 'Archivo de Cine ClÃ¡sico',
         },
         {
           id: 'clip-cine-spot',
-          title: 'CIERRE NOCTURNO // CRISTAL TV NODO OMEGA VISIÓN',
+          title: 'CIERRE NOCTURNO // SEGUROSFLY TV NODO OMEGA VISIÃ“N',
           type: 'SPOT' as const,
           duration: '00:30',
           durationSeconds: 30,
           mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyBlazes.mp4',
           videoFileName: 'SPOT_CIERRE_NOCTURNO_30S.MP4',
-          sponsor: 'Grupo Omega Visión Central',
+          sponsor: 'Grupo Omega VisiÃ³n Central',
         },
       ],
     },
@@ -472,17 +472,17 @@ export default function App() {
       const urlRoom = p.get('room');
       if (urlRoom) return urlRoom;
       
-      let storedRoom = localStorage.getItem('omega_studio_room_id') || sessionStorage.getItem('omega_studio_room_id');
+      let storedRoom = localStorage.getItem('segurosfly_studio_room_id') || sessionStorage.getItem('segurosfly_studio_room_id');
       if (!storedRoom) {
-        storedRoom = 'cristal-tv-central';
-        localStorage.setItem('omega_studio_room_id', storedRoom);
+        storedRoom = 'segurosfly-tv-live';
+        localStorage.setItem('segurosfly_studio_room_id', storedRoom);
       }
       return storedRoom;
     }
-    return 'cristal-tv-central';
+    return 'segurosfly-tv-live';
   });
 
-  // Master Video Switcher state (Defaults to Programación / Cine for continuous 24/7 broadcast)
+  // Master Video Switcher state (Defaults to ProgramaciÃ³n / Cine for continuous 24/7 broadcast)
   const [pgmSourceId, setPgmSourceId] = useState<SourceId>('external');
   const [pvwSourceId, setPvwSourceId] = useState<SourceId>('cam1');
   const [pipSourceId, setPipSourceId] = useState<SourceId>('cam2');
@@ -495,26 +495,26 @@ export default function App() {
 
   // Mobile WebRTC Reporter Connection State on Master Studio
   const [isPhoneConnected, setIsPhoneConnected] = useState<boolean>(false);
-  const [mobileReporterName, setMobileReporterName] = useState<string>('REPORTERO MÓVIL (CALLE)');
-  const [mobileReporterLocation, setMobileReporterLocation] = useState<string>('LA UNIÓN — SANTA ISABEL');
+  const [mobileReporterName, setMobileReporterName] = useState<string>('REPORTERO MÃ“VIL (CALLE)');
+  const [mobileReporterLocation, setMobileReporterLocation] = useState<string>('LA UNIÃ“N â€” SANTA ISABEL');
   const masterPeerRef = useRef<Peer | null>(null);
   const activeCallRef = useRef<MediaConnection | null>(null);
   const activeDataConnRef = useRef<DataConnection | null>(null);
 
-  // Video Elements Map for Canvas Engine (cam1: PC Studio, cam2: Mobile, external: Programación/Cine, media: Comerciales)
+  // Video Elements Map for Canvas Engine (cam1: PC Studio, cam2: Mobile, external: ProgramaciÃ³n/Cine, media: Comerciales)
   const sourcesMapRef = useRef<Map<SourceId, HTMLVideoElement | null>>(new Map());
 
   // Character Generator state (loads saved state if available)
   const [lowerThird, setLowerThird] = useState<LowerThirdConfig>(() => {
     try {
-      const saved = localStorage.getItem('omega_current_lower_third');
+      const saved = localStorage.getItem('segurosfly_current_lower_third');
       if (saved) return JSON.parse(saved);
     } catch (_) {}
     return {
       enabled: true,
-      title: 'JAVIER ALBERTO ABREU MOLINA',
+      title: 'SEGUROSFLY // MAS QUE UN SEGURO DE VIAJE',
       subtitle: 'INVESTIGADOR & DESARROLLADOR DE SOFTWARE // GOOGLE CLOUD INNOVATOR & KNIGHT CENTER',
-      location: 'CRISTAL TV // PERIODISMO DE INVESTIGACIÓN & DIVULGACIÓN',
+      location: 'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N & DIVULGACIÃ“N',
       theme: 'omega',
       maskHeight: 'tall_broadcast',
     };
@@ -522,7 +522,7 @@ export default function App() {
 
   const [tickerItems, setTickerItems] = useState<TickerItem[]>(() => {
     try {
-      const saved = localStorage.getItem('omega_current_ticker_items');
+      const saved = localStorage.getItem('segurosfly_current_ticker_items');
       if (saved) return JSON.parse(saved);
     } catch (_) {}
     return INITIAL_TICKER_ITEMS;
@@ -542,10 +542,10 @@ export default function App() {
     });
   }, []);
 
-  // 15-Day TV Grid Schedule state with localStorage persistence (PROGRAMACIÓN / CINE / SERIES)
+  // 15-Day TV Grid Schedule state with localStorage persistence (PROGRAMACIÃ“N / CINE / SERIES)
   const [scheduleItems, setScheduleItems] = useState<ScheduleItem[]>(() => {
     try {
-      const saved = localStorage.getItem('cristal_tv_schedule_v7');
+      const saved = localStorage.getItem('segurosfly_tv_schedule_v1');
       if (saved !== null) return JSON.parse(saved);
     } catch (_) {}
     return []; // Clean by default! Zero noise
@@ -559,14 +559,14 @@ export default function App() {
   // Save schedule items persistently whenever updated
   useEffect(() => {
     try {
-      localStorage.setItem('cristal_tv_schedule_v7', JSON.stringify(scheduleItems));
+      localStorage.setItem('segurosfly_tv_schedule_v1', JSON.stringify(scheduleItems));
     } catch (_) {}
   }, [scheduleItems]);
 
   // Media Pool state (COMERCIALES, SPOTS, PAUTA LOCAL) with localStorage persistence
   const [mediaClips, setMediaClips] = useState<MediaClip[]>(() => {
     try {
-      const saved = localStorage.getItem('cristal_tv_media_clips_v2');
+      const saved = localStorage.getItem('segurosfly_tv_media_clips_v1');
       if (saved) return JSON.parse(saved);
     } catch (_) {}
     return INITIAL_MEDIA_CLIPS;
@@ -577,30 +577,30 @@ export default function App() {
   // Save commercial clips persistently whenever updated
   useEffect(() => {
     try {
-      localStorage.setItem('cristal_tv_media_clips_v2', JSON.stringify(mediaClips));
+      localStorage.setItem('segurosfly_tv_media_clips_v1', JSON.stringify(mediaClips));
     } catch (_) {}
   }, [mediaClips]);
 
   // Save lower third persistently
   useEffect(() => {
     try {
-      localStorage.setItem('omega_current_lower_third', JSON.stringify(lowerThird));
+      localStorage.setItem('segurosfly_current_lower_third', JSON.stringify(lowerThird));
     } catch (_) {}
   }, [lowerThird]);
 
   // Save ticker persistently
   useEffect(() => {
     try {
-      localStorage.setItem('omega_current_ticker_items', JSON.stringify(tickerItems));
+      localStorage.setItem('segurosfly_current_ticker_items', JSON.stringify(tickerItems));
     } catch (_) {}
   }, [tickerItems]);
 
-  // Audio Console state (Cam 1: PC, Cam 2: Móvil, External: Programación & Cine, Media: Comerciales / Ads, Master)
+  // Audio Console state (Cam 1: PC, Cam 2: MÃ³vil, External: ProgramaciÃ³n & Cine, Media: Comerciales / Ads, Master)
   const [audioChannels, setAudioChannels] = useState<AudioChannelState[]>([
     { id: 'cam1', label: 'CAM 1 // ESTUDIO PC', volume: 0.9, muted: false, solo: false },
-    { id: 'cam2', label: 'CAM 2 // REPORTERO MÓVIL', volume: 0.9, muted: false, solo: false },
-    { id: 'external', label: 'SEÑAL 3 // PROGRAMACIÓN & CINE', volume: 0.85, muted: false, solo: false },
-    { id: 'media', label: 'SEÑAL 4 // COMERCIALES / SPOTS', volume: 0.9, muted: true, solo: false },
+    { id: 'cam2', label: 'CAM 2 // REPORTERO MÃ“VIL', volume: 0.9, muted: false, solo: false },
+    { id: 'external', label: 'SEÃ‘AL 3 // PROGRAMACIÃ“N & CINE', volume: 0.85, muted: false, solo: false },
+    { id: 'media', label: 'SEÃ‘AL 4 // COMERCIALES / SPOTS', volume: 0.9, muted: true, solo: false },
     { id: 'master', label: 'MASTER MIXER // SALA PGM', volume: 1.0, muted: false, solo: false },
   ]);
 
@@ -710,15 +710,15 @@ export default function App() {
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 36px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('CAM 2 // REPORTERO MÓVIL', 640, 520);
+      ctx.fillText('CAM 2 // REPORTERO MÃ“VIL', 640, 520);
 
       ctx.fillStyle = '#00ffcc';
       ctx.font = 'bold 22px monospace';
-      ctx.fillText('ESPERANDO CONEXIÓN WEBRTC (ESCANEA EL QR CON EL TELÉFONO)', 640, 560);
+      ctx.fillText('ESPERANDO CONEXIÃ“N WEBRTC (ESCANEA EL QR CON EL TELÃ‰FONO)', 640, 560);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '18px monospace';
-      ctx.fillText('NODO LA UNIÓN — SANTA ISABEL // SALA DE PRENSA SIMBIÓTICA', 640, 600);
+      ctx.fillText('NODO LA UNIÃ“N â€” SANTA ISABEL // SALA DE PRENSA SIMBIÃ“TICA', 640, 600);
 
       // Pulse badge
       ctx.fillStyle = frame % 40 < 20 ? '#f59e0b' : '#b45309';
@@ -819,7 +819,7 @@ export default function App() {
       streamUrl: url,
       fallbackUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
       badge: 'IPTV',
-      country: '🌐',
+      country: 'ðŸŒ',
       description: 'Canal en vivo sintonizado manualmente',
     };
 
@@ -910,7 +910,7 @@ export default function App() {
         setIsMicActive(true);
       })
       .catch((err) => {
-        console.warn('Cámara/Micrófono de PC no detectados en inicio:', err);
+        console.warn('CÃ¡mara/MicrÃ³fono de PC no detectados en inicio:', err);
         videoCam1.src = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
         videoCam1.loop = true;
         videoCam1.play().catch(() => {});
@@ -926,7 +926,7 @@ export default function App() {
     sourcesMapRef.current.set('cam2', videoCam2);
     resetCam2ToStandby();
 
-    // 3. Setup SEÑAL 3 Video (PROGRAMACIÓN, CINE, SERIES, NOVELAS, DOCUMENTALES)
+    // 3. Setup SEÃ‘AL 3 Video (PROGRAMACIÃ“N, CINE, SERIES, NOVELAS, DOCUMENTALES)
     const videoExt = document.createElement('video');
     videoExt.autoplay = true;
     videoExt.muted = !isAudioUnmuted;
@@ -941,7 +941,7 @@ export default function App() {
     videoExt.play().catch(() => {});
     sourcesMapRef.current.set('external', videoExt);
 
-    // 4. Setup SEÑAL 4 Video (COMERCIALES, SPOTS 15-30s, ANUNCIOS LOCALES, PAUTA)
+    // 4. Setup SEÃ‘AL 4 Video (COMERCIALES, SPOTS 15-30s, ANUNCIOS LOCALES, PAUTA)
     const videoMedia = document.createElement('video');
     videoMedia.autoplay = true;
     videoMedia.muted = true;
@@ -950,7 +950,7 @@ export default function App() {
     videoMedia.src = INITIAL_MEDIA_CLIPS[0].url;
     videoMedia.onended = () => {
       if (autoReturnToStudio) {
-        // Return smoothly to programming on SEÑAL 3 if program is active, otherwise study CAM 1
+        // Return smoothly to programming on SEÃ‘AL 3 if program is active, otherwise study CAM 1
         setPgmSourceId(currentlyPlayingItemId ? 'external' : 'cam1');
         const progVid = sourcesMapRef.current.get('external');
         if (progVid) progVid.muted = !isAudioUnmuted;
@@ -1071,8 +1071,8 @@ export default function App() {
             }
 
             setIsPhoneConnected(true);
-            const metaName = (incomingCall.metadata && incomingCall.metadata.name) || 'REPORTERO MÓVIL (CALLE)';
-            const metaLoc = (incomingCall.metadata && incomingCall.metadata.location) || 'SANTA ISABEL — LA UNIÓN';
+            const metaName = (incomingCall.metadata && incomingCall.metadata.name) || 'REPORTERO MÃ“VIL (CALLE)';
+            const metaLoc = (incomingCall.metadata && incomingCall.metadata.location) || 'SANTA ISABEL â€” LA UNIÃ“N';
             setMobileReporterName(metaName);
             setMobileReporterLocation(metaLoc);
 
@@ -1080,7 +1080,7 @@ export default function App() {
             setLowerThird((prev) => ({
               ...prev,
               title: metaName.toUpperCase(),
-              subtitle: 'REPORTERO DE EXTERIORES EN VIVO // ENLACE MÓVIL',
+              subtitle: 'REPORTERO DE EXTERIORES EN VIVO // ENLACE MÃ“VIL',
               location: metaLoc.toUpperCase(),
             }));
 
@@ -1107,7 +1107,7 @@ export default function App() {
 
         peerInstance.on('connection', (conn) => {
           if (!isSubscribed) return;
-          console.log('[Master Studio] Canal de datos bidireccional abierto con el teléfono');
+          console.log('[Master Studio] Canal de datos bidireccional abierto con el telÃ©fono');
           activeDataConnRef.current = conn;
           setIsPhoneConnected(true);
 
@@ -1225,7 +1225,7 @@ export default function App() {
     setPvwSourceId(prevPgm);
   };
 
-  // Play clip on air from COMERCIALES (SEÑAL 4) with clean audio and countdown
+  // Play clip on air from COMERCIALES (SEÃ‘AL 4) with clean audio and countdown
   const handlePlayClipOnAir = (clip: MediaClip) => {
     setActiveClipId(clip.id);
     const mediaVideo = sourcesMapRef.current.get('media');
@@ -1237,7 +1237,7 @@ export default function App() {
       mediaVideo.onended = () => {
         setActiveClipId(null);
         if (autoReturnToStudio) {
-          // If a program was playing on SEÑAL 3, return to it seamlessly!
+          // If a program was playing on SEÃ‘AL 3, return to it seamlessly!
           setPgmSourceId(currentlyPlayingItemId ? 'external' : 'cam1');
           const extVideo = sourcesMapRef.current.get('external');
           if (extVideo) {
@@ -1258,7 +1258,7 @@ export default function App() {
     setPgmSourceId('media');
     setLayoutMode('full');
 
-    // AFV Audio Follows Video: Unmute Media (SEÑAL 4), Mute others
+    // AFV Audio Follows Video: Unmute Media (SEÃ‘AL 4), Mute others
     setAudioChannels((prev) =>
       prev.map((c) => {
         if (c.id === 'media') return { ...c, muted: false, volume: 1 };
@@ -1270,19 +1270,19 @@ export default function App() {
       enabled: true,
       title: clip.title,
       subtitle: clip.sponsor ? `PAUTA COMERCIAL // ${clip.sponsor}` : `ESPACIO PUBLICITARIO // ${clip.category}`,
-      location: 'CRISTAL TV — SANTA ISABEL — LA UNIÓN',
+      location: 'SEGUROSFLY TV â€” SANTA ISABEL â€” LA UNIÃ“N',
       theme: 'omega',
       maskHeight: 'tall_broadcast',
     });
   };
 
-  // Direct Playout of Scheduled Program from PROGRAMACIÓN & CINE (SEÑAL 3)
+  // Direct Playout of Scheduled Program from PROGRAMACIÃ“N & CINE (SEÃ‘AL 3)
   const handleDirectPlayScheduleItem = (item: ScheduleItem, specificClip?: ScheduleClipItem) => {
     const progVideo = sourcesMapRef.current.get('external');
     const targetClip = specificClip || item.items?.[0];
     const targetUrl = targetClip?.mediaUrl || item.mediaUrl || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
     const targetTitle = targetClip?.title || item.title;
-    const targetSponsor = targetClip?.sponsor || item.sponsor || 'Cristal TV';
+    const targetSponsor = targetClip?.sponsor || item.sponsor || 'SEGUROSFLY TV';
 
     setCurrentlyPlayingItemId(item.id);
     if (targetClip) {
@@ -1290,7 +1290,7 @@ export default function App() {
     }
 
     try {
-      localStorage.setItem('cristal_tv_active_prog_url', targetUrl);
+      localStorage.setItem('SEGUROSFLY_tv_active_prog_url', targetUrl);
     } catch (_) {}
 
     if (progVideo) {
@@ -1299,7 +1299,7 @@ export default function App() {
       progVideo.muted = false;
       progVideo.volume = 1;
       
-      // Auto-chaining event on SEÑAL 3: plays next clip in block or next movie seamlessly
+      // Auto-chaining event on SEÃ‘AL 3: plays next clip in block or next movie seamlessly
       progVideo.onended = () => {
         if (playoutMode === 'loop' || (playoutMode as string) === 'autopilot') {
           handlePlayNextInSequence(item.id, targetClip?.id);
@@ -1319,7 +1319,7 @@ export default function App() {
     setPgmSourceId('external');
     setLayoutMode('full');
 
-    // AFV Audio Follows Video: Unmute External (SEÑAL 3 - Programación), Mute other channels
+    // AFV Audio Follows Video: Unmute External (SEÃ‘AL 3 - ProgramaciÃ³n), Mute other channels
     setAudioChannels((prev) =>
       prev.map((c) => {
         if (c.id === 'external') return { ...c, muted: false, volume: 0.9 };
@@ -1330,14 +1330,14 @@ export default function App() {
     setLowerThird({
       enabled: true,
       title: targetTitle,
-      subtitle: targetSponsor ? `AUSPICIA: ${targetSponsor} // EN VIVO` : (item.description || 'PROGRAMACIÓN CONTINUA 24/7'),
-      location: 'CRISTAL TV — SANTA ISABEL — LA UNIÓN',
+      subtitle: targetSponsor ? `AUSPICIA: ${targetSponsor} // EN VIVO` : (item.description || 'PROGRAMACIÃ“N CONTINUA 24/7'),
+      location: 'SEGUROSFLY TV â€” SANTA ISABEL â€” LA UNIÃ“N',
       theme: 'omega',
       maskHeight: 'tall_broadcast',
     });
   };
 
-  // Play next clip in current block, or move to next block (or loop around) on SEÑAL 3
+  // Play next clip in current block, or move to next block (or loop around) on SEÃ‘AL 3
   const handlePlayNextInSequence = (currentItemId: string, currentClipId?: string) => {
     const currentItemIndex = scheduleItems.findIndex((i) => i.id === currentItemId);
     if (currentItemIndex === -1 && scheduleItems.length > 0) {
@@ -1509,11 +1509,11 @@ export default function App() {
   return (
     <div className="min-h-screen bg-black text-white font-sans flex flex-col pb-12 selection:bg-red-600 selection:text-white relative z-0">
       <div className="absolute inset-0 z-[-1]">
-        <CristalTvPC />
+        <SEGUROSFLYTvPC />
       </div>
       {/* Top Header Status Bar */}
       <StatusBar
-        nodeName="NODO LA UNIÓN - SANTA ISABEL"
+        nodeName="NODO LA UNIÃ“N - SANTA ISABEL"
         isLive={true}
         isAudioUnmuted={isAudioUnmuted}
         onToggleAudioUnmute={handleToggleAudioUnmute}
@@ -1545,17 +1545,17 @@ export default function App() {
         {!isAudioUnmuted && (
           <div className="bg-red-950/80 border-2 border-red-500 text-white p-2.5 rounded-lg my-2 flex items-center justify-between font-mono text-xs shadow-[0_0_20px_rgba(239,68,68,0.5)] animate-pulse">
             <div className="flex items-center gap-2 text-left">
-              <span className="text-xl">🔇</span>
+              <span className="text-xl">ðŸ”‡</span>
               <div>
-                <strong className="text-red-300 uppercase">Audio silenciado por políticas del navegador:</strong>
-                <p className="text-[11px] text-gray-300">Haz clic en el botón verde para escuchar la previa y la emisión en vivo con sonido real.</p>
+                <strong className="text-red-300 uppercase">Audio silenciado por polÃ­ticas del navegador:</strong>
+                <p className="text-[11px] text-gray-300">Haz clic en el botÃ³n verde para escuchar la previa y la emisiÃ³n en vivo con sonido real.</p>
               </div>
             </div>
             <button
               onClick={handleToggleAudioUnmute}
               className="bg-emerald-500 hover:bg-emerald-400 text-black font-black px-4 py-1.5 rounded text-xs shadow-lg uppercase"
             >
-              🔊 ACTIVAR SONIDO AHORA
+              ðŸ”Š ACTIVAR SONIDO AHORA
             </button>
           </div>
         )}
@@ -1571,7 +1571,7 @@ export default function App() {
           {/* ========================================================================= */}
           <div className="lg:col-span-6 flex flex-col gap-3 text-center">
             
-            {/* 1. MASTER MULTIVIEWER (MATRIZ DE FUENTES CAM 1, CAM 2, SEÑAL 3, MEDIA 4) */}
+            {/* 1. MASTER MULTIVIEWER (MATRIZ DE FUENTES CAM 1, CAM 2, SEÃ‘AL 3, MEDIA 4) */}
             <Multiviewer
               pgmSourceId={pgmSourceId}
               pvwSourceId={pvwSourceId}
@@ -1668,9 +1668,9 @@ export default function App() {
               onSetSoldOutOnAir={(productName) => {
                 setLowerThird({
                   enabled: true,
-                  title: `🔴 ¡VENDIDO / APARTADO! — ${productName}`,
+                  title: `ðŸ”´ Â¡VENDIDO / APARTADO! â€” ${productName}`,
                   subtitle: 'GRACIAS POR SU PREFERENCIA // SIGUIENTE PIEZA EN PANTALLA',
-                  location: 'CUENCA — EN VIVO',
+                  location: 'CUENCA â€” EN VIVO',
                   theme: 'gold',
                   maskHeight: 'tall_broadcast',
                   productBadge: 'VENDIDO',
@@ -1680,8 +1680,8 @@ export default function App() {
                 setLowerThird({
                   enabled: true,
                   title: msg,
-                  subtitle: 'INTERACCIÓN EN VIVO MULTIREDES (TIKTOK / INSTAGRAM / FACEBOOK)',
-                  location: 'CUENCA — EN VIVO',
+                  subtitle: 'INTERACCIÃ“N EN VIVO MULTIREDES (TIKTOK / INSTAGRAM / FACEBOOK)',
+                  location: 'CUENCA â€” EN VIVO',
                   theme: 'omega',
                   maskHeight: 'tall_broadcast',
                 });
@@ -1705,7 +1705,7 @@ export default function App() {
               </div>
             )}
 
-            {/* 3. CONSOLA DE NARRACIÓN EN VIVO // CÁMARA Y MICRÓFONO DE PC */}
+            {/* 3. CONSOLA DE NARRACIÃ“N EN VIVO // CÃMARA Y MICRÃ“FONO DE PC */}
             <StudioCamNarrationBar
               onAttachStreamToCam1={handleAttachStreamToCam1}
               pvwSourceId={pvwSourceId}
@@ -1718,7 +1718,7 @@ export default function App() {
               onSetLayout={setLayoutMode}
             />
 
-            {/* 4. EL TELAR CRISTABEL // CUADRO DE MANDO UNIFICADO DE AGENTES & INGESTA RÁPIDA */}
+            {/* 4. EL TELAR CRISTABEL // CUADRO DE MANDO UNIFICADO DE AGENTES & INGESTA RÃPIDA */}
             <OmegaUnifiedAgentPanel
               onSwitchPgmSource={(src) => setPgmSourceId(src)}
               onTriggerCommercialBreak={(dur) => {
@@ -1732,7 +1732,7 @@ export default function App() {
               isPhoneConnected={isPhoneConnected}
             />
 
-            {/* 5. MÓDULO ÚNICO: PARRILLA & VIDEOTECA MAESTRA CON GESTIÓN LIBRE DÍA A DÍA */}
+            {/* 5. MÃ“DULO ÃšNICO: PARRILLA & VIDEOTECA MAESTRA CON GESTIÃ“N LIBRE DÃA A DÃA */}
             <UnifiedBroadcastScheduleManager
               onScheduleUpdated={(items) => setScheduleItems(items)}
               onPlayDirectVideo={(url, title, sponsor, category) => {
@@ -1748,8 +1748,8 @@ export default function App() {
                 setLowerThird({
                   enabled: true,
                   title: title,
-                  subtitle: sponsor ? `AUSPICIA: ${sponsor}` : (category ? `GÉNERO: ${category}` : 'CRISTAL TV — EN VIVO'),
-                  location: 'CUENCA — SANTA ISABEL',
+                  subtitle: sponsor ? `AUSPICIA: ${sponsor}` : (category ? `GÃ‰NERO: ${category}` : 'SEGUROSFLY TV â€” EN VIVO'),
+                  location: 'CUENCA â€” SANTA ISABEL',
                   theme: 'omega',
                   maskHeight: 'tall_broadcast',
                 });
@@ -1802,7 +1802,7 @@ export default function App() {
 
           {/* ========================================================================= */}
           {/* LADO DERECHO (50% / 6 COLS): PANTALLAS FLOTANTES COMPACTAS STICKY         */}
-          {/* QUE BAJAN Y ACOMPAÑAN TODO EL SCROLL                                      */}
+          {/* QUE BAJAN Y ACOMPAÃ‘AN TODO EL SCROLL                                      */}
           {/* ========================================================================= */}
           <div className="lg:col-span-6 sticky top-2 self-start flex flex-col gap-2 z-30">
             <FloatingMcrDock
@@ -1830,13 +1830,13 @@ export default function App() {
           <div className="flex items-center gap-2 text-left">
             <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
             <span>
-              <strong className="text-white font-bold">CRISTAL TV 2.5</strong> — NODO CIENTÍFICO & AEROESPACIAL
+              <strong className="text-white font-bold">SEGUROSFLY TV</strong> â€” NODO CIENTÃFICO & AEROESPACIAL
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
-            <span>CURADURÍA PERIODÍSTICA: <strong className="text-cyan-300">JAVIER ALBERTO ABREU & CRISTABEL PERNIA</strong></span>
+            <span>CURADURÃA PERIODÃSTICA: <strong className="text-cyan-300">JAVIER ALBERTO ABREU & CRISTABEL PERNIA</strong></span>
             <span>|</span>
-            <span>PRODUCCIÓN: <strong className="text-purple-300">GRUPO FAMILIAR OMEGA VISIÓN</strong></span>
+            <span>PRODUCCIÃ“N: <strong className="text-purple-300">GRUPO FAMILIAR OMEGA VISIÃ“N</strong></span>
             <span>|</span>
             <span className="text-emerald-400 font-bold">1080p 60FPS</span>
           </div>
@@ -1861,7 +1861,7 @@ export default function App() {
         onChangeRoomId={(newRoom) => {
           setRoomId(newRoom);
           try {
-            localStorage.setItem('omega_studio_room_id', newRoom);
+            localStorage.setItem('segurosfly_studio_room_id', newRoom);
           } catch (_) {}
         }}
       />
@@ -1885,3 +1885,8 @@ export default function App() {
     </div>
   );
 }
+
+
+
+
+

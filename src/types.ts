@@ -1,4 +1,4 @@
-export type SourceId = 'cam1' | 'cam2' | 'external' | 'media';
+﻿export type SourceId = 'cam1' | 'cam2' | 'external' | 'media';
 
 export type ChannelCategory =
   | 'TODOS'
@@ -62,7 +62,7 @@ export interface BoutiqueProduct {
   price: string;
   description: string;
   storeLocation: string;
-  badge: 'OFERTA' | 'EXCLUSIVO' | 'ÚLTIMAS PIEZAS' | 'TENDENCIA';
+  badge: 'OFERTA' | 'EXCLUSIVO' | 'ÃšLTIMAS PIEZAS' | 'TENDENCIA';
   stock?: number;
   imageUrl?: string;
   whatsapp?: string;
@@ -168,3 +168,6 @@ export interface LocalSponsorSpot {
   url: string;
   tagline: string;
 }
+
+
+

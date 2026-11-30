@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Volume2, VolumeX, Headphones, Sliders, Shield, Sparkles, Wand2, Radio } from 'lucide-react';
 import { AudioChannelState, SourceId, AudioDuckingConfig } from '../types';
 
@@ -49,7 +49,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
         <div className="flex items-center gap-2">
           <Volume2 className="w-5 h-5 text-emerald-400 animate-pulse" />
           <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
-            <span>MÓDULO DE AUDIO & MONITOREO DE AUDÍFONOS (MCR MEZCLADOR)</span>
+            <span>MÃ“DULO DE AUDIO & MONITOREO DE AUDÃFONOS (MCR MEZCLADOR)</span>
           </h2>
         </div>
 
@@ -66,9 +66,9 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                     ? 'bg-emerald-500 text-black font-black shadow-[0_0_10px_rgba(16,185,129,0.5)]'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Escuchar la señal seleccionada en Preview (Previa)"
+                title="Escuchar la seÃ±al seleccionada en Preview (Previa)"
               >
-                🟢 PREVIA (CUE)
+                ðŸŸ¢ PREVIA (CUE)
               </button>
               <button
                 onClick={() => onChangeMonitorSource('pgm')}
@@ -77,9 +77,9 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                     ? 'bg-red-600 text-white font-black shadow-[0_0_10px_rgba(239,68,68,0.5)]'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Escuchar la señal que está transmitiendo al aire (Programa)"
+                title="Escuchar la seÃ±al que estÃ¡ transmitiendo al aire (Programa)"
               >
-                🔴 PROGRAMA (PGM)
+                ðŸ”´ PROGRAMA (PGM)
               </button>
             </div>
           )}
@@ -95,14 +95,14 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                     : 'bg-emerald-950 text-emerald-300 border-emerald-500'
                   : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white'
               }`}
-              title="Atenúa automáticamente la música y señal externa cuando habla el presentador"
+              title="AtenÃºa automÃ¡ticamente la mÃºsica y seÃ±al externa cuando habla el presentador"
             >
               <Wand2 className="w-3.5 h-3.5" />
               <span>
                 {duckingConfig.enabled
                   ? duckingConfig.isDuckingActive
-                    ? '🎙️ DUCKING: ATENUANDO FONDO (-45%)'
-                    : '🎙️ AUTO-DUCKING: ACTIVO'
+                    ? 'ðŸŽ™ï¸ DUCKING: ATENUANDO FONDO (-45%)'
+                    : 'ðŸŽ™ï¸ AUTO-DUCKING: ACTIVO'
                   : 'AUTO-DUCKING: APAGADO'}
               </span>
             </button>
@@ -114,7 +114,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
         {/* DUAL ANALOG NEEDLE VU METERS */}
         <div className="bg-[#050508] p-4 rounded-xl border border-gray-800 flex flex-col items-center justify-between shadow-inner">
           <span className="text-amber-400 font-bold text-xs uppercase tracking-wider mb-2">
-            VÚMETROS DE AGUJA ANALÓGICOS (L / R)
+            VÃšMETROS DE AGUJA ANALÃ“GICOS (L / R)
           </span>
 
           <div className="grid grid-cols-2 gap-3 w-full my-2">
@@ -207,9 +207,9 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                           ? 'bg-yellow-500 text-black border-yellow-300 animate-pulse'
                           : 'bg-[#101018] text-gray-400 border-gray-800 hover:text-yellow-400'
                       }`}
-                      title="Escuchar únicamente este canal en los audífonos (SOLO)"
+                      title="Escuchar Ãºnicamente este canal en los audÃ­fonos (SOLO)"
                     >
-                      {ch.solo ? '⭐ SOLO ACTIVO' : 'SOLO (CUE)'}
+                      {ch.solo ? 'â­ SOLO ACTIVO' : 'SOLO (CUE)'}
                     </button>
                   )}
 
@@ -285,3 +285,6 @@ const VUMeterDial: React.FC<{ label: string; level: number }> = ({ label, level 
     </div>
   );
 };
+
+
+

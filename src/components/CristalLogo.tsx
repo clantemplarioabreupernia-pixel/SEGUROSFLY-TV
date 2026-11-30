@@ -1,13 +1,13 @@
-import React from 'react';
+﻿import React from 'react';
 
-interface CristalLogoProps {
+interface SEGUROSFLYLogoProps {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   showText?: boolean;
   className?: string;
   variant?: 'full' | 'emblem-only' | 'glow';
 }
 
-export const CristalDiamondEmblem: React.FC<{ className?: string; sizePx?: number }> = ({
+export const SEGUROSFLYDiamondEmblem: React.FC<{ className?: string; sizePx?: number }> = ({
   className = '',
   sizePx = 48,
 }) => {
@@ -104,7 +104,7 @@ export const CristalDiamondEmblem: React.FC<{ className?: string; sizePx?: numbe
   );
 };
 
-export const CristalLogo: React.FC<CristalLogoProps> = ({
+export const SEGUROSFLYLogo: React.FC<SEGUROSFLYLogoProps> = ({
   size = 'md',
   showText = true,
   className = '',
@@ -126,7 +126,7 @@ export const CristalLogo: React.FC<CristalLogoProps> = ({
       {/* Emblem with glow */}
       <div className="relative group shrink-0">
         <div className="absolute -inset-1 bg-cyan-400/30 rounded-xl blur-md opacity-70 group-hover:opacity-100 transition duration-300 pointer-events-none" />
-        <CristalDiamondEmblem sizePx={selected.px} />
+        <SEGUROSFLYDiamondEmblem sizePx={selected.px} />
       </div>
 
       {showText && (
@@ -136,14 +136,18 @@ export const CristalLogo: React.FC<CristalLogoProps> = ({
               className={`font-black uppercase tracking-tight ${selected.text} text-transparent bg-clip-text bg-gradient-to-r from-[#00d2ff] via-[#48cae4] to-white drop-shadow-[0_0_12px_rgba(0,210,255,0.6)]`}
               style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
             >
-              CRISTAL TV
+              SEGUROSFLY TV
             </span>
           </div>
           <span className={`font-mono font-bold tracking-widest text-cyan-300/90 uppercase mt-0.5 ${selected.sub}`}>
-            NODO CIENTÍFICO // OMEGA VISIÓN
+            NODO CIENTÃFICO // OMEGA VISIÃ“N
           </span>
         </div>
       )}
     </div>
   );
 };
+
+
+
+

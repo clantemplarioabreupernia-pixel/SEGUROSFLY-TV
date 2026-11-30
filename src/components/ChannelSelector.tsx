@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Radio, Plus, Trash2, Globe, Sparkles, CheckCircle2, Tv, Play, RadioTower, Film, Flame } from 'lucide-react';
 import { Channel, ChannelCategory } from '../types';
 import { CHANNEL_CATEGORIES } from '../data/curatedChannels';
@@ -29,7 +29,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
   const handleAddSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!customName.trim() || !customUrl.trim()) {
-      setCustomError('Ingresa un nombre y una URL válida (.m3u8 o .mp4)');
+      setCustomError('Ingresa un nombre y una URL vÃ¡lida (.m3u8 o .mp4)');
       return;
     }
     if (!customUrl.startsWith('http://') && !customUrl.startsWith('https://')) {
@@ -73,10 +73,10 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
           <Tv className="w-5 h-5 text-amber-400 animate-pulse" />
           <div>
             <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
-              <span>REJILLA MAESTRA DE CANALES Y SEÑALES ABIERTAS (SEÑAL 3 EXT)</span>
+              <span>REJILLA MAESTRA DE CANALES Y SEÃ‘ALES ABIERTAS (SEÃ‘AL 3 EXT)</span>
             </h2>
             <p className="text-[11px] text-gray-400">
-              Selecciona cualquier señal para cargarla en <strong className="text-amber-400">SEÑAL 3</strong>. Puedes enviarla a <strong>PREVIO (PVW)</strong> o <strong>DIRECTO AL AIRE (PGM)</strong>.
+              Selecciona cualquier seÃ±al para cargarla en <strong className="text-amber-400">SEÃ‘AL 3</strong>. Puedes enviarla a <strong>PREVIO (PVW)</strong> o <strong>DIRECTO AL AIRE (PGM)</strong>.
             </p>
           </div>
         </div>
@@ -88,7 +88,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
             className="flex items-center gap-1.5 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-black px-3 py-1.5 rounded-lg text-xs font-black transition-all shadow-[0_0_15px_rgba(245,158,11,0.3)]"
           >
             <Plus className="w-3.5 h-3.5" />
-            <span>➕ AGREGAR ENLACE PROPIO (.M3U8 / MP4)</span>
+            <span>âž• AGREGAR ENLACE PROPIO (.M3U8 / MP4)</span>
           </button>
         </div>
       </div>
@@ -195,7 +195,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                         onRemoveCustomChannel(chan.id);
                       }}
                       className="text-gray-600 hover:text-red-500 p-1"
-                      title="Eliminar señal personalizada"
+                      title="Eliminar seÃ±al personalizada"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -208,7 +208,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                 </h3>
 
                 <p className="text-[10px] text-gray-400 leading-normal line-clamp-2">
-                  {chan.description || 'Señal de televisión continua de alta fidelidad.'}
+                  {chan.description || 'SeÃ±al de televisiÃ³n continua de alta fidelidad.'}
                 </p>
               </div>
 
@@ -235,7 +235,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                         ? 'bg-amber-500 text-black shadow'
                         : 'bg-[#12121c] hover:bg-amber-600 hover:text-black text-amber-300 border border-amber-800/60'
                     }`}
-                    title="Cargar señal en Previas (PVW)"
+                    title="Cargar seÃ±al en Previas (PVW)"
                   >
                     <Play className="w-2.5 h-2.5 fill-current" />
                     <span>PVW</span>
@@ -270,19 +270,19 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
               <Globe className="w-4 h-4 text-amber-400" />
               SINTONIZAR ENLACE PROPIO (.M3U8 / MP4)
             </h3>
-            <span className="text-[10px] text-gray-400">Omega Vision IPTV Engine</span>
+            <span className="text-[10px] text-gray-400">SegurosFly IPTV Engine</span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2 text-xs">
             <div>
-              <label className="text-[11px] text-gray-400 block mb-1">Categoría:</label>
+              <label className="text-[11px] text-gray-400 block mb-1">CategorÃ­a:</label>
               <select
                 value={customCategory}
                 onChange={(e) => setCustomCategory(e.target.value as any)}
                 className="w-full bg-[#111118] border border-gray-800 text-amber-400 p-2 rounded outline-none"
               >
-                <option value="NOTICIAS">NOTICIAS PÚBLICAS</option>
-                <option value="INSTITUCIONAL">INSTITUCIONAL & PÚBLICO</option>
+                <option value="NOTICIAS">NOTICIAS PÃšBLICAS</option>
+                <option value="INSTITUCIONAL">INSTITUCIONAL & PÃšBLICO</option>
                 <option value="CULTURA">ECUADOR & CULTURA</option>
                 <option value="CIENCIA">CIENCIA & PLANETA</option>
               </select>
@@ -292,7 +292,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
               <label className="text-[11px] text-gray-400 block mb-1">Nombre del Canal:</label>
               <input
                 type="text"
-                placeholder="EJ: CANAL INSTITUCIONAL / SEÑAL PÚBLICA"
+                placeholder="EJ: CANAL INSTITUCIONAL / SEÃ‘AL PÃšBLICA"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 className="w-full bg-[#111118] border border-gray-800 focus:border-amber-500 text-white p-2 rounded outline-none"
@@ -317,7 +317,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
             <button
               type="button"
               onClick={() => {
-                setCustomName('DW Español Noticias');
+                setCustomName('DW EspaÃ±ol Noticias');
                 setCustomUrl('https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8');
                 setCustomCategory('NOTICIAS');
               }}
@@ -328,13 +328,13 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
             <button
               type="button"
               onClick={() => {
-                setCustomName('France 24 en Español');
+                setCustomName('France 24 en EspaÃ±ol');
                 setCustomUrl('https://static.france24.com/live/F24_ES_LO_HLS/live_tv.m3u8');
                 setCustomCategory('NOTICIAS');
               }}
               className="px-2 py-0.5 bg-gray-900 hover:bg-gray-800 text-blue-300 rounded border border-gray-800"
             >
-              France 24 Español
+              France 24 EspaÃ±ol
             </button>
             <button
               type="button"
@@ -383,3 +383,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
     </div>
   );
 };
+
+
+
+

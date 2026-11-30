@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Camera,
   Smartphone,
@@ -40,7 +40,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
   onSelectPgm,
   onOpenMobileModal,
   isPhoneConnected = false,
-  reporterName = 'REPORTERO MÓVIL (CALLE)',
+  reporterName = 'REPORTERO MÃ“VIL (CALLE)',
 }) => {
   const [showUrlInput, setShowUrlInput] = useState(false);
   const [customStreamUrl, setCustomStreamUrl] = useState('');
@@ -68,14 +68,14 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
         </div>
       </div>
 
-      {/* 4 Inputs Grid (CAM 1, CAM 2, SEÑAL 3, MEDIA 4) */}
+      {/* 4 Inputs Grid (CAM 1, CAM 2, SEÃ‘AL 3, MEDIA 4) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {/* SOURCE 1: CAM 1 ESTUDIO */}
         <SourceMonitorCard
           id="cam1"
           title="CAM 1 // ESTUDIO CENTRAL"
-          subtitle="Cámara y Micrófono del Presentador"
-          description="Lente / Micrófono directo de la PC del operador en vivo."
+          subtitle="CÃ¡mara y MicrÃ³fono del Presentador"
+          description="Lente / MicrÃ³fono directo de la PC del operador en vivo."
           icon={<Camera className="w-3.5 h-3.5 text-cyan-400" />}
           isPgm={pgmSourceId === 'cam1'}
           isPvw={pvwSourceId === 'cam1'}
@@ -83,15 +83,15 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
           onSelectPgm={() => onSelectPgm('cam1')}
         />
 
-        {/* SOURCE 2: CAM 2 REPORTERO MÓVIL */}
+        {/* SOURCE 2: CAM 2 REPORTERO MÃ“VIL */}
         <SourceMonitorCard
           id="cam2"
-          title="CAM 2 // REPORTERO MÓVIL"
-          subtitle={isPhoneConnected ? `📱 ${reporterName}` : 'Conexión desde Celular / Calle'}
+          title="CAM 2 // REPORTERO MÃ“VIL"
+          subtitle={isPhoneConnected ? `ðŸ“± ${reporterName}` : 'ConexiÃ³n desde Celular / Calle'}
           description={
             isPhoneConnected
-              ? '🟢 Teléfono transmitiendo cámara y micrófono en vivo por WebRTC (<50ms).'
-              : 'Escanea el código QR desde el celular para conectar la cámara de calle.'
+              ? 'ðŸŸ¢ TelÃ©fono transmitiendo cÃ¡mara y micrÃ³fono en vivo por WebRTC (<50ms).'
+              : 'Escanea el cÃ³digo QR desde el celular para conectar la cÃ¡mara de calle.'
           }
           icon={<Smartphone className={`w-3.5 h-3.5 ${isPhoneConnected ? 'text-emerald-400 animate-pulse' : 'text-yellow-400'}`} />}
           isPgm={pgmSourceId === 'cam2'}
@@ -108,17 +108,17 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
                   : 'bg-yellow-950/90 hover:bg-yellow-600 border-yellow-500/60 text-yellow-200 hover:text-white animate-pulse'
               }`}
             >
-              <span>{isPhoneConnected ? '📱 VER ESTADO DEL CELULAR' : '📱 CONECTAR CELULAR (QR)'}</span>
+              <span>{isPhoneConnected ? 'ðŸ“± VER ESTADO DEL CELULAR' : 'ðŸ“± CONECTAR CELULAR (QR)'}</span>
             </button>
           }
         />
 
-        {/* SOURCE 3: PROGRAMACIÓN & CINE (PLAYOUT 24/7) */}
+        {/* SOURCE 3: PROGRAMACIÃ“N & CINE (PLAYOUT 24/7) */}
         <SourceMonitorCard
           id="external"
-          title="SEÑAL 3 // PROGRAMACIÓN & CINE (PLAYOUT 24/7)"
-          subtitle="Películas, Series, Documentales y Escaleta"
-          description="Transmisión continua de películas completas, series y programación general."
+          title="SEÃ‘AL 3 // PROGRAMACIÃ“N & CINE (PLAYOUT 24/7)"
+          subtitle="PelÃ­culas, Series, Documentales y Escaleta"
+          description="TransmisiÃ³n continua de pelÃ­culas completas, series y programaciÃ³n general."
           icon={<Globe className="w-3.5 h-3.5 text-amber-400" />}
           isPgm={pgmSourceId === 'external'}
           isPvw={pvwSourceId === 'external'}
@@ -132,20 +132,20 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
                 className="w-full bg-[#12121a] hover:bg-amber-950/70 text-amber-300 border border-amber-700/60 py-1 text-[9px] font-mono font-bold rounded transition-colors flex items-center justify-center gap-1"
               >
                 <Plus className="w-2.5 h-2.5 text-amber-400" />
-                <span>🔗 CARGAR PELÍCULA / URL STREAM (.MP4 / .M3U8)</span>
+                <span>ðŸ”— CARGAR PELÃCULA / URL STREAM (.MP4 / .M3U8)</span>
               </button>
 
               {/* Inline Custom Stream Input Form */}
               {showUrlInput && onConnectCustomExternalUrl && (
                 <div className="p-1.5 bg-black border border-amber-500/60 rounded space-y-1">
                   <div className="text-[9px] text-amber-400 font-bold flex items-center justify-between">
-                    <span>URL DEL VIDEO / PELÍCULA:</span>
+                    <span>URL DEL VIDEO / PELÃCULA:</span>
                     <button
                       type="button"
                       onClick={() => setShowUrlInput(false)}
                       className="text-gray-400 hover:text-white text-[10px]"
                     >
-                      ✕
+                      âœ•
                     </button>
                   </div>
                   <div className="flex gap-1">
@@ -181,9 +181,9 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
         {/* SOURCE 4: COMERCIALES & SPOTS PUBLICITARIOS */}
         <SourceMonitorCard
           id="media"
-          title="SEÑAL 4 // COMERCIALES & SPOTS (PAUTA LOCAL)"
+          title="SEÃ‘AL 4 // COMERCIALES & SPOTS (PAUTA LOCAL)"
           subtitle="Anuncios 15-30s, Promos y Patrocinadores"
-          description="Banco de spots comerciales y publicidad con retorno automático."
+          description="Banco de spots comerciales y publicidad con retorno automÃ¡tico."
           icon={<Film className="w-3.5 h-3.5 text-purple-400" />}
           isPgm={pgmSourceId === 'media'}
           isPvw={pvwSourceId === 'media'}
@@ -240,12 +240,12 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
           <div className="flex items-center gap-1 shrink-0 text-[9px] font-black">
             {isPgm && (
               <span className="bg-red-600 text-white px-1.5 py-0.2 rounded font-mono shadow-sm animate-pulse">
-                🔴 PGM (AIRE)
+                ðŸ”´ PGM (AIRE)
               </span>
             )}
             {isPvw && (
               <span className="bg-emerald-600 text-white px-1.5 py-0.2 rounded font-mono shadow-sm">
-                🟢 PVW (PREVIA)
+                ðŸŸ¢ PVW (PREVIA)
               </span>
             )}
           </div>
@@ -289,3 +289,6 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
     </div>
   );
 };
+
+
+

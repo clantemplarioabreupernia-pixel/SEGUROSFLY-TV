@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import {
   ShoppingBag,
   Sparkles,
@@ -27,43 +27,43 @@ import { spawnCristabelHearts } from '../utils/canvasRenderer';
 export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
   {
     id: 'prod-1',
-    name: '💎 ANILLO ESMERALDA REAL & ORO 18K',
+    name: 'ðŸ’Ž ANILLO ESMERALDA REAL & ORO 18K',
     price: '$45.00',
-    description: 'Joyería fina certificada // Garantía de por vida',
-    storeLocation: 'Centro Histórico - Cuenca',
+    description: 'JoyerÃ­a fina certificada // GarantÃ­a de por vida',
+    storeLocation: 'Centro HistÃ³rico - Cuenca',
     badge: 'EXCLUSIVO',
     stock: 4,
     imageUrl: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=400&q=80',
     whatsapp: '+593 99 999 9999',
-    catalogUrl: 'https://catalogo.cristal.tv/anillo-esmeralda',
+    catalogUrl: 'https://catalogo.SEGUROSFLY.tv/anillo-esmeralda',
   },
   {
     id: 'prod-2',
-    name: '✨ JUEGO DE CADENA Y ARETES DIAMANTE LUXE',
+    name: 'âœ¨ JUEGO DE CADENA Y ARETES DIAMANTE LUXE',
     price: '$58.00',
-    description: 'Oro laminado antialérgico con circonia suiza',
+    description: 'Oro laminado antialÃ©rgico con circonia suiza',
     storeLocation: 'Calle Larga - Cuenca',
     badge: 'TENDENCIA',
     stock: 3,
     imageUrl: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=400&q=80',
     whatsapp: '+593 99 999 9999',
-    catalogUrl: 'https://catalogo.cristal.tv/joyas-diamante',
+    catalogUrl: 'https://catalogo.SEGUROSFLY.tv/joyas-diamante',
   },
   {
     id: 'prod-3',
-    name: '👗 VESTIDO DE GALA "CRISTAL GLAMOUR"',
+    name: 'ðŸ‘— VESTIDO DE GALA "SEGUROSFLY GLAMOUR"',
     price: '$75.00',
-    description: 'Tallas S, M, L // Corte sirena con pedrería fina',
-    storeLocation: 'Mall del Río - Cuenca',
-    badge: 'ÚLTIMAS PIEZAS',
+    description: 'Tallas S, M, L // Corte sirena con pedrerÃ­a fina',
+    storeLocation: 'Mall del RÃ­o - Cuenca',
+    badge: 'ÃšLTIMAS PIEZAS',
     stock: 2,
     imageUrl: 'https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=400&q=80',
     whatsapp: '+593 99 999 9999',
-    catalogUrl: 'https://catalogo.cristal.tv/vestidos-gala',
+    catalogUrl: 'https://catalogo.SEGUROSFLY.tv/vestidos-gala',
   },
   {
     id: 'prod-4',
-    name: '👜 BOLSO CUERO ARTESANAL ANDINO',
+    name: 'ðŸ‘œ BOLSO CUERO ARTESANAL ANDINO',
     price: '$55.00',
     description: '100% Cuero genuino repujado a mano en Cuenca',
     storeLocation: 'San Blas - Cuenca',
@@ -71,7 +71,7 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     stock: 5,
     imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=400&q=80',
     whatsapp: '+593 99 999 9999',
-    catalogUrl: 'https://catalogo.cristal.tv/bolsos-cuero',
+    catalogUrl: 'https://catalogo.SEGUROSFLY.tv/bolsos-cuero',
   },
 ];
 
@@ -102,7 +102,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   // Load from localStorage or defaults
   const [catalog, setCatalog] = useState<BoutiqueProduct[]>(() => {
     try {
-      const saved = localStorage.getItem('cristal_boutique_catalog_v3');
+      const saved = localStorage.getItem('SEGUROSFLY_boutique_catalog_v3');
       return saved ? JSON.parse(saved) : INITIAL_BOUTIQUE_CATALOG;
     } catch (_) {
       return INITIAL_BOUTIQUE_CATALOG;
@@ -136,16 +136,16 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   // Save to LocalStorage whenever catalog changes
   useEffect(() => {
     try {
-      localStorage.setItem('cristal_boutique_catalog_v3', JSON.stringify(catalog));
+      localStorage.setItem('SEGUROSFLY_boutique_catalog_v3', JSON.stringify(catalog));
     } catch (e) {
       console.error(e);
     }
   }, [catalog]);
 
   const [liveComments, setLiveComments] = useState<Array<{ user: string; text: string; network: string; time: string }>>([
-    { user: 'María González (Cuenca)', text: '¡Cristabel hermosa! Apartame el anillo de oro por favor 😍', network: 'TIKTOK', time: 'Ahora' },
-    { user: 'Laura P. (Santa Isabel)', text: '¿Hacen envíos a La Unión y Yunguilla hoy mismo?', network: 'INSTAGRAM', time: 'Hace 1 min' },
-    { user: 'Carmen Delgado (Gualaceo)', text: '¡El vestido está divino! ¿Qué tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
+    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: 'Â¡Cristabel hermosa! Apartame el anillo de oro por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
+    { user: 'Laura P. (Santa Isabel)', text: 'Â¿Hacen envÃ­os a La UniÃ³n y Yunguilla hoy mismo?', network: 'INSTAGRAM', time: 'Hace 1 min' },
+    { user: 'Carmen Delgado (Gualaceo)', text: 'Â¡El vestido estÃ¡ divino! Â¿QuÃ© tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
   ]);
 
   const handleLaunchProduct = (p: BoutiqueProduct) => {
@@ -153,8 +153,8 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     spawnCristabelHearts(10);
     onPutProductOnAir(
       p.name,
-      `🛍️ ${p.description} // PEDIDOS DIRECTOS`,
-      `📍 ${p.storeLocation.toUpperCase()}`,
+      `ðŸ›ï¸ ${p.description} // PEDIDOS DIRECTOS`,
+      `ðŸ“ ${p.storeLocation.toUpperCase()}`,
       {
         imageUrl: p.imageUrl,
         priceTag: p.price,
@@ -171,7 +171,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   };
 
   const handleDeleteProduct = (id: string) => {
-    if (window.confirm('¿Seguro que deseas eliminar este cartel / anuncio del catálogo?')) {
+    if (window.confirm('Â¿Seguro que deseas eliminar este cartel / anuncio del catÃ¡logo?')) {
       setCatalog((prev) => prev.filter((item) => item.id !== id));
       if (activeProductId === id) setActiveProductId(null);
       setOpenMenuId(null);
@@ -213,7 +213,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
         
         setEditingProduct(null);
         setFormData({
-          name: fileNameClean || 'MERCANCÍA EXCLUSIVA',
+          name: fileNameClean || 'MERCANCÃA EXCLUSIVA',
           price: '$25.00',
           description: 'Prenda / Producto disponible en vivo en Cuenca',
           storeLocation: 'Cuenca - Centro',
@@ -253,7 +253,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
         id: `prod-${Date.now()}`,
         name: formData.name!.trim().toUpperCase(),
         price: formData.price || '$0.00',
-        description: formData.description || 'Mercancía exclusiva en vivo',
+        description: formData.description || 'MercancÃ­a exclusiva en vivo',
         storeLocation: formData.storeLocation || 'Cuenca - Ecuador',
         badge: (formData.badge as any) || 'EXCLUSIVO',
         imageUrl: formData.imageUrl || '',
@@ -285,7 +285,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
 
   const handleProjectCommentOnAir = (c: { user: string; text: string }) => {
     spawnCristabelHearts(10);
-    onSendCustomLiveMessage(`💬 ${c.user}: "${c.text}" // EN VIVO`);
+    onSendCustomLiveMessage(`ðŸ’¬ ${c.user}: "${c.text}" // EN VIVO`);
   };
 
   return (
@@ -311,12 +311,12 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-1.5">
-                <span className="text-pink-300">CRISTAL BOUTIQUE // REALITY SHOW</span>
-                <span className="text-[10px] text-amber-300">✨ LIVE SHOPPING CUENCA</span>
+                <span className="text-pink-300">SEGUROSFLY BOUTIQUE // REALITY SHOW</span>
+                <span className="text-[10px] text-amber-300">âœ¨ LIVE SHOPPING CUENCA</span>
               </h2>
             </div>
             <p className="text-gray-400 text-[10px]">
-              Venta de joyas, vestidos, tiendas y mercancía en vivo con Cristabel Pernía
+              Venta de joyas, vestidos, tiendas y mercancÃ­a en vivo con Cristabel PernÃ­a
             </p>
           </div>
         </div>
@@ -340,14 +340,14 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               <span
                 onClick={() => setIsEditingWhatsapp(true)}
                 className="text-emerald-400 font-black cursor-pointer hover:underline text-[11px]"
-                title="Clic para cambiar el número de WhatsApp"
+                title="Clic para cambiar el nÃºmero de WhatsApp"
               >
-                {globalWhatsapp} ✏️
+                {globalWhatsapp} âœï¸
               </span>
             )}
           </div>
 
-          {/* 🚀 SUBIR FOTO DIRECTA (IGUAL QUE LOS VIDEOS) */}
+          {/* ðŸš€ SUBIR FOTO DIRECTA (IGUAL QUE LOS VIDEOS) */}
           <button
             type="button"
             onClick={() => directFileInputRef.current?.click()}
@@ -355,7 +355,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             title="Seleccionar una foto de tu PC para crear la publicidad en la cinta de inmediato"
           >
             <Upload className="w-3.5 h-3.5" />
-            <span>📁 SUBIR FOTO DE MERCANCÍA</span>
+            <span>ðŸ“ SUBIR FOTO DE MERCANCÃA</span>
           </button>
 
           {/* New Product / Ad Button */}
@@ -383,11 +383,11 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           </div>
           <div>
             <span className="text-cyan-300 font-black text-xs uppercase flex items-center gap-1.5">
-              <span>SUBIR FOTO DE MERCANCÍA (ANILLO, VESTIDO, PLATO, LOCAL)</span>
-              <span className="bg-cyan-500/20 text-cyan-200 text-[9px] px-1.5 py-0.2 rounded border border-cyan-500/40">CREACIÓN INSTANTÁNEA</span>
+              <span>SUBIR FOTO DE MERCANCÃA (ANILLO, VESTIDO, PLATO, LOCAL)</span>
+              <span className="bg-cyan-500/20 text-cyan-200 text-[9px] px-1.5 py-0.2 rounded border border-cyan-500/40">CREACIÃ“N INSTANTÃNEA</span>
             </span>
             <p className="text-gray-400 text-[10px]">
-              Haz clic aquí para seleccionar una foto desde tu PC y se abrirá de inmediato el editor para lanzarla a la cinta.
+              Haz clic aquÃ­ para seleccionar una foto desde tu PC y se abrirÃ¡ de inmediato el editor para lanzarla a la cinta.
             </p>
           </div>
         </div>
@@ -402,7 +402,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
       </div>
 
       {/* ========================================================================= */}
-      {/* SHOWROOM GRID (CARTELES DE ANUNCIOS Y PRODUCTOS CON MENÚ DE 3 PUNTOS)     */}
+      {/* SHOWROOM GRID (CARTELES DE ANUNCIOS Y PRODUCTOS CON MENÃš DE 3 PUNTOS)     */}
       {/* ========================================================================= */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
         
@@ -414,7 +414,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               VITRINA DE PRENDAS, JOYAS Y LOCALES ({catalog.length} ANUNCIOS)
             </span>
             <span className="text-[9.5px] text-gray-400">
-              Usa los <strong className="text-white">tres puntos (⋮)</strong> para editar o eliminar
+              Usa los <strong className="text-white">tres puntos (â‹®)</strong> para editar o eliminar
             </span>
           </div>
 
@@ -443,7 +443,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                       </span>
                     </div>
 
-                    {/* 3 DOTS (⋮) MENU BUTTON */}
+                    {/* 3 DOTS (â‹®) MENU BUTTON */}
                     <div className="relative">
                       <button
                         type="button"
@@ -563,7 +563,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                       className="py-1 px-2 rounded-lg bg-red-950/80 hover:bg-red-900 text-red-300 border border-red-800 font-black text-[9px]"
                       title="Mostrar letrero de AGOTADO / VENDIDO"
                     >
-                      🔴 AGOTADO
+                      ðŸ”´ AGOTADO
                     </button>
                   </div>
                 </div>
@@ -578,9 +578,9 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             <div className="flex items-center justify-between border-b border-pink-950/40 pb-1.5 mb-2">
               <span className="text-[11px] font-bold text-amber-300 uppercase flex items-center gap-1.5">
                 <MessageCircle className="w-3.5 h-3.5 text-amber-400" />
-                INTERACCIÓN REALITY & REDES
+                INTERACCIÃ“N REALITY & REDES
               </span>
-              <span className="text-[8.5px] text-gray-400">TIKTOK • INSTA • FB</span>
+              <span className="text-[8.5px] text-gray-400">TIKTOK â€¢ INSTA â€¢ FB</span>
             </div>
 
             <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -602,7 +602,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     onClick={() => handleProjectCommentOnAir(c)}
                     className="w-full py-0.5 bg-[#231536] hover:bg-pink-900 text-pink-200 text-[8.5px] font-bold rounded flex items-center justify-center gap-1 border border-pink-900/50"
                   >
-                    <span>📺 MOSTRAR EN CINTA</span>
+                    <span>ðŸ“º MOSTRAR EN CINTA</span>
                   </button>
                 </div>
               ))}
@@ -617,7 +617,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             <div className="flex gap-1">
               <input
                 type="text"
-                placeholder="Ej: ¡Saludando a Cuenca en vivo!"
+                placeholder="Ej: Â¡Saludando a Cuenca en vivo!"
                 value={customMsg}
                 onChange={(e) => setCustomMsg(e.target.value)}
                 className="flex-1 bg-[#121128] border border-pink-900/60 text-white px-2 py-1 text-[11px] rounded outline-none focus:border-pink-400"
@@ -656,7 +656,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     {editingProduct ? 'EDITAR PUBLICIDAD DE BANNER' : 'CREAR PUBLICIDAD / ANUNCIO PARA LA CINTA'}
                   </h3>
                   <span className="text-[10px] text-cyan-300">
-                    Aparecerá con su foto, precio, WhatsApp y código QR en vivo
+                    AparecerÃ¡ con su foto, precio, WhatsApp y cÃ³digo QR en vivo
                   </span>
                 </div>
               </div>
@@ -674,7 +674,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               {/* Product Name */}
               <div>
                 <label className="text-pink-300 font-bold block mb-1">
-                  Nombre del Producto / Mercancía / Título del Banner:
+                  Nombre del Producto / MercancÃ­a / TÃ­tulo del Banner:
                 </label>
                 <input
                   type="text"
@@ -711,10 +711,10 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     onChange={(e) => setFormData({ ...formData, badge: e.target.value as any })}
                     className="w-full bg-[#12152b] border border-pink-900/60 text-white p-2 rounded-lg outline-none"
                   >
-                    <option value="EXCLUSIVO">💎 EXCLUSIVO</option>
-                    <option value="OFERTA">🔥 OFERTA</option>
-                    <option value="TENDENCIA">✨ TENDENCIA</option>
-                    <option value="ÚLTIMAS PIEZAS">⏳ ÚLTIMAS PIEZAS</option>
+                    <option value="EXCLUSIVO">ðŸ’Ž EXCLUSIVO</option>
+                    <option value="OFERTA">ðŸ”¥ OFERTA</option>
+                    <option value="TENDENCIA">âœ¨ TENDENCIA</option>
+                    <option value="ÃšLTIMAS PIEZAS">â³ ÃšLTIMAS PIEZAS</option>
                   </select>
                 </div>
               </div>
@@ -722,8 +722,8 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               {/* Image Upload or URL */}
               <div className="p-3 bg-[#0d122b] rounded-xl border border-cyan-700/50">
                 <label className="text-cyan-300 font-bold block mb-1.5 flex items-center justify-between">
-                  <span>📸 Foto de la Mercancía (Subir desde PC o URL):</span>
-                  {formData.imageUrl && <span className="text-emerald-400 text-[10px]">✓ Foto cargada</span>}
+                  <span>ðŸ“¸ Foto de la MercancÃ­a (Subir desde PC o URL):</span>
+                  {formData.imageUrl && <span className="text-emerald-400 text-[10px]">âœ“ Foto cargada</span>}
                 </label>
                 
                 <div className="flex gap-2">
@@ -762,8 +762,8 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                       referrerPolicy="no-referrer"
                     />
                     <div>
-                      <span className="text-emerald-300 font-bold text-xs block">Vista previa de la mercancía</span>
-                      <span className="text-[10px] text-gray-400">Esta imagen se mostrará enmarcada en alta definición en la cinta al aire.</span>
+                      <span className="text-emerald-300 font-bold text-xs block">Vista previa de la mercancÃ­a</span>
+                      <span className="text-[10px] text-gray-400">Esta imagen se mostrarÃ¡ enmarcada en alta definiciÃ³n en la cinta al aire.</span>
                     </div>
                   </div>
                 )}
@@ -772,13 +772,13 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               {/* Description */}
               <div>
                 <label className="text-gray-300 font-bold block mb-1">
-                  Descripción Corta de la Mercancía:
+                  DescripciÃ³n Corta de la MercancÃ­a:
                 </label>
                 <input
                   type="text"
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Ej: Joyería fina en oro con incrustaciones circonia // Tallas S, M, L"
+                  placeholder="Ej: JoyerÃ­a fina en oro con incrustaciones circonia // Tallas S, M, L"
                   className="w-full bg-[#12152b] border border-gray-800 focus:border-pink-400 text-white p-2 rounded-lg outline-none"
                 />
               </div>
@@ -787,7 +787,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-amber-300 font-bold block mb-1">
-                    Ubicación / Local:
+                    UbicaciÃ³n / Local:
                   </label>
                   <input
                     type="text"
@@ -850,3 +850,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     </div>
   );
 };
+
+
+
+

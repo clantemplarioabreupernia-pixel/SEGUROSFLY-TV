@@ -1,4 +1,4 @@
-// IndexedDB Video Vault Storage for persistent local video management
+﻿// IndexedDB Video Vault Storage for persistent local video management
 export interface StoredLocalVideo {
   id: string;
   fileName: string;
@@ -15,7 +15,7 @@ export interface StoredLocalVideo {
   createdAt: number;
 }
 
-const DB_NAME = 'CristalTvLocalVault_v1';
+const DB_NAME = 'SEGUROSFLYTvLocalVault_v1';
 const DB_VERSION = 1;
 const STORE_NAME = 'videos';
 
@@ -23,7 +23,7 @@ const STORE_NAME = 'videos';
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
     if (typeof window === 'undefined' || !window.indexedDB) {
-      return reject(new Error('IndexedDB no está disponible en este navegador'));
+      return reject(new Error('IndexedDB no estÃ¡ disponible en este navegador'));
     }
 
     const request = window.indexedDB.open(DB_NAME, DB_VERSION);
@@ -177,3 +177,7 @@ export async function clearAllStoredVideos(): Promise<void> {
 export function getCachedVideoUrl(id: string): string | undefined {
   return objectUrlCache.get(id);
 }
+
+
+
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { Heart, Sparkles, Volume2, Waves } from 'lucide-react';
 import {
   spawnCristabelHearts,
@@ -181,7 +181,7 @@ export const CristabelAudioOrb: React.FC<CristabelAudioOrbProps> = ({
           </div>
 
           <h3 className="text-sm sm:text-base font-extralight tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-100 to-cyan-200">
-            PULSO ACÚSTICO & BIOPÍXELES VIVOS
+            PULSO ACÃšSTICO & BIOPÃXELES VIVOS
           </h3>
 
           <p className="text-[11px] text-gray-400 font-mono flex items-center gap-2">
@@ -206,7 +206,7 @@ export const CristabelAudioOrb: React.FC<CristabelAudioOrbProps> = ({
           className="px-3 py-2 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-pink-500 hover:from-pink-500 hover:to-purple-500 text-white font-bold text-xs tracking-wider shadow-[0_0_20px_rgba(236,72,153,0.4)] flex items-center gap-1.5 transition-all active:scale-95 border border-pink-300/40"
         >
           <Heart className="w-4 h-4 fill-white" />
-          <span>LANZAR CORAZONES (REACCIÓN)</span>
+          <span>LANZAR CORAZONES (REACCIÃ“N)</span>
         </button>
 
         <button
@@ -225,3 +225,6 @@ export const CristabelAudioOrb: React.FC<CristabelAudioOrbProps> = ({
     </div>
   );
 };
+
+
+

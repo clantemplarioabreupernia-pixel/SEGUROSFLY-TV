@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+﻿import React, { useEffect, useRef, useState } from 'react';
 import { SourceId, LayoutMode, LowerThirdConfig, Channel } from '../types';
 import { CURATED_CHANNELS } from '../data/curatedChannels';
 import { renderProgramCanvas, spawnCristabelHearts } from '../utils/canvasRenderer';
@@ -29,7 +29,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
   const [layoutMode, setLayoutMode] = useState<LayoutMode>('full');
   const [activeMediaUrl, setActiveMediaUrl] = useState<string>(() => {
     try {
-      return localStorage.getItem('cristal_tv_active_media_url') || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
+      return localStorage.getItem('SEGUROSFLY_tv_active_media_url') || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
     } catch (_) {
       return 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4';
     }
@@ -38,15 +38,15 @@ export const CleanBroadcastPopoutView: React.FC = () => {
   // Character generator
   const [lowerThird, setLowerThird] = useState<LowerThirdConfig>({
     enabled: true,
-    title: 'CRISTAL TV 2.5 // NODO CIENTÍFICO OMEGA VISIÓN',
-    subtitle: 'CURADURÍA PERIODÍSTICA: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD',
-    location: 'CUENCA — ECUADOR // SEÑAL AEROESPACIAL 24/7',
+    title: 'SEGUROSFLY TV 2.5 // NODO CIENTÃFICO OMEGA VISIÃ“N',
+    subtitle: 'CURADURÃA PERIODÃSTICA: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD',
+    location: 'CUENCA â€” ECUADOR // SEÃ‘AL AEROESPACIAL 24/7',
     theme: 'omega',
     maskHeight: 'tall_broadcast',
   });
 
   const [tickerText, setTickerText] = useState(
-    '🚀 CRISTAL TV 2.5 // ESTACIÓN CIENTÍFICA & AEROESPACIAL // EMISIÓN EN DOMINIO PÚBLICO & ACCESO ABIERTO: NASA TV, CERN, ESA & JAXA // CURADURÍA PERIODÍSTICA: JAVIER ABREU & CRISTABEL PERNIA'
+    'ðŸš€ SEGUROSFLY TV 2.5 // ESTACIÃ“N CIENTÃFICA & AEROESPACIAL // EMISIÃ“N EN DOMINIO PÃšBLICO & ACCESO ABIERTO: NASA TV, CERN, ESA & JAXA // CURADURÃA PERIODÃSTICA: JAVIER ABREU & CRISTABEL PERNIA'
   );
   const [tickerOffset, setTickerOffset] = useState(0);
 
@@ -194,7 +194,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
             tickerText: showTicker ? tickerText : '',
             tickerOffset,
             showBugLogo,
-            stationName: 'OMEGA VISION',
+            stationName: 'SEGUROSFLY',
             showSafeAreas,
           });
         }
@@ -293,7 +293,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
           <span>{isAudioUnmuted ? 'AUDIO ON' : 'ACTIVAR AUDIO'}</span>
         </button>
 
-        {/* Sonido Jingle Acústico ON/OFF */}
+        {/* Sonido Jingle AcÃºstico ON/OFF */}
         <button
           onClick={() => toggleAcousticAudio()}
           className={`px-2.5 py-1 rounded text-xs font-bold flex items-center gap-1 border transition-all ${
@@ -339,7 +339,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
               ? 'bg-amber-500 text-black border-amber-300 shadow-[0_0_12px_rgba(245,158,11,0.6)]'
               : 'bg-gray-900 text-gray-400 border-gray-700 hover:text-white'
           }`}
-          title="Guías de Zona Segura SMPTE (90% Action Safe / 80% Title Safe)"
+          title="GuÃ­as de Zona Segura SMPTE (90% Action Safe / 80% Title Safe)"
         >
           <Grid className="w-3.5 h-3.5" />
           <span>SAFE AREA (90/80)</span>
@@ -376,3 +376,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
     </div>
   );
 };
+
+
+
+

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Activity, ShieldCheck, Cpu, Radio, BarChart2, Info, Lock, Zap, RefreshCw, Layers } from 'lucide-react';
 import { PlayerStats, Channel } from '../types';
 import { globalSovereignNode, globalFormalLogicGuard, HARDWARE_PUF_ROOT, PUFVerificationResult, DataBandState } from '../services/qOmegaCore';
@@ -51,7 +51,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               }`}
             >
               <Activity className="w-3.5 h-3.5 text-cyan-300" />
-              <span>TELEMETRÍA 60 FPS</span>
+              <span>TELEMETRÃA 60 FPS</span>
             </button>
 
             <button
@@ -63,7 +63,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               }`}
             >
               <BarChart2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span>VÚMETRO DE FRECUENCIAS</span>
+              <span>VÃšMETRO DE FRECUENCIAS</span>
             </button>
 
             <button
@@ -81,7 +81,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
 
           <div className="flex items-center gap-2 text-[10px] text-cyan-400 bg-cyan-950/40 px-2 py-1 rounded border border-cyan-800/40 font-black">
             <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-            <span>NÚCLEO RING 0 // AUTARQUÍA TOTAL</span>
+            <span>NÃšCLEO RING 0 // AUTARQUÃA TOTAL</span>
           </div>
         </div>
 
@@ -101,12 +101,12 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
                   </div>
                   <div className="text-[10px] text-emerald-400 mt-1 flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
-                    <span>Estado: BANDA DE CONDUCCIÓN (ACTIVE)</span>
+                    <span>Estado: BANDA DE CONDUCCIÃ“N (ACTIVE)</span>
                   </div>
                 </div>
                 <div className="mt-2 pt-2 border-t border-cyan-900/40 flex items-center justify-between text-[10px] text-gray-400">
                   <span>Latencia PUF:</span>
-                  <span className="text-emerald-300 font-bold">{pufResult.measuredLatencyUs} µs (&lt;380 µs)</span>
+                  <span className="text-emerald-300 font-bold">{pufResult.measuredLatencyUs} Âµs (&lt;380 Âµs)</span>
                 </div>
               </div>
 
@@ -121,11 +121,11 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
                     FSM DETERMINISTA
                   </div>
                   <div className="text-[10px] text-gray-300 mt-1">
-                    Restricciones duras: Cero deriva estocástica
+                    Restricciones duras: Cero deriva estocÃ¡stica
                   </div>
                 </div>
                 <div className="mt-2 pt-2 border-t border-blue-900/40 flex items-center justify-between text-[10px] text-gray-400">
-                  <span>Validación FSM:</span>
+                  <span>ValidaciÃ³n FSM:</span>
                   <span className="text-blue-400 font-bold">100% Determinista O(1)</span>
                 </div>
               </div>
@@ -134,11 +134,11 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               <div className="bg-[#080d1a] border border-emerald-500/30 p-3 rounded-lg flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between text-gray-400 text-[10px] uppercase font-bold mb-1">
-                    <span>Gestión de Memoria</span>
+                    <span>GestiÃ³n de Memoria</span>
                     <Layers className="w-3 h-3 text-emerald-400" />
                   </div>
                   <div className="text-emerald-300 font-black text-sm">
-                    FLAT ARRAYS (RAM VOLÁTIL)
+                    FLAT ARRAYS (RAM VOLÃTIL)
                   </div>
                   <div className="text-[10px] text-gray-300 mt-1">
                     Cero alocaciones intermedias // Zero GC pauses
@@ -154,7 +154,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
             {/* Action Bar for PUF Verification */}
             <div className="bg-[#0a1020] border border-cyan-800/40 p-3 rounded-lg flex items-center justify-between flex-wrap gap-2">
               <div className="text-[11px] text-gray-300">
-                <span className="text-cyan-400 font-bold">NÚCLEO SOBERANO Q-OMEGA:</span> Operando en silicio local con autarquía total de emisión 24/7.
+                <span className="text-cyan-400 font-bold">NÃšCLEO SOBERANO Q-OMEGA:</span> Operando en silicio local con autarquÃ­a total de emisiÃ³n 24/7.
               </div>
               <button
                 onClick={handleReverifyPUF}
@@ -172,7 +172,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
         {activeTab === 'telemetry' && (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="bg-[#0b0b12] border border-gray-900 p-3 rounded">
-              <span className="text-gray-500 text-[10px] block uppercase">Resolución Actual</span>
+              <span className="text-gray-500 text-[10px] block uppercase">ResoluciÃ³n Actual</span>
               <span className="text-cyan-400 font-bold text-sm">{stats.resolution}</span>
             </div>
 
@@ -182,7 +182,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
             </div>
 
             <div className="bg-[#0b0b12] border border-gray-900 p-3 rounded">
-              <span className="text-gray-500 text-[10px] block uppercase">Buffer de Almacén</span>
+              <span className="text-gray-500 text-[10px] block uppercase">Buffer de AlmacÃ©n</span>
               <span className="text-emerald-400 font-bold text-sm">{stats.bufferLength} Segundos</span>
             </div>
 
@@ -224,10 +224,10 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               <span>CENTRO DE MEDIOS OMEGA // NODO BROADCAST CENTRAL</span>
             </div>
             <p className="mb-2">
-              <strong className="text-white">PROCESAMIENTO:</strong> Plataforma de emisión de video en alta definición con integración de protocolos HLS y sincronización directa AETHER-9.
+              <strong className="text-white">PROCESAMIENTO:</strong> Plataforma de emisiÃ³n de video en alta definiciÃ³n con integraciÃ³n de protocolos HLS y sincronizaciÃ³n directa AETHER-9.
             </p>
             <p className="text-gray-400 text-[11px] border-t border-gray-900 pt-2">
-              "El valor nominal del aporte es asignado por el ser humano que colabora y no por el mercado financiero. Mérito del nodo registrado exitosamente."
+              "El valor nominal del aporte es asignado por el ser humano que colabora y no por el mercado financiero. MÃ©rito del nodo registrado exitosamente."
             </p>
           </div>
         )}
@@ -235,3 +235,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
     </div>
   );
 };
+
+
+
+

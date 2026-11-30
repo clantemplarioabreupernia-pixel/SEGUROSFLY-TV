@@ -1,27 +1,27 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { Film, Upload, Play, Trash2, Plus, Sparkles, CheckCircle2, AlertCircle, RotateCcw, Clock, Tag } from 'lucide-react';
 import { MediaClip, LocalSponsorSpot } from '../types';
 
 const LOCAL_SPONSORS_PRESETS: LocalSponsorSpot[] = [
   {
     id: 'spot-ferreteria',
-    name: 'Ferretería Yunguilla // Todo en Construcción',
+    name: 'FerreterÃ­a Yunguilla // Todo en ConstrucciÃ³n',
     category: 'COMERCIAL',
-    sponsor: 'Ferretería Yunguilla',
+    sponsor: 'FerreterÃ­a Yunguilla',
     duration: '00:20',
     durationSeconds: 20,
     url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'Los mejores precios del cantón Santa Isabel y La Unión.',
+    tagline: 'Los mejores precios del cantÃ³n Santa Isabel y La UniÃ³n.',
   },
   {
     id: 'spot-boutique',
-    name: 'Boutique La Unión // Moda & Estilo',
+    name: 'Boutique La UniÃ³n // Moda & Estilo',
     category: 'COMERCIAL',
-    sponsor: 'Boutique La Unión',
+    sponsor: 'Boutique La UniÃ³n',
     duration: '00:15',
     durationSeconds: 15,
     url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'Ropa exclusiva para toda la familia en el corazón de La Unión.',
+    tagline: 'Ropa exclusiva para toda la familia en el corazÃ³n de La UniÃ³n.',
   },
   {
     id: 'spot-deportes',
@@ -31,17 +31,17 @@ const LOCAL_SPONSORS_PRESETS: LocalSponsorSpot[] = [
     duration: '00:25',
     durationSeconds: 25,
     url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'Equípate para el torneo cantonal de Santa Isabel.',
+    tagline: 'EquÃ­pate para el torneo cantonal de Santa Isabel.',
   },
   {
     id: 'spot-promo-omega',
-    name: 'Promo Institucional // Grupo Omega Vision',
+    name: 'Promo Institucional // Grupo SEGUROSFLY',
     category: 'PROMO',
-    sponsor: 'Grupo Omega Vision',
+    sponsor: 'Grupo SEGUROSFLY',
     duration: '00:30',
     durationSeconds: 30,
     url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'La señal que une al Austro Ecuatoriano.',
+    tagline: 'La seÃ±al que une al Austro Ecuatoriano.',
   },
 ];
 
@@ -138,7 +138,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   ? 'bg-emerald-950 text-emerald-300 border-emerald-500'
                   : 'bg-gray-900 text-gray-400 border-gray-700'
               }`}
-              title="Al terminar el comercial, regresa automáticamente la señal al estudio (CAM 1)"
+              title="Al terminar el comercial, regresa automÃ¡ticamente la seÃ±al al estudio (CAM 1)"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{autoReturnToStudio ? 'AUTO-RETORNO AL ESTUDIO (ON)' : 'AUTO-RETORNO (OFF)'}</span>
@@ -146,7 +146,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
           )}
 
           <span className="text-xs text-purple-300 bg-purple-950/60 px-2.5 py-1 rounded border border-purple-800">
-            SEÑAL 4: MEDIA
+            SEÃ‘AL 4: MEDIA
           </span>
         </div>
       </div>
@@ -156,7 +156,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-xs font-black text-amber-400 uppercase flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-amber-400" />
-            RONDA RÁPIDA DE ANUNCIANTES DEL VALLE (PAUTA LOCAL SANTA ISABEL)
+            RONDA RÃPIDA DE ANUNCIANTES DEL VALLE (PAUTA LOCAL SANTA ISABEL)
           </span>
           <span className="text-[10px] text-gray-500">1-CLIC LANZAMIENTO EN AIRE</span>
         </div>
@@ -191,7 +191,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   }`}
                 >
                   <Play className="w-3 h-3 fill-current" />
-                  <span>{isSpotActive ? 'EN AIRE 🔴' : 'LANZAR SPOT'}</span>
+                  <span>{isSpotActive ? 'EN AIRE ðŸ”´' : 'LANZAR SPOT'}</span>
                 </button>
               </div>
             );
@@ -221,27 +221,27 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                 Haz clic o arrastra un archivo de video MP4 / WebM
               </p>
               <p className="text-[10px] text-gray-500 my-1">
-                Anuncios locales de la ferretería, municipio, marcas de Yunguilla.
+                Anuncios locales de la ferreterÃ­a, municipio, marcas de Yunguilla.
               </p>
             </div>
 
             {/* URL Link Option */}
             <form onSubmit={handleUrlAdd} className="space-y-2 text-xs">
               <div>
-                <label className="text-gray-400 text-[10px] block mb-1">Categoría:</label>
+                <label className="text-gray-400 text-[10px] block mb-1">CategorÃ­a:</label>
                 <select
                   value={customCategory}
                   onChange={(e) => setCustomCategory(e.target.value as any)}
                   className="w-full bg-[#111118] border border-gray-800 text-white p-2 rounded outline-none"
                 >
-                  <option value="HIMNO">🇪🇨 HIMNO NACIONAL / INSTITUCIONAL (05:00 AM)</option>
-                  <option value="PELICULA">🎬 PELÍCULA COMPLETA / CARTELERA</option>
-                  <option value="NOVELA">🎭 CAPÍTULO DE TELENOVELA / SERIE</option>
-                  <option value="NOTICIA">📰 NOTICIERO EDITADO / REPORTAJE</option>
-                  <option value="DOCUMENTAL">🌍 DOCUMENTAL / EXPEDICIONES</option>
-                  <option value="COMERCIAL">📢 SPOT PUBLICITARIO / ANUNCIO LOCAL</option>
-                  <option value="PROMO">⭐ PROMO / IDENTIFICADOR DE CANAL</option>
-                  <option value="INTRO">🎵 CORTINILLA / INTRODUCCIÓN</option>
+                  <option value="HIMNO">ðŸ‡ªðŸ‡¨ HIMNO NACIONAL / INSTITUCIONAL (05:00 AM)</option>
+                  <option value="PELICULA">ðŸŽ¬ PELÃCULA COMPLETA / CARTELERA</option>
+                  <option value="NOVELA">ðŸŽ­ CAPÃTULO DE TELENOVELA / SERIE</option>
+                  <option value="NOTICIA">ðŸ“° NOTICIERO EDITADO / REPORTAJE</option>
+                  <option value="DOCUMENTAL">ðŸŒ DOCUMENTAL / EXPEDICIONES</option>
+                  <option value="COMERCIAL">ðŸ“¢ SPOT PUBLICITARIO / ANUNCIO LOCAL</option>
+                  <option value="PROMO">â­ PROMO / IDENTIFICADOR DE CANAL</option>
+                  <option value="INTRO">ðŸŽµ CORTINILLA / INTRODUCCIÃ“N</option>
                 </select>
               </div>
 
@@ -249,7 +249,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                 <label className="text-gray-400 text-[10px] block mb-1">Nombre del Comercial:</label>
                 <input
                   type="text"
-                  placeholder="EJ: COMERCIAL FERRETERÍA LA UNIÓN"
+                  placeholder="EJ: COMERCIAL FERRETERÃA LA UNIÃ“N"
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
                   className="w-full bg-[#111118] border border-gray-800 focus:border-purple-500 text-white p-2 rounded outline-none"
@@ -327,7 +327,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                       }`}
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
-                      <span>{isActive ? 'EN AIRE 🔴' : 'LANZAR EN AIRE'}</span>
+                      <span>{isActive ? 'EN AIRE ðŸ”´' : 'LANZAR EN AIRE'}</span>
                     </button>
                   </div>
                 </div>
@@ -339,3 +339,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
     </div>
   );
 };
+
+
+
+

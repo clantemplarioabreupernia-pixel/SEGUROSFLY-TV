@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Play, Pause, MessageSquare, Tag, Moon, AlertTriangle, Radio, Sparkles, Activity, Globe2, ShieldCheck, Cpu, Wifi } from 'lucide-react';
 import { CURATED_CHANNELS } from '../data/curatedChannels';
-import cristalLogoUrl from '../assets/images/cristal_tv_logo_1786858596787.jpg';
+import SEGUROSFLYLogoUrl from '../assets/images/cristal_tv_logo_1786858596787.jpg';
 import Hls from 'hls.js';
 
 export const ObsLivingOverlay: React.FC = () => {
@@ -90,7 +90,7 @@ export const ObsLivingOverlay: React.FC = () => {
   };
 
   const triggerBreakingNews = () => {
-    setBreakingNews("ALERTA CIENTÍFICA: DETECCIÓN DE ONDAS GRAVITACIONALES EN COINCIDENCIA CON EVENTO CÓSMICO // ANÁLISIS EN VIVO POR OMEGA VISIÓN");
+    setBreakingNews("ALERTA CIENTÃFICA: DETECCIÃ“N DE ONDAS GRAVITACIONALES EN COINCIDENCIA CON EVENTO CÃ“SMICO // ANÃLISIS EN VIVO POR OMEGA VISIÃ“N");
     try {
       const audioCtx = new (window.AudioContext || (window as any).webkitAudioContext)();
       const osc = audioCtx.createOscillator();
@@ -131,10 +131,10 @@ export const ObsLivingOverlay: React.FC = () => {
         {/* Left: Station Identity & Public Source Badge */}
         <div className="flex flex-col gap-1.5">
           <div className="bg-[#030817]/85 backdrop-blur-md border border-cyan-400/50 px-3.5 py-2 rounded-xl shadow-[0_0_25px_rgba(0,210,255,0.3)] flex items-center gap-3">
-            <img src={cristalLogoUrl} alt="Cristal TV Logo" className="w-9 h-9 rounded-lg border border-cyan-400/60 object-cover shadow-[0_0_10px_rgba(0,210,255,0.5)]" />
+            <img src={SEGUROSFLYLogoUrl} alt="SEGUROSFLY TV Logo" className="w-9 h-9 rounded-lg border border-cyan-400/60 object-cover shadow-[0_0_10px_rgba(0,210,255,0.5)]" />
             <div>
               <div className="text-xs font-black text-white tracking-widest flex items-center gap-2">
-                <span>CRISTAL TV 2.5</span>
+                <span>SEGUROSFLY TV 2.5</span>
                 <span className="text-[10px] px-1.5 py-0.2 bg-cyan-950 text-cyan-300 border border-cyan-700 rounded">CIENCIA 24/7</span>
               </div>
               <div className="text-[10px] text-cyan-200 font-bold">
@@ -146,7 +146,7 @@ export const ObsLivingOverlay: React.FC = () => {
           {/* Legal Attribution Pill */}
           <div className="bg-purple-950/75 backdrop-blur-sm border border-purple-500/40 px-3 py-1 rounded-lg text-[9px] text-purple-200 flex items-center gap-1.5">
             <ShieldCheck className="w-3 h-3 text-purple-400 shrink-0" />
-            <span>CURADURÍA PERIODÍSTICA: JAVIER ABREU & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD</span>
+            <span>CURADURÃA PERIODÃSTICA: JAVIER ABREU & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD</span>
           </div>
         </div>
 
@@ -162,10 +162,10 @@ export const ObsLivingOverlay: React.FC = () => {
           </div>
           <div className="flex flex-col border-l border-gray-800 pl-3">
             <span className="text-gray-400 text-[8px] uppercase">FLUJO SOLAR</span>
-            <span className="text-emerald-300 font-bold">{telemetryValues.solarFlux} W/m²</span>
+            <span className="text-emerald-300 font-bold">{telemetryValues.solarFlux} W/mÂ²</span>
           </div>
           <div className="flex flex-col border-l border-gray-800 pl-3">
-            <span className="text-gray-400 text-[8px] uppercase">EMISIÓN</span>
+            <span className="text-gray-400 text-[8px] uppercase">EMISIÃ“N</span>
             <span className="text-red-400 font-black flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
               1080P 60FPS
@@ -251,16 +251,16 @@ export const ObsLivingOverlay: React.FC = () => {
           {/* Station Badge Header */}
           <div className="bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 px-6 py-3.5 flex items-center font-black text-lg tracking-wider uppercase shrink-0 shadow-[4px_0_15px_rgba(0,0,0,0.6)] z-10 gap-2">
             <Radio className="w-5 h-5 text-white animate-pulse" />
-            <span>CRISTAL CIENCIA</span>
+            <span>SEGUROSFLY CIENCIA</span>
           </div>
 
           {/* Marquee with Full Legal & Scientific Attribution */}
           <div className="flex-1 overflow-hidden relative flex items-center py-3">
              <div className="animate-marquee whitespace-nowrap text-lg font-bold tracking-wide flex gap-16 text-cyan-100">
-               <span>🚀 SEÑAL DE TRANSFERENCIA CIENTÍFICA Y TECNOLÓGICA // AMPARADA EN EL ART. 19 DE LA DECLARACIÓN UNIVERSAL DE DD.HH. Y LA LEY ORGÁNICA DE COMUNICACIÓN</span>
-               <span>🧬 CURADURÍA PERIODÍSTICA & ANÁLISIS POR LOS ESPECIALISTAS: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA (KNIGHT CENTER & GOOGLE CLOUD)</span>
-               <span>🛰️ FUENTES OFICIALES EN DOMINIO PÚBLICO Y ACCESO ABIERTO: NASA, CERN GINEBRA, ESA EUROPA, JAXA JAPÓN & INOCAR ECUADOR</span>
-               <span>⚛️ TRANSFORMANDO EL RUIDO INFORMATIVO EN CONOCIMIENTO SOBERANO Y RIGOR CIENTÍFICO</span>
+               <span>ðŸš€ SEÃ‘AL DE TRANSFERENCIA CIENTÃFICA Y TECNOLÃ“GICA // AMPARADA EN EL ART. 19 DE LA DECLARACIÃ“N UNIVERSAL DE DD.HH. Y LA LEY ORGÃNICA DE COMUNICACIÃ“N</span>
+               <span>ðŸ§¬ CURADURÃA PERIODÃSTICA & ANÃLISIS POR LOS ESPECIALISTAS: JAVIER ALBERTO ABREU MOLINA & CRISTABEL PERNIA (KNIGHT CENTER & GOOGLE CLOUD)</span>
+               <span>ðŸ›°ï¸ FUENTES OFICIALES EN DOMINIO PÃšBLICO Y ACCESO ABIERTO: NASA, CERN GINEBRA, ESA EUROPA, JAXA JAPÃ“N & INOCAR ECUADOR</span>
+               <span>âš›ï¸ TRANSFORMANDO EL RUIDO INFORMATIVO EN CONOCIMIENTO SOBERANO Y RIGOR CIENTÃFICO</span>
              </div>
           </div>
         </div>
@@ -276,7 +276,7 @@ export const ObsLivingOverlay: React.FC = () => {
 
           {/* Source Feed Selector */}
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] text-gray-400">Canal Científico Activo:</label>
+            <label className="text-[10px] text-gray-400">Canal CientÃ­fico Activo:</label>
             <select 
               value={activeChannelIndex}
               onChange={(e) => setActiveChannelIndex(Number(e.target.value))}
@@ -295,7 +295,7 @@ export const ObsLivingOverlay: React.FC = () => {
               <MessageSquare size={14} /> Saludo Chat
             </button>
             <button onClick={triggerPoint} className="bg-violet-500/20 hover:bg-violet-500/40 border border-violet-500/50 p-1.5 rounded flex items-center justify-center gap-1 text-[11px] text-violet-200">
-              <Tag size={14} /> Señalar Ley
+              <Tag size={14} /> SeÃ±alar Ley
             </button>
             <button onClick={triggerYawn} className="bg-blue-500/20 hover:bg-blue-500/40 border border-blue-500/50 p-1.5 rounded flex items-center justify-center gap-1 text-[11px] text-blue-200">
               <Moon size={14} /> Modo Noche
@@ -311,3 +311,7 @@ export const ObsLivingOverlay: React.FC = () => {
 };
 
 export default ObsLivingOverlay;
+
+
+
+
