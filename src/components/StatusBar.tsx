@@ -29,7 +29,7 @@ export const StatusBar: React.FC<StatusBarProps> = () => {
       </div>
 
       {/* Barra de navegación oficial SegurosFly */}
-      <div className="max-w-[1600px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-4">
+      <div className="max-w-[1600px] mx-auto px-4 py-2 flex items-center justify-between gap-2">
         <CristalLogo size="md" showText={true} />
 
         <nav className="hidden xl:flex items-center gap-5 text-xs font-extrabold text-[#123550]">
@@ -54,7 +54,7 @@ export const StatusBar: React.FC<StatusBarProps> = () => {
             href="https://://segurosfly.com"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#F8B133] hover:bg-[#e5a12e] text-[#123550] font-extrabold text-xs transition shadow-sm"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F8B133] hover:bg-[#e5a12e] text-[#123550] font-extrabold text-xs whitespace-nowrap shrink-0 transition shadow-sm"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Cotizar por WhatsApp</span>

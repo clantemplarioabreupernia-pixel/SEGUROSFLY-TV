@@ -52,7 +52,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
         <div className="flex items-center gap-2">
           <Radio className="w-4 h-4 text-yellow-400 animate-pulse" />
           <h3 className="text-yellow-400 font-bold text-xs sm:text-sm uppercase tracking-wider text-left">
-            MATRIZ DE FUENTES DE ENTRADA (MULTIVIEW 4 CANALES)
+            CONSOLA DE FUENTES EN VIVO (4 CANALES)
           </h3>
         </div>
 
@@ -63,7 +63,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
           </span>
           <span className="flex items-center gap-1 text-red-400 font-bold bg-[#140c0c] px-2 py-0.5 rounded border border-red-900/60">
             <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping"></span>
-            AL AIRE = PGM (ROJO)
+            AL AIRE = PGM (EN VIVO)
           </span>
         </div>
       </div>
@@ -74,8 +74,8 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
         <SourceMonitorCard
           id="cam1"
           title="CAM 1 // ESTUDIO CENTRAL"
-          subtitle="Cámara y Micrófono del Presentador"
-          description="Lente / Micrófono directo de la PC del operador en vivo."
+          subtitle="Estudio Ejecutivo en Vivo (Cámara & Audio)"
+          description="Transmisión directa del presentador o asesor de SegurosFly en vivo."
           icon={<Camera className="w-3.5 h-3.5 text-yellow-400" />}
           isPgm={pgmSourceId === 'cam1'}
           isPvw={pvwSourceId === 'cam1'}
@@ -87,11 +87,11 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
         <SourceMonitorCard
           id="cam2"
           title="CAM 2 // REPORTERO MÓVIL"
-          subtitle={isPhoneConnected ? `📱 ${reporterName}` : 'ConexiÃ³n desde Celular / Calle'}
+          subtitle={isPhoneConnected ? `📱 ${reporterName}` : 'Enlace Móvil desde Aeropuerto / Destino'}
           description={
             isPhoneConnected
-              ? 'ðŸŸ¢ TelÃ©fono transmitiendo cámara y micrÃ³fono en vivo por WebRTC (<50ms).'
-              : 'Escanea el cÃ³digo QR desde el celular para conectar la cámara de calle.'
+              ? '● TelÃ©fono transmitiendo cámara y micrÃ³fono en vivo por WebRTC (<50ms).'
+              : 'Escanea el código QR con cualquier smartphone para transmitir en vivo sin instalar apps.'
           }
           icon={<Smartphone className={`w-3.5 h-3.5 ${isPhoneConnected ? 'text-emerald-400 animate-pulse' : 'text-yellow-400'}`} />}
           isPgm={pgmSourceId === 'cam2'}
@@ -118,7 +118,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
           id="external"
           title="SEÑAL 3 // PROGRAMACIÓN & CINE (PLAYOUT 24/7)"
           subtitle="PelÃ­culas, Series, Documentales y Escaleta"
-          description="TransmisiÃ³n continua de pelÃ­culas completas, series y programaciÃ³n general."
+          description="Transmisión continua de películas completas, series y programación general."
           icon={<Globe className="w-3.5 h-3.5 text-amber-400" />}
           isPgm={pgmSourceId === 'external'}
           isPvw={pvwSourceId === 'external'}
@@ -132,14 +132,14 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
                 className="w-full bg-[#12121a] hover:bg-amber-950/70 text-amber-300 border border-amber-700/60 py-1 text-[9px] font-mono font-bold rounded transition-colors flex items-center justify-center gap-1"
               >
                 <Plus className="w-2.5 h-2.5 text-amber-400" />
-                <span>ðŸ”— CARGAR PELÃCULA / URL STREAM (.MP4 / .M3U8)</span>
+                <span>● CARGAR VIDEO / URL STREAM (.MP4 / .M3U8)</span>
               </button>
 
               {/* Inline Custom Stream Input Form */}
               {showUrlInput && onConnectCustomExternalUrl && (
                 <div className="p-1.5 bg-black border border-amber-500/60 rounded space-y-1">
                   <div className="text-[9px] text-amber-400 font-bold flex items-center justify-between">
-                    <span>URL DEL VIDEO / PELÃCULA:</span>
+                    <span>URL DEL VIDEO / VIDEO:</span>
                     <button
                       type="button"
                       onClick={() => setShowUrlInput(false)}
@@ -182,8 +182,8 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
         <SourceMonitorCard
           id="media"
           title="SEÑAL 4 // COMERCIALES & SPOTS (PAUTA LOCAL)"
-          subtitle="Anuncios 15-30s, Promos y Patrocinadores"
-          description="Banco de spots comerciales y publicidad con retorno automÃ¡tico."
+          subtitle="Campañas Comerciales & Promos 70% OFF"
+          description="Spots promocionales de Plan Smart, Plan Plus y Plan Max con retorno automático."
           icon={<Film className="w-3.5 h-3.5 text-yellow-500" />}
           isPgm={pgmSourceId === 'media'}
           isPvw={pvwSourceId === 'media'}
@@ -240,12 +240,12 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
           <div className="flex items-center gap-1 shrink-0 text-[9px] font-black">
             {isPgm && (
               <span className="bg-red-600 text-white px-1.5 py-0.2 rounded font-mono shadow-sm animate-pulse">
-                ðŸ”´ PGM (AIRE)
+                ● PGM (AIRE)
               </span>
             )}
             {isPvw && (
               <span className="bg-emerald-600 text-white px-1.5 py-0.2 rounded font-mono shadow-sm">
-                ðŸŸ¢ PVW (PREVIA)
+                ● PVW (PREVIA)
               </span>
             )}
           </div>
