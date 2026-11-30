@@ -440,18 +440,18 @@ export function renderProgramCanvas(options: RenderOptions) {
 
     ctx.fillStyle = 'rgba(5, 10, 20, 0.95)';
     ctx.fillRect(timerX, timerY, timerW, timerH);
-    ctx.strokeStyle = commercialCountdown <= 5 ? '#ef4444' : '#FACC15';
+    ctx.strokeStyle = commercialCountdown <= 5 ? '#123550' : '#FACC15';
     ctx.lineWidth = 2;
     ctx.strokeRect(timerX, timerY, timerW, timerH);
 
-    ctx.fillStyle = commercialCountdown <= 5 ? '#ef4444' : '#FFFFFF';
+    ctx.fillStyle = commercialCountdown <= 5 ? '#123550' : '#FFFFFF';
     ctx.fillRect(timerX, timerY, 8, timerH);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = 'bold 12px monospace';
     ctx.fillText('PAUSA COMERCIAL // RETORNO EN:', timerX + 16, timerY + 20);
 
-    ctx.fillStyle = commercialCountdown <= 5 ? '#ef4444' : '#FFFFFF';
+    ctx.fillStyle = commercialCountdown <= 5 ? '#123550' : '#FFFFFF';
     ctx.font = '900 18px monospace';
     ctx.fillText(`â±ï¸ 00:${commercialCountdown < 10 ? '0' + commercialCountdown : commercialCountdown} SEG`, timerX + 16, timerY + 41);
   }
@@ -476,7 +476,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   if (lowerThird.theme === 'gold' || lowerThird.priceTag) {
     borderGrad.addColorStop(0, '#fbbf24');
     borderGrad.addColorStop(0.3, '#f59e0b');
-    borderGrad.addColorStop(0.7, '#ec4899');
+    borderGrad.addColorStop(0.7, '#123550');
     borderGrad.addColorStop(1, '#fbbf24');
   } else {
     borderGrad.addColorStop(0, '#FACC15');
@@ -560,7 +560,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     const badgeText = lowerThird.productBadge.toUpperCase();
     ctx.font = '900 11px monospace';
     const bWidth = ctx.measureText(badgeText).width + 16;
-    ctx.fillStyle = '#db2777';
+    ctx.fillStyle = '#123550';
     ctx.beginPath();
     ctx.roundRect(currentTagX, tagY - 14, bWidth, 20, 4);
     ctx.fill();
@@ -687,7 +687,7 @@ export function renderProgramCanvas(options: RenderOptions) {
 
     // Live On-Air pulse dot
     const isBlink = Math.floor(Date.now() / 600) % 2 === 0;
-    ctx.fillStyle = isBlink ? '#ef4444' : '#22c55e';
+    ctx.fillStyle = isBlink ? '#123550' : '#22c55e';
     ctx.beginPath();
     ctx.arc(bugX + bugW - 10, bugY + 12, 3.5, 0, Math.PI * 2);
     ctx.fill();
@@ -906,6 +906,7 @@ function drawLabel(
   ctx.fillText(text, x + 10, y);
   ctx.restore();
 }
+
 
 
 

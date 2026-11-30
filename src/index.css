@@ -14,7 +14,31 @@ body {
   font-family: 'Nunito Sans', 'Exo 2', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 
-/* Convertir paneles oscuros antiguos a tarjetas corporativas Azul Marino #123550 / Blanco */
+/* Eliminar cualquier rojo, carmesí, rosa o fucsia residual de alertas/botones */
+[class*="bg-red-"],
+[class*="bg-rose-"],
+[class*="bg-pink-"],
+[class*="bg-fuchsia-"] {
+  background-color: #123550 !important;
+  color: #f8b133 !important;
+  border-color: #f8b133 !important;
+}
+
+[class*="text-red-"],
+[class*="text-rose-"],
+[class*="text-pink-"],
+[class*="text-fuchsia-"] {
+  color: #f8b133 !important;
+}
+
+[class*="border-red-"],
+[class*="border-rose-"],
+[class*="border-pink-"],
+[class*="border-fuchsia-"] {
+  border-color: #f8b133 !important;
+}
+
+/* Paneles corporativos en Azul Marino Oficial #123550 */
 [class*="bg-slate-9"],
 [class*="bg-gray-9"],
 [class*="bg-zinc-9"],
@@ -38,7 +62,7 @@ body {
   color: #f8b133 !important;
 }
 
-/* Botones de acción en Amarillo Dorado #F8B133 con texto Azul Marino #123550 idénticos a segurosfly.com */
+/* Botones principales en Amarillo Dorado #F8B133 con texto Azul Marino #123550 */
 [class*="bg-cyan-500"],
 [class*="bg-cyan-600"],
 [class*="bg-sky-500"],

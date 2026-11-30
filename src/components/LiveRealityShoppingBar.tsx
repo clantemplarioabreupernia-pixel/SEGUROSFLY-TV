@@ -26,6 +26,10 @@ import { spawnCristabelHearts } from '../utils/canvasRenderer';
 
 export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
   {
+    id: 'sf-turismo',
+    name: '✈️ TURISMO // ASISTENCIA DE VIAJE INTERNACIONAL',
+    price: '70% OFF • export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
+  {
     id: 'prod-1',
     name: 'ðŸ’Ž ANILLO ESMERALDA REAL & ORO 18K',
     price: '$45.00',
@@ -72,6 +76,51 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     imageUrl: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=400&q=80',
     whatsapp: '+593 99 999 9999',
     catalogUrl: 'https://catalogo.SEGUROSFLY.tv/bolsos-cuero',
+  },
+];.99/día',
+    description: 'Respaldo médico 24/7, equipaje protegido y cancelación de vuelo en +190 países',
+    storeLocation: 'Koris General Insurance & Lloyd''s of London',
+    badge: 'OFERTA',
+    stock: 99,
+    imageUrl: 'https://unsplash.com',
+    whatsapp: '+1 936 548 6775',
+    catalogUrl: 'https://://segurosfly.com',
+  },
+  {
+    id: 'sf-estudiantes',
+    name: '🎓 ESTUDIANTES // INTERCAMBIO & LARGA ESTADÍA',
+    price: '70% OFF • Schengen OK',
+    description: 'Cobertura médica confiable durante toda tu estadía académica en Europa y EE. UU.',
+    storeLocation: 'Cumplimiento Requisito Migratorio 100%',
+    badge: 'EXCLUSIVO',
+    stock: 99,
+    imageUrl: 'https://unsplash.com',
+    whatsapp: '+1 936 548 6775',
+    catalogUrl: 'https://://segurosfly.com',
+  },
+  {
+    id: 'sf-negocios',
+    name: '💼 NEGOCIOS Y NÓMADAS // AIRHELP + SALAS VIP',
+    price: 'Priority Pass + NordVPN',
+    description: 'Compensación de vuelos con AirHelp, salas VIP por demora, RentCars y cupón Uber',
+    storeLocation: 'Atención Inmediata 24/7 en Ruta',
+    badge: 'TENDENCIA',
+    stock: 99,
+    imageUrl: 'https://unsplash.com',
+    whatsapp: '+1 936 548 6775',
+    catalogUrl: 'https://://segurosfly.com',
+  },
+  {
+    id: 'sf-mascotas-senior',
+    name: '🐾 VIAJES CON MASCOTAS & ADULTO MAYOR',
+    price: 'Asistencia Especializada',
+    description: 'Asistencia veterinaria para tu mascota y cobertura médica dedicada para adultos mayores',
+    storeLocation: 'Emergencias Internacionales: +1 954 472 1895',
+    badge: 'ÚLTIMAS PIEZAS',
+    stock: 99,
+    imageUrl: 'https://unsplash.com',
+    whatsapp: '+1 936 548 6775',
+    catalogUrl: 'https://://segurosfly.com',
   },
 ];
 
@@ -850,6 +899,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     </div>
   );
 };
+
 
 
 
