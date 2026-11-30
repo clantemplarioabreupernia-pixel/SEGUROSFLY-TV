@@ -44,12 +44,12 @@ app.post("/api/agent/omega-1", async (req, res) => {
       let action: any = null;
 
       if (cleanMsg.includes("cÃ¡mara 1") || cleanMsg.includes("estudio") || cleanMsg.includes("pc")) {
-        responseText += `Conmutando seÃ±al maestra a CÃMARA 1 (Estudio PC).`;
+        responseText += `Conmutando señal maestra a CÃMARA 1 (Estudio PC).`;
         action = { type: "SWITCH_PGM", source: "cam1" };
-      } else if (cleanMsg.includes("mÃ³vil") || cleanMsg.includes("celular") || cleanMsg.includes("reportero") || cleanMsg.includes("calle")) {
-        responseText += `Conmutando seÃ±al maestra a CÃMARA 2 (Reportero MÃ³vil).`;
+      } else if (cleanMsg.includes("móvil") || cleanMsg.includes("celular") || cleanMsg.includes("reportero") || cleanMsg.includes("calle")) {
+        responseText += `Conmutando señal maestra a CÃMARA 2 (Reportero Móvil).`;
         action = { type: "SWITCH_PGM", source: "cam2" };
-      } else if (cleanMsg.includes("cine") || cleanMsg.includes("pelÃ­cula") || cleanMsg.includes("programaciÃ³n") || cleanMsg.includes("seÃ±al 3")) {
+      } else if (cleanMsg.includes("cine") || cleanMsg.includes("pelÃ­cula") || cleanMsg.includes("programaciÃ³n") || cleanMsg.includes("señal 3")) {
         responseText += `Sintonizando SEÃ‘AL 3 (ProgramaciÃ³n Continua & Cine ClÃ¡sico).`;
         action = { type: "SWITCH_PGM", source: "external" };
       } else if (cleanMsg.includes("spot") || cleanMsg.includes("comercial") || cleanMsg.includes("pauta") || cleanMsg.includes("publicidad")) {
@@ -138,7 +138,7 @@ app.post("/api/agent/architect", async (req, res) => {
         { title: "DICK TRACY (1937) // SERIAL CLÃSICO CAP. 1", durationMinutes: 30, sponsor: "Cine Club Policial" },
         { title: "REALITY SHOPPING // MODA & BOUTIQUE", durationMinutes: 45, sponsor: "Boutique Cristal Cuenca" },
         { title: "SHERLOCK HOLMES (1954) // MISTERIO", durationMinutes: 45, sponsor: "LibrerÃ­a Central" },
-        { title: "REPORTAJES DEL AUSTRO // SANTA ISABEL", durationMinutes: 60, sponsor: "Comercializadora La UniÃ³n" },
+        { title: "DESPEGUE MUNDIAL // ASISTENCIA AL VIAJERO 24/7", durationMinutes: 60, sponsor: "SegurosFly Oficial" },
       ];
 
       let currentH = parseInt(startTime.split(":")[0]) || 6;
@@ -341,7 +341,7 @@ app.get("/api/webrtc/room/:roomId", (req, res) => {
     masterOnline: isMasterOnline,
     reporterPeerId: room.reporterPeerId,
     reporterOnline: isReporterOnline,
-    reporterName: room.reporterName || "Reportero MÃ³vil",
+    reporterName: room.reporterName || "Reportero Móvil",
     reporterLocation: room.reporterLocation || "En Vivo",
     isTransmitting: room.isTransmitting || false,
     serverTime: Date.now(),
@@ -383,11 +383,12 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`[ðŸš€ SEGUROSFLY TV] Servidor de EmisiÃ³n y Agentes corriendo en http://0.0.0.0:${PORT}`);
+    console.log(`[ðŸš€ SEGUROSFLY TV] Servidor de Emisión y Agentes corriendo en http://0.0.0.0:${PORT}`);
   });
 }
 
 startServer();
+
 
 
 

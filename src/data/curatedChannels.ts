@@ -22,9 +22,9 @@ export const CURATED_CHANNELS: Channel[] = [
     name: 'SegurosFly TV // Señal Matriz 24/7',
     category: 'INSTITUCIONAL',
     description: 'Más que un seguro de viaje: volver con historias, no con sustos. Desde $0.99/día.',
-    url: 'https://googleapis.com',
-    streamUrl: 'https://googleapis.com',
-    fallbackUrl: 'https://googleapis.com',
+    url: '/media-segurosfly/viajes-mundo-hd.mp4',
+    streamUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+    fallbackUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
     badge: '✈️ SEÑAL OFICIAL',
     country: '+190 Países',
   },
@@ -33,9 +33,9 @@ export const CURATED_CHANNELS: Channel[] = [
     name: 'Especial Europa & Requisito Schengen',
     category: 'GLOBAL',
     description: 'Cumple al 100% los requisitos migratorios de Europa con emisión digital.',
-    url: 'https://googleapis.com',
-    streamUrl: 'https://googleapis.com',
-    fallbackUrl: 'https://googleapis.com',
+    url: '/media-segurosfly/viajes-mundo-hd.mp4',
+    streamUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+    fallbackUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
     badge: '🇪🇺 SCHENGEN',
     country: 'Unión Europea',
   },
@@ -44,13 +44,14 @@ export const CURATED_CHANNELS: Channel[] = [
     name: 'Experiencia VIP // eSIM + Salas Priority Pass',
     category: 'NOTICIAS',
     description: 'Datos eSIM al aterrizar y salas VIP gratis si tu vuelo se demora +60 min.',
-    url: 'https://googleapis.com',
-    streamUrl: 'https://googleapis.com',
-    fallbackUrl: 'https://googleapis.com',
+    url: '/media-segurosfly/viajes-mundo-hd.mp4',
+    streamUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
+    fallbackUrl: '/media-segurosfly/viajes-mundo-hd.mp4',
     badge: '💎 VIP & eSIM',
     country: 'Global',
   },
 ];
+
 
 
 

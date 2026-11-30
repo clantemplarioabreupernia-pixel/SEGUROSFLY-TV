@@ -26,10 +26,10 @@ import { spawnCristabelHearts } from '../utils/canvasRenderer';
 
 export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
   {
-    id: 'sf-turismo',
-    name: '✈️ TURISMO // ASISTENCIA DE VIAJE INTERNACIONAL',
-    price: '70% OFF • USD 0.99/día',
-    description: 'Respaldo médico 24/7, equipaje protegido y cancelación de vuelo en +190 países',
+    id: 'sf-plan-smart',
+    name: '✈️ PLAN SMART // COBERTURA HASTA USD 60,000',
+    price: 'OPCIÓN ACCESIBLE • 70% OFF',
+    description: 'Asistencia médica en red privada de EE. UU. • Cobertura de equipaje y repatriación • Atención en español 24/7',
     storeLocation: 'Koris General Insurance & Lloyds of London',
     badge: 'OFERTA',
     stock: 99,
@@ -38,11 +38,11 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     catalogUrl: 'https://whatsapp.com',
   },
   {
-    id: 'sf-estudiantes',
-    name: '🎓 ESTUDIANTES // INTERCAMBIO & LARGA ESTADÍA',
-    price: '70% OFF • Schengen OK',
-    description: 'Cobertura médica confiable durante toda tu estadía académica en Europa y EE. UU.',
-    storeLocation: 'Cumplimiento Requisito Migratorio 100%',
+    id: 'sf-plan-plus',
+    name: '⭐ PLAN PLUS (RECOMENDADO) // COBERTURA USD 100,000',
+    price: 'eSIM + SALAS VIP + AIRHELP',
+    description: 'Mayor cobertura en hospitales privados • eSIM incluida para conectividad inmediata • Salas VIP y AirHelp por demoras',
+    storeLocation: 'El equilibrio perfecto precio-cobertura • +190 Países',
     badge: 'EXCLUSIVO',
     stock: 99,
     imageUrl: 'https://unsplash.com',
@@ -50,24 +50,12 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     catalogUrl: 'https://whatsapp.com',
   },
   {
-    id: 'sf-negocios',
-    name: '💼 NEGOCIOS Y NÓMADAS // AIRHELP + SALAS VIP',
-    price: 'Priority Pass + NordVPN',
-    description: 'Compensación de vuelos con AirHelp, salas VIP por demora, RentCars y cupón Uber',
-    storeLocation: 'Atención Inmediata 24/7 en Ruta',
+    id: 'sf-plan-max',
+    name: '👑 PLAN MAX // COBERTURA TOTAL USD 200,000',
+    price: 'MÁXIMA TRANQUILIDAD',
+    description: 'La mayor cobertura médica internacional • Sin preocuparte por gastos elevados • eSIM, Salas VIP y Cancelación de viaje incluida',
+    storeLocation: 'Respaldo Total 24/7 • Emergencias: +1 954 472 1895',
     badge: 'TENDENCIA',
-    stock: 99,
-    imageUrl: 'https://unsplash.com',
-    whatsapp: '+1 936 548 6775',
-    catalogUrl: 'https://whatsapp.com',
-  },
-  {
-    id: 'sf-mascotas-senior',
-    name: '🐾 VIAJES CON MASCOTAS & ADULTO MAYOR',
-    price: 'Asistencia Especializada',
-    description: 'Asistencia veterinaria para tu mascota y cobertura médica dedicada para adultos mayores',
-    storeLocation: 'Emergencias Internacionales: +1 954 472 1895',
-    badge: 'ÚLTIMAS PIEZAS',
     stock: 99,
     imageUrl: 'https://unsplash.com',
     whatsapp: '+1 936 548 6775',
@@ -849,6 +837,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     </div>
   );
 };
+
 
 
 
