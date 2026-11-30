@@ -30,7 +30,7 @@ export const INITIAL_BOUTIQUE_CATALOG: BoutiqueProduct[] = [
     name: '✈️ TURISMO // ASISTENCIA DE VIAJE INTERNACIONAL',
     price: '70% OFF • USD 0.99/día',
     description: 'Respaldo médico 24/7, equipaje protegido y cancelación de vuelo en +190 países',
-    storeLocation: 'Koris General Insurance & Lloyd''s of London',
+    storeLocation: 'Koris General Insurance & Lloyds of London',
     badge: 'OFERTA',
     stock: 99,
     imageUrl: 'https://unsplash.com',
@@ -849,6 +849,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     </div>
   );
 };
+
 
 
 
