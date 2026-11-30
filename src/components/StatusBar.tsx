@@ -44,8 +44,8 @@ export const StatusBar: React.FC<StatusBarProps> = ({
 
         <div className="hidden sm:flex items-center gap-2 pl-3 border-l border-pink-950/80">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-pink-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-pink-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400"></span>
           </span>
           <span className="text-pink-300 text-[11px] font-bold">{nodeName}</span>
         </div>
@@ -68,14 +68,15 @@ export const StatusBar: React.FC<StatusBarProps> = ({
         )}
 
         {/* Official Ecuador Clock */}
-        <div className="flex items-center gap-1.5 font-mono text-[#fef08a] bg-[#0c1e38] border border-[#00d2ff]/30 px-2 py-0.5 rounded text-[11px]">
-          <Clock className="w-3 h-3 text-[#00d2ff]" />
+        <div className="flex items-center gap-1.5 font-mono text-[#fef08a] bg-[#0c1e38] border border-[#FACC15]/30 px-2 py-0.5 rounded text-[11px]">
+          <Clock className="w-3 h-3 text-[#FACC15]" />
           <span>ðŸ•’ ECU: <strong>{ecuadorTimeStr}</strong></span>
         </div>
       </div>
     </div>
   );
 };
+
 
 
 

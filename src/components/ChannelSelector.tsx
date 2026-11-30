@@ -181,7 +181,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                         : chan.category === 'CULTURA'
                         ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                         : chan.category === 'CIENCIA'
-                        ? 'bg-cyan-950 text-cyan-300 border border-cyan-800'
+                        ? 'bg-cyan-950 text-yellow-400 border border-cyan-800'
                         : 'bg-stone-900 text-stone-300 border border-stone-700'
                     }`}
                   >
@@ -321,7 +321,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                 setCustomUrl('https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8');
                 setCustomCategory('NOTICIAS');
               }}
-              className="px-2 py-0.5 bg-gray-900 hover:bg-gray-800 text-cyan-300 rounded border border-gray-800"
+              className="px-2 py-0.5 bg-gray-900 hover:bg-gray-800 text-yellow-400 rounded border border-gray-800"
             >
               DW Noticias 24h
             </button>
@@ -383,6 +383,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
     </div>
   );
 };
+
 
 
 

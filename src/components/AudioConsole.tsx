@@ -57,7 +57,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           {onChangeMonitorSource && (
             <div className="flex items-center gap-1 bg-[#101018] p-1 rounded-lg border border-gray-800 text-xs">
-              <Headphones className="w-3.5 h-3.5 text-cyan-400 ml-1" />
+              <Headphones className="w-3.5 h-3.5 text-yellow-400 ml-1" />
               <span className="text-[10px] text-gray-400 font-bold px-1">ESCUCHAR:</span>
               <button
                 onClick={() => onChangeMonitorSource('pvw')}
@@ -160,7 +160,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                   </span>
                   <span
                     className={`text-xs font-black uppercase truncate block ${
-                      isMaster ? 'text-red-500' : 'text-cyan-400'
+                      isMaster ? 'text-red-500' : 'text-yellow-400'
                     }`}
                   >
                     {ch.name}
@@ -187,7 +187,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                       ? 'bg-red-950 text-red-400 border border-red-800/40'
                       : ch.id === 'cam1' || ch.id === 'cam2'
                       ? 'bg-emerald-950 text-emerald-400 border border-emerald-800/40'
-                      : 'bg-cyan-950 text-cyan-400 border border-cyan-800/40'
+                      : 'bg-cyan-950 text-yellow-400 border border-cyan-800/40'
                   }`}>
                     {isMaster
                       ? '0 dB LIMIT'
@@ -285,6 +285,7 @@ const VUMeterDial: React.FC<{ label: string; level: number }> = ({ label, level 
     </div>
   );
 };
+
 
 
 

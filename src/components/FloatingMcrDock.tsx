@@ -130,7 +130,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                   'width=1920,height=1080,menubar=no,toolbar=no,location=no,status=no,resizable=yes'
                 );
               }}
-              className="bg-purple-800 hover:bg-purple-600 text-white px-1.5 py-0.5 rounded text-[8.5px] font-black flex items-center gap-1 border border-purple-400 shadow transition-all"
+              className="bg-purple-800 hover:bg-yellow-500 text-white px-1.5 py-0.5 rounded text-[8.5px] font-black flex items-center gap-1 border border-yellow-500 shadow transition-all"
               title="Ventana limpia 100% 16:9 para OBS Studio"
             >
               <ExternalLink className="w-2.5 h-2.5" />
@@ -177,7 +177,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
           />
 
           {/* Interaction Cue */}
-          <div className="absolute bottom-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-black/85 border border-pink-500/50 text-pink-300 text-[8.5px] px-1.5 py-0.5 rounded pointer-events-none">
+          <div className="absolute bottom-1 left-1 opacity-0 group-hover:opacity-100 transition-opacity bg-black/85 border border-amber-400/50 text-pink-300 text-[8.5px] px-1.5 py-0.5 rounded pointer-events-none">
             â¤ï¸ Clic: corazones
           </div>
         </div>
@@ -246,6 +246,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
     </div>
   );
 };
+
 
 
 

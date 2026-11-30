@@ -34,11 +34,11 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               onClick={() => setActiveTab('qomega')}
               className={`px-3 py-1.5 rounded font-bold transition-all flex items-center gap-1.5 ${
                 activeTab === 'qomega'
-                  ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.5)]'
+                  ? 'bg-gradient-to-r from-yellow-400 to-blue-600 text-white shadow-[0_0_12px_rgba(6,182,212,0.5)]'
                   : 'bg-[#0f0f18] text-gray-400 hover:text-white'
               }`}
             >
-              <Cpu className="w-3.5 h-3.5 text-cyan-300 animate-pulse" />
+              <Cpu className="w-3.5 h-3.5 text-yellow-400 animate-pulse" />
               <span>ARQUITECTURA Q-OMEGA</span>
             </button>
 
@@ -50,7 +50,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
                   : 'bg-[#0f0f18] text-gray-400 hover:text-white'
               }`}
             >
-              <Activity className="w-3.5 h-3.5 text-cyan-300" />
+              <Activity className="w-3.5 h-3.5 text-yellow-400" />
               <span>TELEMETRÃA 60 FPS</span>
             </button>
 
@@ -79,8 +79,8 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-[10px] text-cyan-400 bg-cyan-950/40 px-2 py-1 rounded border border-cyan-800/40 font-black">
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="flex items-center gap-2 text-[10px] text-yellow-400 bg-cyan-950/40 px-2 py-1 rounded border border-cyan-800/40 font-black">
+            <ShieldCheck className="w-3.5 h-3.5 text-yellow-400" />
             <span>NÃšCLEO RING 0 // AUTARQUÃA TOTAL</span>
           </div>
         </div>
@@ -90,13 +90,13 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
           <div className="space-y-4 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {/* PUF Hardware Root */}
-              <div className="bg-[#080d1a] border border-cyan-500/30 p-3 rounded-lg flex flex-col justify-between">
+              <div className="bg-[#080d1a] border border-yellow-400/30 p-3 rounded-lg flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between text-gray-400 text-[10px] uppercase font-bold mb-1">
                     <span>Sello PUF Hardware</span>
-                    <Lock className="w-3 h-3 text-cyan-400" />
+                    <Lock className="w-3 h-3 text-yellow-400" />
                   </div>
-                  <div className="text-cyan-300 font-black text-sm tracking-wider">
+                  <div className="text-yellow-400 font-black text-sm tracking-wider">
                     {HARDWARE_PUF_ROOT}
                   </div>
                   <div className="text-[10px] text-emerald-400 mt-1 flex items-center gap-1">
@@ -154,12 +154,12 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
             {/* Action Bar for PUF Verification */}
             <div className="bg-[#0a1020] border border-cyan-800/40 p-3 rounded-lg flex items-center justify-between flex-wrap gap-2">
               <div className="text-[11px] text-gray-300">
-                <span className="text-cyan-400 font-bold">NÃšCLEO SOBERANO Q-OMEGA:</span> Operando en silicio local con autarquÃ­a total de emisiÃ³n 24/7.
+                <span className="text-yellow-400 font-bold">NÃšCLEO SOBERANO Q-OMEGA:</span> Operando en silicio local con autarquÃ­a total de emisiÃ³n 24/7.
               </div>
               <button
                 onClick={handleReverifyPUF}
                 disabled={isVerifying}
-                className="bg-cyan-600 hover:bg-cyan-500 text-black font-black px-3 py-1.5 rounded text-xs flex items-center gap-1.5 transition-all shadow"
+                className="bg-yellow-400 hover:bg-yellow-400 text-black font-black px-3 py-1.5 rounded text-xs flex items-center gap-1.5 transition-all shadow"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isVerifying ? 'animate-spin' : ''}`} />
                 <span>{isVerifying ? 'VERIFICANDO...' : 'RE-VERIFICAR SELLO PUF'}</span>
@@ -173,7 +173,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="bg-[#0b0b12] border border-gray-900 p-3 rounded">
               <span className="text-gray-500 text-[10px] block uppercase">ResoluciÃ³n Actual</span>
-              <span className="text-cyan-400 font-bold text-sm">{stats.resolution}</span>
+              <span className="text-yellow-400 font-bold text-sm">{stats.resolution}</span>
             </div>
 
             <div className="bg-[#0b0b12] border border-gray-900 p-3 rounded">
@@ -207,7 +207,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               {stats.audioLevels.map((lvl, idx) => (
                 <div key={idx} className="flex-1 bg-gray-900 h-full rounded-t overflow-hidden flex flex-col justify-end">
                   <div 
-                    className="w-full bg-gradient-to-t from-blue-600 via-cyan-400 to-red-500 transition-all duration-300"
+                    className="w-full bg-gradient-to-t from-blue-600 via-yellow-400 to-red-500 transition-all duration-300"
                     style={{ height: `${lvl}%` }}
                   ></div>
                 </div>
@@ -235,6 +235,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
     </div>
   );
 };
+
 
 
 

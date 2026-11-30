@@ -569,8 +569,8 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
             onClick={handleToggleListening}
             className={`relative w-11 h-11 rounded-full flex items-center justify-center cursor-pointer transition-all shadow-lg ${
               isListening
-                ? 'bg-gradient-to-r from-red-600 via-pink-600 to-amber-500 scale-110 ring-4 ring-pink-500/50 animate-pulse'
-                : 'bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 hover:scale-105 ring-2 ring-cyan-400/40'
+                ? 'bg-gradient-to-r from-red-600 via-amber-400 to-amber-500 scale-110 ring-4 ring-amber-400/50 animate-pulse'
+                : 'bg-gradient-to-r from-yellow-400 via-blue-600 to-yellow-500 hover:scale-105 ring-2 ring-yellow-400/40'
             }`}
             title="Presiona para hablar con OMEGA-1 y Cristabel"
           >
@@ -582,7 +582,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
 
             {/* Orbital waves */}
             <span
-              className="absolute inset-0 rounded-full border border-cyan-400/40"
+              className="absolute inset-0 rounded-full border border-yellow-400/40"
               style={{
                 transform: `scale(${1.2 + Math.sin(orbPulse) * 0.15})`,
                 opacity: 0.7 + Math.sin(orbPulse) * 0.3,
@@ -593,9 +593,9 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-sm sm:text-base font-black tracking-wider text-white uppercase">
-                PANEL DE AUTOMATIZACIÓN FLY <span className="text-cyan-400">// CUADRO DE MANDO</span>
+                PANEL DE AUTOMATIZACIÓN FLY <span className="text-yellow-400">// CUADRO DE MANDO</span>
               </span>
-              <span className="bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-[10px] px-2 py-0.5 rounded font-mono font-black tracking-widest uppercase">
+              <span className="bg-cyan-950/80 border border-yellow-400/40 text-yellow-400 text-[10px] px-2 py-0.5 rounded font-mono font-black tracking-widest uppercase">
                 AUTARQUÃA TOTAL
               </span>
             </div>
@@ -607,8 +607,8 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
 
         {/* L2 Physical HUD Metrics */}
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono">
-          <div className="bg-[#0b1022] border border-[#1e294b] px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-cyan-300">
-            <Cpu className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="bg-[#0b1022] border border-[#1e294b] px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-yellow-400">
+            <Cpu className="w-3.5 h-3.5 text-yellow-400" />
             <span>SELLO: <strong className="text-white">{l2Status.pufHardware}</strong></span>
           </div>
 
@@ -618,7 +618,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
           </div>
 
           <div className="bg-[#0b1022] border border-purple-800/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-purple-300">
-            <ShieldCheck className="w-3.5 h-3.5 text-purple-400" />
+            <ShieldCheck className="w-3.5 h-3.5 text-yellow-500" />
             <span>ESTADO: <strong className="text-white">{l2Status.status}</strong></span>
           </div>
         </div>
@@ -632,11 +632,11 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
             onClick={() => setActiveTab('omega1')}
             className={`px-3 py-2 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all ${
               activeTab === 'omega1'
-                ? 'bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]'
+                ? 'bg-gradient-to-r from-yellow-400 to-blue-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.4)]'
                 : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-cyan-300" />
+            <Sparkles className="w-4 h-4 text-yellow-400" />
             <span>1. CRISTABEL & OMEGA-1 (VOZ Y CONTROL)</span>
           </button>
 
@@ -658,7 +658,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
             onClick={() => setActiveTab('l2')}
             className={`px-3 py-2 rounded-lg font-bold text-xs sm:text-sm flex items-center gap-2 transition-all ${
               activeTab === 'l2'
-                ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)]'
+                ? 'bg-gradient-to-r from-yellow-500 to-indigo-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)]'
                 : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
             }`}
           >
@@ -698,7 +698,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
           {/* Left Column: Quick TV Command Chips */}
           <div className="lg:col-span-4 bg-[#080d1d] border border-[#1a2548] p-3 rounded-xl flex flex-col gap-2">
-            <span className="text-[11px] font-mono uppercase text-cyan-400 font-bold flex items-center gap-1.5">
+            <span className="text-[11px] font-mono uppercase text-yellow-400 font-bold flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5" />
               Ã“rdenes RÃ¡pidas al MÃ¡ster
             </span>
@@ -733,18 +733,18 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
 
               <button
                 onClick={() => handleUserSubmitMessage('Aplica el zÃ³calo de CrÃ³nicas de la IA')}
-                className="w-full text-left bg-[#101830] hover:bg-cyan-900/40 border border-cyan-800/40 hover:border-cyan-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-cyan-900/40 border border-cyan-800/40 hover:border-yellow-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
                 <span>ðŸ·ï¸ Activar ZÃ³calo: CrÃ³nicas de la IA</span>
-                <span className="text-[10px] text-cyan-400 font-mono">ZÃ“CALO IA</span>
+                <span className="text-[10px] text-yellow-400 font-mono">ZÃ“CALO IA</span>
               </button>
 
               <button
                 onClick={() => handleUserSubmitMessage('Aplica el zÃ³calo de Periodismo de Datos y Fact-Checking')}
-                className="w-full text-left bg-[#101830] hover:bg-purple-900/40 border border-purple-800/40 hover:border-purple-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
+                className="w-full text-left bg-[#101830] hover:bg-purple-900/40 border border-purple-800/40 hover:border-yellow-500 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
                 <span>ðŸ“Š Activar ZÃ³calo: Fact-Checking & GNI</span>
-                <span className="text-[10px] text-purple-400 font-mono">GNI / TRENDS</span>
+                <span className="text-[10px] text-yellow-500 font-mono">GNI / TRENDS</span>
               </button>
 
               <button
@@ -782,8 +782,8 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
 
                     {/* Action Execution Pill */}
                     {msg.actionApplied && (
-                      <div className="mt-2 pt-2 border-t border-cyan-800/40 flex items-center gap-1.5 text-xs text-cyan-300 font-mono font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
+                      <div className="mt-2 pt-2 border-t border-cyan-800/40 flex items-center gap-1.5 text-xs text-yellow-400 font-mono font-bold">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-yellow-400" />
                         <span>ACCIÃ“N EJECUTADA: {msg.actionApplied}</span>
                       </div>
                     )}
@@ -792,14 +792,14 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
               ))}
 
               {isAiLoading && (
-                <div className="flex items-center gap-2 text-xs text-cyan-400 font-mono p-2 bg-[#121b36] rounded-lg max-w-[200px] animate-pulse">
-                  <Sparkles className="w-4 h-4 text-cyan-300 animate-spin" />
+                <div className="flex items-center gap-2 text-xs text-yellow-400 font-mono p-2 bg-[#121b36] rounded-lg max-w-[200px] animate-pulse">
+                  <Sparkles className="w-4 h-4 text-yellow-400 animate-spin" />
                   <span>Procesando orden...</span>
                 </div>
               )}
 
               {interimTranscript && (
-                <div className="p-2 bg-pink-950/60 border border-pink-600/40 rounded-lg text-xs text-pink-300 font-mono italic">
+                <div className="p-2 bg-pink-950/60 border border-amber-400/40 rounded-lg text-xs text-pink-300 font-mono italic">
                   Escuchando: "{interimTranscript}..."
                 </div>
               )}
@@ -812,7 +812,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
                 className={`p-2.5 rounded-lg transition-all ${
                   isListening
                     ? 'bg-red-600 text-white animate-pulse shadow-[0_0_15px_rgba(239,68,68,0.6)]'
-                    : 'bg-[#15203f] hover:bg-cyan-600 text-cyan-300 hover:text-white'
+                    : 'bg-[#15203f] hover:bg-yellow-400 text-yellow-400 hover:text-white'
                 }`}
                 title={isListening ? 'Detener escucha' : 'Hablar por micrÃ³fono'}
               >
@@ -830,13 +830,13 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
                   }
                 }}
                 placeholder="Escribe o habla: 'Pasa a cÃ¡mara mÃ³vil', 'Lanza comercial 30s', 'Â¿QuÃ© sigue?'..."
-                className="flex-1 bg-[#101830] border border-[#1e2d54] text-white text-xs sm:text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-cyan-500 font-sans"
+                className="flex-1 bg-[#101830] border border-[#1e2d54] text-white text-xs sm:text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-yellow-400 font-sans"
               />
 
               <button
                 onClick={() => handleUserSubmitMessage(inputMessage)}
                 disabled={!inputMessage.trim()}
-                className="bg-cyan-600 hover:bg-cyan-500 disabled:opacity-40 text-black font-black p-2.5 rounded-lg text-xs flex items-center gap-1 transition-all"
+                className="bg-yellow-400 hover:bg-yellow-400 disabled:opacity-40 text-black font-black p-2.5 rounded-lg text-xs flex items-center gap-1 transition-all"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -1061,7 +1061,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
 
               <button
                 onClick={() => handleApplyToMasterSchedule(true)}
-                className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black px-4 py-2 rounded-lg text-xs font-mono uppercase shadow-lg flex items-center gap-2 transition-all"
+                className="bg-gradient-to-r from-yellow-400 to-blue-600 hover:from-yellow-400 hover:to-blue-500 text-white font-black px-4 py-2 rounded-lg text-xs font-mono uppercase shadow-lg flex items-center gap-2 transition-all"
               >
                 <Copy className="w-4 h-4" />
                 <span>REPLICAR A LOS 15 DÃAS</span>
@@ -1077,16 +1077,16 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
       {activeTab === 'l2' && (
         <div className="space-y-3 font-mono text-xs">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="bg-[#080d1d] border border-purple-600/30 p-3 rounded-xl">
+            <div className="bg-[#080d1d] border border-yellow-500/30 p-3 rounded-xl">
               <span className="text-[10px] text-gray-400 block mb-1">RAÃZ DE CONFIANZA PUF</span>
               <strong className="text-purple-300 text-base">{l2Status.pufHardware}</strong>
               <span className="text-[10px] text-emerald-400 block mt-1">âœ“ Paridad de silicio inmutable</span>
             </div>
 
-            <div className="bg-[#080d1d] border border-cyan-600/30 p-3 rounded-xl">
+            <div className="bg-[#080d1d] border border-yellow-400/30 p-3 rounded-xl">
               <span className="text-[10px] text-gray-400 block mb-1">LATENCIA DE CONDUCCIÃ“N</span>
-              <strong className="text-cyan-300 text-base">{l2Status.latencyUs} Microsegundos</strong>
-              <span className="text-[10px] text-cyan-400 block mt-1">Umbral crÃ­tico: &lt; 380 Âµs</span>
+              <strong className="text-yellow-400 text-base">{l2Status.latencyUs} Microsegundos</strong>
+              <span className="text-[10px] text-yellow-400 block mt-1">Umbral crÃ­tico: &lt; 380 Âµs</span>
             </div>
 
             <div className="bg-[#080d1d] border border-emerald-600/30 p-3 rounded-xl">
@@ -1099,7 +1099,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
           <div className="bg-[#080d1d] border border-[#1a2548] p-3.5 rounded-xl space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-gray-300 font-bold">ESTADO DE INTEGRIDAD DE NÃšCLEO:</span>
-              <span className="bg-purple-950 text-purple-300 border border-purple-500/40 px-2.5 py-0.5 rounded font-black">
+              <span className="bg-purple-950 text-purple-300 border border-yellow-500/40 px-2.5 py-0.5 rounded font-black">
                 {l2Status.status}
               </span>
             </div>
@@ -1114,6 +1114,7 @@ export const OmegaUnifiedAgentPanel: React.FC<OmegaUnifiedAgentPanelProps> = ({
     </div>
   );
 };
+
 
 
 

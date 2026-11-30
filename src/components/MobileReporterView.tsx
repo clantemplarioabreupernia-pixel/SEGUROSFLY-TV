@@ -498,7 +498,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
             ? 'border-red-600 shadow-[inset_0_0_50px_rgba(239,68,68,0.85)]'
             : tallyState === 'pvw'
             ? 'border-emerald-500 shadow-[inset_0_0_35px_rgba(16,185,129,0.6)]'
-            : 'border-cyan-500/50 shadow-[inset_0_0_20px_rgba(6,182,212,0.3)]'
+            : 'border-yellow-400/50 shadow-[inset_0_0_20px_rgba(6,182,212,0.3)]'
         }`}
       />
 
@@ -559,9 +559,9 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
         {pocketLowerThird.enabled && (
           <div className="absolute bottom-28 left-2 right-2 z-20 pointer-events-none animate-fadeIn">
-            <div className="bg-gradient-to-r from-black/95 via-purple-950/90 to-black/95 border-l-4 border-pink-500 p-2.5 rounded-xl shadow-2xl backdrop-blur-md">
-              <div className="flex items-center gap-1.5 text-pink-400 font-bold text-[10px] uppercase">
-                <span className="w-2 h-2 rounded-full bg-pink-500 animate-ping"></span>
+            <div className="bg-gradient-to-r from-black/95 via-purple-950/90 to-black/95 border-l-4 border-amber-400 p-2.5 rounded-xl shadow-2xl backdrop-blur-md">
+              <div className="flex items-center gap-1.5 text-amber-400 font-bold text-[10px] uppercase">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
                 <span>{pocketLowerThird.location || 'SEGUROSFLY TV EN VIVO'}</span>
                 {pocketLowerThird.priceTag && (
                   <span className="ml-auto bg-amber-400 text-black font-black px-2 py-0.5 rounded text-[10px]">
@@ -605,7 +605,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
               onClick={() => setMobileMode('pocket_master')}
               className={`px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 ${
                 mobileMode === 'pocket_master'
-                  ? 'bg-gradient-to-r from-pink-600 to-purple-600 text-white shadow-lg shadow-pink-600/50'
+                  ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-white shadow-lg shadow-amber-400/50'
                   : 'text-gray-400 hover:text-white'
               }`}
             >
@@ -652,7 +652,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
             <button
               onClick={() => setIsEditingRoom(!isEditingRoom)}
-              className="text-cyan-300 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded text-[10px] font-bold"
+              className="text-yellow-400 bg-cyan-950/60 border border-cyan-800/80 px-2 py-0.5 rounded text-[10px] font-bold"
             >
               PIN: {currentRoomId}
             </button>
@@ -667,17 +667,17 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
         {/* Room PIN Edit Bar */}
         {isEditingRoom && (
-          <form onSubmit={handleApplyNewRoom} className="bg-gray-900/95 border border-cyan-500 p-2 rounded-xl flex gap-2">
+          <form onSubmit={handleApplyNewRoom} className="bg-gray-900/95 border border-yellow-400 p-2 rounded-xl flex gap-2">
             <input
               type="text"
               value={tempRoomInput}
               onChange={(e) => setTempRoomInput(e.target.value)}
               placeholder="CÃ³digo PIN (ej: SEGUROSFLY-tv-central)"
-              className="flex-1 bg-black border border-gray-700 text-cyan-300 text-xs p-1.5 rounded outline-none font-mono"
+              className="flex-1 bg-black border border-gray-700 text-yellow-400 text-xs p-1.5 rounded outline-none font-mono"
             />
             <button
               type="submit"
-              className="bg-cyan-500 text-black font-black text-xs px-3 py-1.5 rounded uppercase"
+              className="bg-yellow-400 text-black font-black text-xs px-3 py-1.5 rounded uppercase"
             >
               ENLAZAR
             </button>
@@ -700,7 +700,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
       {/* 5. RETURN STUDIO VIDEO PIP (RETORNO DE ESTUDIO / IFB DESDE LA PC) */}
       {showReturnPip && (
-        <div className="absolute top-24 right-3 z-40 w-36 aspect-video bg-black/90 rounded-xl overflow-hidden border-2 border-cyan-400 shadow-2xl">
+        <div className="absolute top-24 right-3 z-40 w-36 aspect-video bg-black/90 rounded-xl overflow-hidden border-2 border-yellow-400 shadow-2xl">
           {returnStream ? (
             <video
               ref={returnVideoRef}
@@ -711,17 +711,17 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center bg-gray-900/90 text-center p-1">
-              <Tv className="w-4 h-4 text-cyan-400 mb-1 animate-pulse" />
+              <Tv className="w-4 h-4 text-yellow-400 mb-1 animate-pulse" />
               <span className="text-[8px] text-gray-400 font-mono">ESPERANDO RETORNO PC</span>
             </div>
           )}
-          <div className="absolute top-1 left-1 bg-cyan-600 text-white font-black text-[8px] px-1 py-0.5 rounded flex items-center gap-1">
+          <div className="absolute top-1 left-1 bg-yellow-400 text-white font-black text-[8px] px-1 py-0.5 rounded flex items-center gap-1">
             <Tv className="w-2.5 h-2.5" />
             <span>RETORNO PC</span>
           </div>
           <button
             onClick={() => setReturnAudioMuted(!returnAudioMuted)}
-            className="absolute bottom-1 right-1 bg-black/80 text-white p-1 rounded-full hover:bg-cyan-600"
+            className="absolute bottom-1 right-1 bg-black/80 text-white p-1 rounded-full hover:bg-yellow-400"
           >
             {returnAudioMuted ? <VolumeX className="w-3 h-3 text-red-400" /> : <Volume2 className="w-3 h-3 text-emerald-400" />}
           </button>
@@ -768,7 +768,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
               <button
                 onClick={() => setIsEditingMeta(!isEditingMeta)}
-                className="p-1.5 bg-gray-800 hover:bg-gray-700 text-cyan-300 rounded-lg text-xs font-bold flex items-center gap-1 border border-gray-700"
+                className="p-1.5 bg-gray-800 hover:bg-gray-700 text-yellow-400 rounded-lg text-xs font-bold flex items-center gap-1 border border-gray-700"
               >
                 <Sliders className="w-4 h-4" />
                 <span className="text-[10px]">NOMBRE</span>
@@ -787,7 +787,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                     location: reporterLocation,
                   });
                 }}
-                className="bg-[#0c0c14] border border-cyan-500/50 p-2.5 rounded-xl flex flex-col gap-2"
+                className="bg-[#0c0c14] border border-yellow-400/50 p-2.5 rounded-xl flex flex-col gap-2"
               >
                 <input
                   type="text"
@@ -805,7 +805,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 />
                 <button
                   type="submit"
-                  className="py-1.5 bg-cyan-600 hover:bg-cyan-500 text-black font-black text-xs rounded uppercase"
+                  className="py-1.5 bg-yellow-400 hover:bg-yellow-400 text-black font-black text-xs rounded uppercase"
                 >
                   ACTUALIZAR EN PC MÃSTER
                 </button>
@@ -830,7 +830,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                     },
                   });
                 }}
-                className="py-2.5 px-2 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white rounded-xl text-xs font-black flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(239,68,68,0.6)] active:scale-95 transition-all uppercase"
+                className="py-2.5 px-2 bg-gradient-to-r from-red-600 to-amber-400 hover:from-red-500 hover:to-amber-400 text-white rounded-xl text-xs font-black flex items-center justify-center gap-1.5 shadow-[0_0_15px_rgba(239,68,68,0.6)] active:scale-95 transition-all uppercase"
               >
                 <Radio className="w-4 h-4 animate-ping" />
                 <span>PONERME AL AIRE EN PC</span>
@@ -852,7 +852,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
             <div className="flex items-center justify-around gap-2 pt-1">
               <button
                 onClick={handleToggleFacingMode}
-                className="flex flex-col items-center gap-1 p-2 rounded-xl bg-gray-900 border border-gray-700 text-cyan-300 active:scale-95 transition-transform flex-1"
+                className="flex flex-col items-center gap-1 p-2 rounded-xl bg-gray-900 border border-gray-700 text-yellow-400 active:scale-95 transition-transform flex-1"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span className="text-[9px] font-bold uppercase">GIRAR</span>
@@ -888,7 +888,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 onClick={() => setShowReturnPip(!showReturnPip)}
                 className={`flex flex-col items-center gap-1 p-2 rounded-xl border active:scale-95 transition-all flex-1 ${
                   showReturnPip
-                    ? 'bg-cyan-950 text-cyan-300 border-cyan-500'
+                    ? 'bg-cyan-950 text-yellow-400 border-yellow-400'
                     : 'bg-gray-900 border-gray-700 text-gray-400'
                 }`}
               >
@@ -903,7 +903,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         {/* CASO 2: CONTROLES DEL MÃSTER DE BOLSILLO (CONSOLA AUTÃ“NOMA)                */}
         {/* ========================================================================= */}
         {mobileMode === 'pocket_master' && (
-          <div className="flex flex-col gap-2 bg-gray-950/90 border border-purple-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
+          <div className="flex flex-col gap-2 bg-gray-950/90 border border-yellow-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
             <div className="grid grid-cols-4 gap-1">
               <button
                 type="button"
@@ -923,7 +923,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 onClick={() => setPocketActiveSource('programming')}
                 className={`py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-1 transition-all ${
                   pocketActiveSource === 'programming'
-                    ? 'bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.9)]'
+                    ? 'bg-yellow-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.9)]'
                     : 'bg-gray-900 hover:bg-gray-800 text-gray-300 border border-gray-800'
                 }`}
               >
@@ -965,8 +965,8 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 }}
                 className={`py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-1 transition-all ${
                   pocketActiveSource === 'pc_studio'
-                    ? 'bg-cyan-600 text-white shadow-[0_0_15px_rgba(6,182,212,0.9)]'
-                    : 'bg-gray-900 hover:bg-gray-800 text-cyan-300 border border-gray-800'
+                    ? 'bg-yellow-400 text-white shadow-[0_0_15px_rgba(6,182,212,0.9)]'
+                    : 'bg-gray-900 hover:bg-gray-800 text-yellow-400 border border-gray-800'
                 }`}
               >
                 <Tv className="w-4 h-4" />
@@ -979,6 +979,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     </div>
   );
 };
+
 
 
 

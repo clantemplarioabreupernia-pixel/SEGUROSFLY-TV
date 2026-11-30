@@ -38,8 +38,8 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
 
   return (
     <div
-      className={`relative inline-flex items-center ${config.gap} ${config.padding} rounded-xl bg-[#020914]/80 backdrop-blur-md border border-cyan-400/50 shadow-[0_0_20px_rgba(0,210,255,0.3)] select-none transition-all opacity-85 hover:opacity-100 ${
-        interactive ? 'hover:scale-105 hover:border-cyan-300' : ''
+      className={`relative inline-flex items-center ${config.gap} ${config.padding} rounded-xl bg-[#020914]/80 backdrop-blur-md border border-yellow-400/50 shadow-[0_0_20px_rgba(0,210,255,0.3)] select-none transition-all opacity-85 hover:opacity-100 ${
+        interactive ? 'hover:scale-105 hover:border-yellow-400' : ''
       } ${className}`}
     >
       {/* Dynamic light reflection line */}
@@ -52,7 +52,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
 
       {/* Official Faceted Diamond with TV Screen Inside */}
       <div className="relative shrink-0 flex items-center justify-center">
-        <div className="absolute -inset-1 bg-cyan-400/40 rounded-full blur-sm animate-pulse pointer-events-none" />
+        <div className="absolute -inset-1 bg-yellow-400/40 rounded-full blur-sm animate-pulse pointer-events-none" />
         <SEGUROSFLYDiamondEmblem sizePx={config.emblemPx} />
       </div>
 
@@ -61,7 +61,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
         <div className="flex flex-col text-left leading-none">
           <div className="flex items-center gap-1.5">
             <span
-              className={`font-black tracking-tight ${config.textSize} text-transparent bg-clip-text bg-gradient-to-r from-[#00d2ff] via-[#48cae4] to-white drop-shadow-[0_0_10px_rgba(0,210,255,0.8)]`}
+              className={`font-black tracking-tight ${config.textSize} text-transparent bg-clip-text bg-gradient-to-r from-[#FACC15] via-[#48cae4] to-white drop-shadow-[0_0_10px_rgba(0,210,255,0.8)]`}
               style={{ fontFamily: 'system-ui, -apple-system, sans-serif' }}
             >
               SEGUROSFLY TV
@@ -69,9 +69,9 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
             <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping shrink-0" />
           </div>
           <div className="flex items-center gap-1.5 mt-0.5">
-            <span className={`font-mono font-bold tracking-widest text-cyan-300 ${config.subSize}`}>
+            <span className={`font-mono font-bold tracking-widest text-yellow-400 ${config.subSize}`}>
               ASISTENCIA AL VIAJERO +190 PAISES</span>
-            <span className="text-[7px] font-mono bg-cyan-950/80 text-cyan-400 px-1 py-0.2 rounded border border-cyan-700/50">
+            <span className="text-[7px] font-mono bg-cyan-950/80 text-yellow-400 px-1 py-0.2 rounded border border-cyan-700/50">
               HD
             </span>
           </div>
@@ -80,6 +80,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
     </div>
   );
 };
+
 
 
 

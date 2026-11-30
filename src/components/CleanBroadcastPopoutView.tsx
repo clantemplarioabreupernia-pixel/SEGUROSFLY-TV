@@ -273,7 +273,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
       </div>
 
       {/* Floating Auto-Hide Minimalist Toolbar for OBS & Director Controls */}
-      <div className="absolute top-3 right-3 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 bg-[#040814]/90 backdrop-blur-md p-2 rounded-xl border border-cyan-500/40 shadow-[0_0_20px_rgba(0,0,0,0.9)] z-50">
+      <div className="absolute top-3 right-3 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 bg-[#040814]/90 backdrop-blur-md p-2 rounded-xl border border-yellow-400/40 shadow-[0_0_20px_rgba(0,0,0,0.9)] z-50">
         <div className="flex items-center gap-1.5 px-2 text-[10px] text-red-400 font-black">
           <span className="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
           <span>OBS / PGM CLEAN FEED</span>
@@ -298,12 +298,12 @@ export const CleanBroadcastPopoutView: React.FC = () => {
           onClick={() => toggleAcousticAudio()}
           className={`px-2.5 py-1 rounded text-xs font-bold flex items-center gap-1 border transition-all ${
             isAcousticOn
-              ? 'bg-pink-950 text-pink-300 border-pink-500 shadow-[0_0_8px_rgba(236,72,153,0.4)]'
+              ? 'bg-pink-950 text-pink-300 border-amber-400 shadow-[0_0_8px_rgba(236,72,153,0.4)]'
               : 'bg-gray-900 text-gray-400 border-gray-700'
           }`}
           title={isAcousticOn ? 'Apagar sonido del logotipo animado' : 'Activar sonido del logotipo animado'}
         >
-          {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-pink-400" /> : <BellOff className="w-3.5 h-3.5 text-gray-500" />}
+          {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-amber-400" /> : <BellOff className="w-3.5 h-3.5 text-gray-500" />}
           <span>{isAcousticOn ? 'JINGLE ON' : 'JINGLE OFF'}</span>
         </button>
 
@@ -311,7 +311,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
         <button
           onClick={() => setShowBugLogo(!showBugLogo)}
           className={`px-2.5 py-1 rounded text-xs font-bold flex items-center gap-1 border transition-all ${
-            showBugLogo ? 'bg-cyan-950 text-cyan-300 border-cyan-500' : 'bg-gray-900 text-gray-400 border-gray-700'
+            showBugLogo ? 'bg-cyan-950 text-yellow-400 border-yellow-400' : 'bg-gray-900 text-gray-400 border-gray-700'
           }`}
           title="Ocultar o Mostrar Logo de Mosca Superior"
         >
@@ -367,7 +367,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
         {/* Fullscreen Toggle */}
         <button
           onClick={toggleFullscreen}
-          className="bg-[#0b1c36] hover:bg-[#14325e] text-cyan-300 font-bold text-xs p-1.5 rounded border border-cyan-500/40"
+          className="bg-[#0b1c36] hover:bg-[#14325e] text-yellow-400 font-bold text-xs p-1.5 rounded border border-yellow-400/40"
           title="Pantalla Completa F11"
         >
           {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
@@ -376,6 +376,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
     </div>
   );
 };
+
 
 
 

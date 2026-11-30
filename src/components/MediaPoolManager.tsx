@@ -122,7 +122,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
     <div className="w-full bg-[#0a0a0f] border-2 border-[#1c1c2b] rounded-xl p-4 sm:p-5 my-4 shadow-[0_0_30px_rgba(0,0,0,0.8)] font-mono select-none">
       <div className="flex flex-wrap items-center justify-between pb-3 mb-4 border-b border-gray-900 gap-2">
         <div className="flex items-center gap-2">
-          <Film className="w-5 h-5 text-purple-400 animate-pulse" />
+          <Film className="w-5 h-5 text-yellow-500 animate-pulse" />
           <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
             <span>BANCO DE CONTENIDOS Y COMERCIALES (MEDIA POOL & ADS)</span>
           </h2>
@@ -170,7 +170,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                 className={`p-2.5 rounded-lg border text-left flex flex-col justify-between gap-1.5 transition-all ${
                   isSpotActive
                     ? 'bg-red-950/50 border-red-500 shadow-[0_0_15px_rgba(239,68,68,0.5)]'
-                    : 'bg-[#0f0f1c] border-gray-800 hover:border-purple-500'
+                    : 'bg-[#0f0f1c] border-gray-800 hover:border-yellow-500'
                 }`}
               >
                 <div className="flex items-start justify-between gap-1">
@@ -187,7 +187,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   className={`w-full py-1 text-[10px] font-black rounded flex items-center justify-center gap-1 mt-1 transition-all ${
                     isSpotActive
                       ? 'bg-red-600 text-white animate-pulse'
-                      : 'bg-purple-700 hover:bg-purple-600 text-white shadow'
+                      : 'bg-yellow-500 hover:bg-yellow-500 text-white shadow'
                   }`}
                 >
                   <Play className="w-3 h-3 fill-current" />
@@ -203,20 +203,20 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
         {/* LEFT: FILE UPLOADER & LINK FORM */}
         <div className="bg-[#050508] p-4 rounded-xl border border-gray-800 flex flex-col justify-between">
           <div>
-            <h3 className="text-purple-400 font-bold text-xs uppercase mb-3 flex items-center gap-1.5">
-              <Upload className="w-4 h-4 text-purple-400" />
+            <h3 className="text-yellow-500 font-bold text-xs uppercase mb-3 flex items-center gap-1.5">
+              <Upload className="w-4 h-4 text-yellow-500" />
               CARGAR COMERCIAL O SPOT LOCAL
             </h3>
 
             {/* Drag & Drop File Picker */}
-            <div className="border-2 border-dashed border-gray-800 hover:border-purple-500 rounded-lg p-4 text-center cursor-pointer transition-colors bg-[#0a0a12] mb-4 relative">
+            <div className="border-2 border-dashed border-gray-800 hover:border-yellow-500 rounded-lg p-4 text-center cursor-pointer transition-colors bg-[#0a0a12] mb-4 relative">
               <input
                 type="file"
                 accept="video/mp4,video/webm"
                 onChange={handleFileUpload}
                 className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
               />
-              <Upload className="w-8 h-8 text-purple-400 mx-auto mb-2 animate-bounce" />
+              <Upload className="w-8 h-8 text-yellow-500 mx-auto mb-2 animate-bounce" />
               <p className="text-xs text-gray-200 font-bold">
                 Haz clic o arrastra un archivo de video MP4 / WebM
               </p>
@@ -252,7 +252,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   placeholder="EJ: COMERCIAL FERRETERÃA LA UNIÃ“N"
                   value={customTitle}
                   onChange={(e) => setCustomTitle(e.target.value)}
-                  className="w-full bg-[#111118] border border-gray-800 focus:border-purple-500 text-white p-2 rounded outline-none"
+                  className="w-full bg-[#111118] border border-gray-800 focus:border-yellow-500 text-white p-2 rounded outline-none"
                 />
               </div>
 
@@ -263,13 +263,13 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   placeholder="https://servidor.com/video.mp4"
                   value={fileUrl}
                   onChange={(e) => setFileUrl(e.target.value)}
-                  className="w-full bg-[#111118] border border-gray-800 focus:border-purple-500 text-white p-2 rounded outline-none"
+                  className="w-full bg-[#111118] border border-gray-800 focus:border-yellow-500 text-white p-2 rounded outline-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-2 bg-purple-700 hover:bg-purple-600 text-white font-bold rounded flex items-center justify-center gap-1 shadow mt-2"
+                className="w-full py-2 bg-yellow-500 hover:bg-yellow-500 text-white font-bold rounded flex items-center justify-center gap-1 shadow mt-2"
               >
                 <Plus className="w-4 h-4" /> AGREGAR A LA BIBLIOTECA
               </button>
@@ -281,7 +281,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
         <div className="lg:col-span-2 bg-[#050508] p-4 rounded-xl border border-gray-800">
           <h3 className="text-white font-bold text-xs uppercase mb-3 flex items-center justify-between">
             <span>BIBLIOTECA DE CLIPS Y COMERCIALES DISPONIBLES</span>
-            <span className="text-purple-400 text-[10px]">{clips.length} VIDEOS</span>
+            <span className="text-yellow-500 text-[10px]">{clips.length} VIDEOS</span>
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
@@ -292,7 +292,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   key={clip.id}
                   className={`p-3 rounded-lg border flex flex-col justify-between transition-all ${
                     isActive
-                      ? 'bg-purple-950/40 border-purple-500 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
+                      ? 'bg-purple-950/40 border-yellow-500 shadow-[0_0_15px_rgba(168,85,247,0.4)]'
                       : 'bg-[#0a0a12] border-gray-900 hover:border-gray-700'
                   }`}
                 >
@@ -323,7 +323,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                       className={`px-3 py-1.5 text-xs font-bold rounded flex items-center gap-1.5 transition-all ${
                         isActive
                           ? 'bg-red-600 text-white animate-pulse shadow'
-                          : 'bg-purple-600 hover:bg-purple-500 text-white shadow'
+                          : 'bg-yellow-500 hover:bg-yellow-500 text-white shadow'
                       }`}
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
@@ -339,6 +339,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
     </div>
   );
 };
+
 
 
 

@@ -166,19 +166,19 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
       className="fixed inset-0 bg-black/98 z-50 flex flex-col p-2 sm:p-4 font-mono select-none"
     >
       {/* Header bar */}
-      <div className="flex flex-wrap items-center justify-between bg-[#030611] p-2.5 sm:p-3 rounded-xl border border-[#00d2ff]/40 mb-2 shadow-[0_0_25px_rgba(0,210,255,0.2)] gap-2">
+      <div className="flex flex-wrap items-center justify-between bg-[#030611] p-2.5 sm:p-3 rounded-xl border border-[#FACC15]/40 mb-2 shadow-[0_0_25px_rgba(0,210,255,0.2)] gap-2">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-pink-950/60 border border-pink-500/40 text-pink-400">
+          <div className="p-2 rounded-lg bg-pink-950/60 border border-amber-400/40 text-amber-400">
             <Tv className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
-              <h2 className="text-white font-black text-xs sm:text-sm uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-200 to-cyan-300">
+              <h2 className="text-white font-black text-xs sm:text-sm uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-pink-200 to-yellow-400">
                 SEGUROSFLY TV // SALIDA MASTER AL AIRE (1080p 60FPS)
               </h2>
             </div>
-            <p className="text-[10px] text-pink-400 font-bold">
+            <p className="text-[10px] text-amber-400 font-bold">
               DIAMANTE DE SEGUROSFLY VIVO &bull; DISPERSIÃ“N CAUCHY n(Î»)=A+B/Î»Â²
             </p>
           </div>
@@ -188,7 +188,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
           {/* Popout OBS Living Overlay Button */}
           <button
             onClick={openObsLivingOverlay}
-            className="bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white font-black text-xs px-3 py-1.5 rounded-lg border border-cyan-300 flex items-center gap-1.5 shadow-[0_0_15px_rgba(0,255,255,0.5)] transition-all"
+            className="bg-gradient-to-r from-yellow-400 to-blue-600 hover:from-yellow-400 hover:to-blue-500 text-white font-black text-xs px-3 py-1.5 rounded-lg border border-yellow-400 flex items-center gap-1.5 shadow-[0_0_15px_rgba(0,255,255,0.5)] transition-all"
             title="Abrir la Pantalla Viva (Living Screen) para Browser Source"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -198,7 +198,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
           {/* Popout Clean OBS Window Button */}
           <button
             onClick={openCleanPopoutWindow}
-            className="bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-xs px-3 py-1.5 rounded-lg border border-purple-300 flex items-center gap-1.5 shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all"
+            className="bg-gradient-to-r from-yellow-500 to-indigo-600 hover:from-yellow-500 hover:to-indigo-500 text-white font-black text-xs px-3 py-1.5 rounded-lg border border-purple-300 flex items-center gap-1.5 shadow-[0_0_15px_rgba(168,85,247,0.5)] transition-all"
             title="Abrir ventana flotante 100% limpia para capturar directo en OBS sin recortes"
           >
             <ExternalLink className="w-3.5 h-3.5" />
@@ -210,12 +210,12 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
             onClick={() => toggleAcousticAudio()}
             className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1 transition-all ${
               isAcousticOn
-                ? 'bg-pink-950/90 text-pink-300 border-pink-500 shadow-[0_0_8px_rgba(236,72,153,0.4)]'
+                ? 'bg-pink-950/90 text-pink-300 border-amber-400 shadow-[0_0_8px_rgba(236,72,153,0.4)]'
                 : 'bg-gray-900 text-gray-400 border-gray-700'
             }`}
             title={isAcousticOn ? 'Apagar sonido del logotipo animado' : 'Activar sonido del logotipo animado'}
           >
-            {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-pink-400" /> : <BellOff className="w-3.5 h-3.5 text-gray-500" />}
+            {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-amber-400" /> : <BellOff className="w-3.5 h-3.5 text-gray-500" />}
             <span>{isAcousticOn ? 'JINGLE ON' : 'JINGLE OFF'}</span>
           </button>
 
@@ -224,7 +224,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
             onClick={() => setLocalBugLogo(!localBugLogo)}
             className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold flex items-center gap-1 transition-all ${
               localBugLogo
-                ? 'bg-cyan-950/90 text-cyan-300 border-cyan-500'
+                ? 'bg-cyan-950/90 text-yellow-400 border-yellow-400'
                 : 'bg-gray-900 text-gray-400 border-gray-700'
             }`}
             title="Ocultar o mostrar el logo de mosca superior en la salida master"
@@ -251,7 +251,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
           {/* Fullscreen Button */}
           <button
             onClick={toggleFullscreen}
-            className="bg-[#0c2242] hover:bg-[#12315e] text-[#00d2ff] font-bold text-xs px-3 py-1.5 rounded-lg border border-[#00d2ff]/40 flex items-center gap-1.5 transition-all"
+            className="bg-[#0c2242] hover:bg-[#12315e] text-[#FACC15] font-bold text-xs px-3 py-1.5 rounded-lg border border-[#FACC15]/40 flex items-center gap-1.5 transition-all"
             title="Pantalla Completa"
           >
             <Maximize2 className="w-3.5 h-3.5" />
@@ -287,7 +287,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
       </div>
 
       {/* Main 16:9 Canvas Area */}
-      <div className="flex-1 bg-black rounded-xl border border-[#00d2ff]/30 overflow-hidden flex items-center justify-center relative shadow-[0_0_40px_rgba(0,0,0,0.9)]">
+      <div className="flex-1 bg-black rounded-xl border border-[#FACC15]/30 overflow-hidden flex items-center justify-center relative shadow-[0_0_40px_rgba(0,0,0,0.9)]">
         <canvas
           ref={canvasRef}
           width={1920}
@@ -302,7 +302,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
         </div>
 
         {/* OBS Direct Capture Tip Banner */}
-        <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-cyan-500/30 text-cyan-300 text-[10px] font-bold px-3 py-1.5 rounded-lg shadow hidden sm:flex items-center gap-2 pointer-events-none">
+        <div className="absolute bottom-3 right-3 bg-black/80 backdrop-blur-md border border-yellow-400/30 text-yellow-400 text-[10px] font-bold px-3 py-1.5 rounded-lg shadow hidden sm:flex items-center gap-2 pointer-events-none">
           <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
           <span>Captura en OBS con <strong>"Captura de Ventana"</strong> o abre <strong>"VENTANA LIMPIA OBS"</strong> para 1080p exacto sin recortar.</span>
         </div>
@@ -310,6 +310,7 @@ export const ProgramOutputModal: React.FC<ProgramOutputModalProps> = ({
     </div>
   );
 };
+
 
 
 

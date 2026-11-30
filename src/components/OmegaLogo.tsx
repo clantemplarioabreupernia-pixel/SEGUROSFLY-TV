@@ -25,30 +25,31 @@ export const OmegaLogo: React.FC<OmegaLogoProps> = ({
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
       {/* SEGUROSFLY Gem & Eye Logo with Cyan/Sapphire Glow */}
       <div className="relative group shrink-0">
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-[#00f0ff] via-[#0099ff] to-[#00ff88] rounded-full blur-[4px] opacity-80 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
+        <div className="absolute -inset-0.5 bg-gradient-to-r from-[#FACC15] via-[#0099ff] to-[#00ff88] rounded-full blur-[4px] opacity-80 group-hover:opacity-100 transition duration-500 animate-pulse"></div>
         <img
           src={omegaLogoImg}
           alt="SEGUROSFLY TV - La emisora que une a la familia"
-          className={`relative ${selected.img} rounded-full object-cover border border-[#00f0ff] shadow-[0_0_15px_rgba(0,240,255,0.7)]`}
+          className={`relative ${selected.img} rounded-full object-cover border border-[#FACC15] shadow-[0_0_15px_rgba(0,240,255,0.7)]`}
         />
       </div>
 
       {showText && (
         <div className="flex flex-col tracking-wider">
           <div className="flex items-center gap-1.5 leading-tight">
-            <span className={`font-black uppercase text-transparent bg-clip-text bg-gradient-to-r from-white via-[#00f0ff] to-[#00ff88] ${selected.text} drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]`}>
+            <span className={`font-black uppercase text-transparent bg-clip-text bg-gradient-to-r from-white via-[#FACC15] to-[#00ff88] ${selected.text} drop-shadow-[0_0_8px_rgba(0,240,255,0.5)]`}>
               SEGUROSFLY TV
             </span>
           </div>
-          <span className={`font-mono font-bold tracking-widest text-cyan-300 ${selected.sub}`}>
+          <span className={`font-mono font-bold tracking-widest text-yellow-400 ${selected.sub}`}>
             ASISTENCIA AL VIAJERO +190 PAISES</span>
-          <span className="text-[8px] text-cyan-400/80 font-mono tracking-normal">
+          <span className="text-[8px] text-yellow-400/80 font-mono tracking-normal">
             UNA PRODUCCIÃ“N DEL GRUPO FAMILIAR FLY GROUP CORP</span>
         </div>
       )}
     </div>
   );
 };
+
 
 
 

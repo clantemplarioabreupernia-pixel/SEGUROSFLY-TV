@@ -50,8 +50,8 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
       {/* Matrix Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-3 pb-2 border-b border-gray-800/80 gap-2 font-mono">
         <div className="flex items-center gap-2">
-          <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
-          <h3 className="text-cyan-400 font-bold text-xs sm:text-sm uppercase tracking-wider text-left">
+          <Radio className="w-4 h-4 text-yellow-400 animate-pulse" />
+          <h3 className="text-yellow-400 font-bold text-xs sm:text-sm uppercase tracking-wider text-left">
             MATRIZ DE FUENTES DE ENTRADA (MULTIVIEW 4 CANALES)
           </h3>
         </div>
@@ -76,7 +76,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
           title="CAM 1 // ESTUDIO CENTRAL"
           subtitle="CÃ¡mara y MicrÃ³fono del Presentador"
           description="Lente / MicrÃ³fono directo de la PC del operador en vivo."
-          icon={<Camera className="w-3.5 h-3.5 text-cyan-400" />}
+          icon={<Camera className="w-3.5 h-3.5 text-yellow-400" />}
           isPgm={pgmSourceId === 'cam1'}
           isPvw={pvwSourceId === 'cam1'}
           onSelectPvw={() => onSelectPvw('cam1')}
@@ -184,7 +184,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
           title="SEÃ‘AL 4 // COMERCIALES & SPOTS (PAUTA LOCAL)"
           subtitle="Anuncios 15-30s, Promos y Patrocinadores"
           description="Banco de spots comerciales y publicidad con retorno automÃ¡tico."
-          icon={<Film className="w-3.5 h-3.5 text-purple-400" />}
+          icon={<Film className="w-3.5 h-3.5 text-yellow-500" />}
           isPgm={pgmSourceId === 'media'}
           isPvw={pvwSourceId === 'media'}
           onSelectPvw={() => onSelectPvw('media')}
@@ -252,7 +252,7 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
         </div>
 
         {/* Subtitle & Description */}
-        <p className="text-cyan-300 text-[10px] font-bold truncate mb-0.5">{subtitle}</p>
+        <p className="text-yellow-400 text-[10px] font-bold truncate mb-0.5">{subtitle}</p>
         {description && <p className="text-gray-400 text-[9.5px] leading-tight line-clamp-2">{description}</p>}
       </div>
 
@@ -289,6 +289,7 @@ const SourceMonitorCard: React.FC<SourceCardProps> = ({
     </div>
   );
 };
+
 
 
 

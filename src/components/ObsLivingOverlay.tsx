@@ -130,12 +130,12 @@ export const ObsLivingOverlay: React.FC = () => {
         
         {/* Left: Station Identity & Public Source Badge */}
         <div className="flex flex-col gap-1.5">
-          <div className="bg-[#030817]/85 backdrop-blur-md border border-cyan-400/50 px-3.5 py-2 rounded-xl shadow-[0_0_25px_rgba(0,210,255,0.3)] flex items-center gap-3">
-            <img src={SEGUROSFLYLogoUrl} alt="SEGUROSFLY TV Logo" className="w-9 h-9 rounded-lg border border-cyan-400/60 object-cover shadow-[0_0_10px_rgba(0,210,255,0.5)]" />
+          <div className="bg-[#030817]/85 backdrop-blur-md border border-yellow-400/50 px-3.5 py-2 rounded-xl shadow-[0_0_25px_rgba(0,210,255,0.3)] flex items-center gap-3">
+            <img src={SEGUROSFLYLogoUrl} alt="SEGUROSFLY TV Logo" className="w-9 h-9 rounded-lg border border-yellow-400/60 object-cover shadow-[0_0_10px_rgba(0,210,255,0.5)]" />
             <div>
               <div className="text-xs font-black text-white tracking-widest flex items-center gap-2">
                 <span>SEGUROSFLY TV 2.5</span>
-                <span className="text-[10px] px-1.5 py-0.2 bg-cyan-950 text-cyan-300 border border-cyan-700 rounded">CIENCIA 24/7</span>
+                <span className="text-[10px] px-1.5 py-0.2 bg-cyan-950 text-yellow-400 border border-cyan-700 rounded">CIENCIA 24/7</span>
               </div>
               <div className="text-[10px] text-cyan-200 font-bold">
                 NODO OMEGA // {currentChannel.name.substring(0, 42)}
@@ -144,17 +144,17 @@ export const ObsLivingOverlay: React.FC = () => {
           </div>
 
           {/* Legal Attribution Pill */}
-          <div className="bg-purple-950/75 backdrop-blur-sm border border-purple-500/40 px-3 py-1 rounded-lg text-[9px] text-purple-200 flex items-center gap-1.5">
-            <ShieldCheck className="w-3 h-3 text-purple-400 shrink-0" />
+          <div className="bg-purple-950/75 backdrop-blur-sm border border-yellow-500/40 px-3 py-1 rounded-lg text-[9px] text-purple-200 flex items-center gap-1.5">
+            <ShieldCheck className="w-3 h-3 text-yellow-500 shrink-0" />
             <span>CURADURÃA PERIODÃSTICA: JAVIER ABREU & CRISTABEL PERNIA // KNIGHT CENTER & GOOGLE CLOUD</span>
           </div>
         </div>
 
         {/* Right: Live Orbital Telemetry HUD */}
-        <div className="bg-[#030817]/85 backdrop-blur-md border border-cyan-500/40 p-2.5 rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.2)] text-[10px] flex items-center gap-4">
+        <div className="bg-[#030817]/85 backdrop-blur-md border border-yellow-400/40 p-2.5 rounded-xl shadow-[0_0_20px_rgba(0,255,255,0.2)] text-[10px] flex items-center gap-4">
           <div className="flex flex-col">
             <span className="text-gray-400 text-[8px] uppercase">ALTITUD ORBITAL</span>
-            <span className="text-cyan-300 font-bold">{telemetryValues.altitude} KM</span>
+            <span className="text-yellow-400 font-bold">{telemetryValues.altitude} KM</span>
           </div>
           <div className="flex flex-col border-l border-gray-800 pl-3">
             <span className="text-gray-400 text-[8px] uppercase">VELOCIDAD</span>
@@ -176,10 +176,10 @@ export const ObsLivingOverlay: React.FC = () => {
 
       {/* LAYER 3: LIVING_FRAME_ORGANISM (Glassmorphism & Neon Vectors) */}
       <div className="absolute inset-0 z-10 pointer-events-none p-6">
-        <div className="w-full h-full border-2 border-cyan-400/30 rounded-3xl backdrop-blur-[1px] relative shadow-[0_0_40px_rgba(0,255,255,0.15),inset_0_0_30px_rgba(138,43,226,0.15)]">
+        <div className="w-full h-full border-2 border-yellow-400/30 rounded-3xl backdrop-blur-[1px] relative shadow-[0_0_40px_rgba(0,255,255,0.15),inset_0_0_30px_rgba(138,43,226,0.15)]">
           
           {/* Top Neon Laser Beam */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/5 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_20px_#00ffff]" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2/5 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent shadow-[0_0_20px_#00ffff]" />
 
           {/* Left Reactive Vector Arm (Chat Wave) */}
           <motion.div 
@@ -247,9 +247,9 @@ export const ObsLivingOverlay: React.FC = () => {
         </AnimatePresence>
 
         {/* Ectoplasma Glass Legal & Scientific Lower Third */}
-        <div className="w-full bg-[#030716]/90 backdrop-blur-lg border border-cyan-500/40 rounded-2xl overflow-hidden shadow-[0_0_35px_rgba(0,210,255,0.25)] flex relative">
+        <div className="w-full bg-[#030716]/90 backdrop-blur-lg border border-yellow-400/40 rounded-2xl overflow-hidden shadow-[0_0_35px_rgba(0,210,255,0.25)] flex relative">
           {/* Station Badge Header */}
-          <div className="bg-gradient-to-r from-cyan-600 via-blue-600 to-purple-600 px-6 py-3.5 flex items-center font-black text-lg tracking-wider uppercase shrink-0 shadow-[4px_0_15px_rgba(0,0,0,0.6)] z-10 gap-2">
+          <div className="bg-gradient-to-r from-yellow-400 via-blue-600 to-yellow-500 px-6 py-3.5 flex items-center font-black text-lg tracking-wider uppercase shrink-0 shadow-[4px_0_15px_rgba(0,0,0,0.6)] z-10 gap-2">
             <Radio className="w-5 h-5 text-white animate-pulse" />
             <span>SEGUROSFLY CIENCIA</span>
           </div>
@@ -268,10 +268,10 @@ export const ObsLivingOverlay: React.FC = () => {
 
       {/* DIRECTORS & OPERATORS TEST PANEL (Auto-hides in OBS unless mouse hovers) */}
       <div className="absolute top-4 right-4 z-50 flex flex-col gap-2 opacity-5 hover:opacity-100 transition-opacity duration-300 pointer-events-auto">
-        <div className="bg-black/90 backdrop-blur-md border border-cyan-500/60 p-4 rounded-2xl shadow-2xl flex flex-col gap-2.5 w-64 text-xs font-mono">
-          <div className="text-cyan-300 uppercase tracking-widest font-black border-b border-cyan-500/40 pb-1.5 flex items-center justify-between">
+        <div className="bg-black/90 backdrop-blur-md border border-yellow-400/60 p-4 rounded-2xl shadow-2xl flex flex-col gap-2.5 w-64 text-xs font-mono">
+          <div className="text-yellow-400 uppercase tracking-widest font-black border-b border-yellow-400/40 pb-1.5 flex items-center justify-between">
             <span>OBS LIVING CONTROL</span>
-            <span className="text-[9px] px-1.5 py-0.2 bg-cyan-950 text-cyan-400 rounded">1080P</span>
+            <span className="text-[9px] px-1.5 py-0.2 bg-cyan-950 text-yellow-400 rounded">1080P</span>
           </div>
 
           {/* Source Feed Selector */}
@@ -280,7 +280,7 @@ export const ObsLivingOverlay: React.FC = () => {
             <select 
               value={activeChannelIndex}
               onChange={(e) => setActiveChannelIndex(Number(e.target.value))}
-              className="bg-[#111626] border border-cyan-500/40 text-cyan-200 p-1.5 rounded text-[11px] outline-none"
+              className="bg-[#111626] border border-yellow-400/40 text-cyan-200 p-1.5 rounded text-[11px] outline-none"
             >
               {CURATED_CHANNELS.map((ch, idx) => (
                 <option key={ch.id} value={idx}>
@@ -291,7 +291,7 @@ export const ObsLivingOverlay: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-1.5 mt-1">
-            <button onClick={triggerWave} className="bg-cyan-500/20 hover:bg-cyan-500/40 border border-cyan-500/50 p-1.5 rounded flex items-center justify-center gap-1 text-[11px] text-cyan-200">
+            <button onClick={triggerWave} className="bg-yellow-400/20 hover:bg-yellow-400/40 border border-yellow-400/50 p-1.5 rounded flex items-center justify-center gap-1 text-[11px] text-cyan-200">
               <MessageSquare size={14} /> Saludo Chat
             </button>
             <button onClick={triggerPoint} className="bg-violet-500/20 hover:bg-violet-500/40 border border-violet-500/50 p-1.5 rounded flex items-center justify-center gap-1 text-[11px] text-violet-200">
@@ -311,6 +311,7 @@ export const ObsLivingOverlay: React.FC = () => {
 };
 
 export default ObsLivingOverlay;
+
 
 
 

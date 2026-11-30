@@ -123,7 +123,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 }}
                 className={`px-2.5 py-1.5 rounded text-xs font-bold transition-all flex items-center gap-1 ${
                   pgmSourceId === 'media'
-                    ? 'bg-purple-600 text-white'
+                    ? 'bg-yellow-500 text-white'
                     : 'bg-gray-800 hover:bg-gray-700 text-gray-200'
                 }`}
                 title="Conmutar a la programaciÃ³n/videos sin cortar el telÃ©fono"
@@ -151,7 +151,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
               className={`px-3 py-1.5 rounded-lg text-xs font-black border transition-all flex items-center gap-1.5 ${
                 playoutMode === 'autopilot'
                   ? 'bg-blue-600 text-white border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)] animate-pulse'
-                  : 'bg-[#12121e] text-cyan-400 border-cyan-800/60 hover:bg-cyan-900 hover:text-white'
+                  : 'bg-[#12121e] text-yellow-400 border-cyan-800/60 hover:bg-cyan-900 hover:text-white'
               }`}
               title="Alternar entre Piloto AutomÃ¡tico y Control Manual"
             >
@@ -163,7 +163,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
           {/* Commercial Break Quick Button */}
           <button
             onClick={onTriggerCommercialBreak}
-            className="bg-purple-600 hover:bg-purple-500 text-white font-black text-xs px-3 py-1.5 rounded-lg shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-purple-400 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
+            className="bg-yellow-500 hover:bg-yellow-500 text-white font-black text-xs px-3 py-1.5 rounded-lg shadow-[0_0_15px_rgba(168,85,247,0.5)] border border-yellow-500 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
             title="Lanzar tanda publicitaria con tecla [C]"
           >
             <Film className="w-4 h-4" />
@@ -331,7 +331,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
 
         {/* T-BAR LEVER & TRANSITION ENGINE */}
         <div className="bg-[#050508] p-4 rounded-xl border border-gray-800 flex flex-col items-center justify-between h-full shadow-inner">
-          <span className="text-cyan-400 font-bold text-xs uppercase tracking-wider mb-2 text-center">
+          <span className="text-yellow-400 font-bold text-xs uppercase tracking-wider mb-2 text-center">
             PALANCA T-BAR // TRANSICIÃ“N
           </span>
 
@@ -387,6 +387,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
     </div>
   );
 };
+
 
 
 

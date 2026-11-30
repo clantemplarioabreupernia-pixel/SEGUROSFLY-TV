@@ -55,11 +55,11 @@ interface UnifiedBroadcastScheduleManagerProps {
 const CATEGORY_OPTIONS: Array<{ value: StoredLocalVideo['category']; label: string; icon: string; badgeColor: string }> = [
   { value: 'NOTICIAS', label: 'Noticias / Informativo', icon: 'ðŸ“°', badgeColor: 'bg-blue-900/60 text-blue-300 border-blue-500/40' },
   { value: 'CINE_CLASICO', label: 'PelÃ­cula / Cine ClÃ¡sico', icon: 'ðŸŽ¬', badgeColor: 'bg-amber-900/60 text-amber-300 border-amber-500/40' },
-  { value: 'NOVELA', label: 'Telenovela / Serie', icon: 'ðŸ“º', badgeColor: 'bg-pink-900/60 text-pink-300 border-pink-500/40' },
+  { value: 'NOVELA', label: 'Telenovela / Serie', icon: 'ðŸ“º', badgeColor: 'bg-pink-900/60 text-pink-300 border-amber-400/40' },
   { value: 'REALITY_SHOW', label: 'Reality / Shopping en Vivo', icon: 'ðŸ›ï¸', badgeColor: 'bg-emerald-900/60 text-emerald-300 border-emerald-500/40' },
-  { value: 'DOCUMENTAL', label: 'Documental / Reportaje', icon: 'ðŸŒ', badgeColor: 'bg-cyan-900/60 text-cyan-300 border-cyan-500/40' },
+  { value: 'DOCUMENTAL', label: 'Documental / Reportaje', icon: 'ðŸŒ', badgeColor: 'bg-cyan-900/60 text-yellow-400 border-yellow-400/40' },
   { value: 'DEPORTES', label: 'Deportes / Torneo', icon: 'âš½', badgeColor: 'bg-green-900/60 text-green-300 border-green-500/40' },
-  { value: 'MUSICAL', label: 'Musical / Concierto', icon: 'ðŸŽµ', badgeColor: 'bg-purple-900/60 text-purple-300 border-purple-500/40' },
+  { value: 'MUSICAL', label: 'Musical / Concierto', icon: 'ðŸŽµ', badgeColor: 'bg-purple-900/60 text-purple-300 border-yellow-500/40' },
   { value: 'PUBLICIDAD', label: 'Publicidad / Spot', icon: 'ðŸ“¢', badgeColor: 'bg-yellow-900/60 text-yellow-300 border-yellow-500/40' },
   { value: 'CULTURA', label: 'Cultura / Institucional', icon: 'ðŸ›ï¸', badgeColor: 'bg-indigo-900/60 text-indigo-300 border-indigo-500/40' },
   { value: 'ESPECIAL', label: 'Especial / Cobertura', icon: 'â­', badgeColor: 'bg-rose-900/60 text-rose-300 border-rose-500/40' },
@@ -441,11 +441,11 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
   }, [allVideos, totalDaysCount]);
 
   return (
-    <div className="bg-[#050914] border-2 border-cyan-500/50 rounded-2xl p-4 sm:p-5 text-left shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-4">
+    <div className="bg-[#050914] border-2 border-yellow-400/50 rounded-2xl p-4 sm:p-5 text-left shadow-[0_0_50px_rgba(6,182,212,0.18)] space-y-4">
       {/* 1. MASTER HEADER: ON-AIR STATUS, CLOCK, AUTOMATION MODE */}
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#142042]">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.5)]">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-yellow-400 via-blue-600 to-indigo-700 flex items-center justify-center shadow-[0_0_20px_rgba(6,182,212,0.5)]">
             <Tv className="w-6 h-6 text-black" />
           </div>
           <div>
@@ -467,12 +467,12 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
         {/* Real-time Clock & Playout Automation Mode */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Studio Clock */}
-          <div className="bg-[#091024] border border-cyan-500/40 px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-inner">
-            <Clock className="w-4 h-4 text-cyan-400" />
+          <div className="bg-[#091024] border border-yellow-400/40 px-3 py-1.5 rounded-xl flex items-center gap-2 shadow-inner">
+            <Clock className="w-4 h-4 text-yellow-400" />
             <div className="font-mono text-xs">
               <span className="text-gray-400">HORA UTC-5: </span>
-              <span className="text-cyan-300 font-black text-sm">{clockTimeStr}</span>
-              <span className="text-cyan-500 text-[10px]">:{clockSecondsStr}</span>
+              <span className="text-yellow-400 font-black text-sm">{clockTimeStr}</span>
+              <span className="text-yellow-400 text-[10px]">:{clockSecondsStr}</span>
             </div>
           </div>
 
@@ -519,7 +519,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
               onClick={() => setSelectedDayOffset(tab.offset)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all shrink-0 flex flex-col items-center min-w-[90px] border ${
                 isSelected
-                  ? 'bg-gradient-to-b from-cyan-500 to-blue-600 text-black border-cyan-300 shadow-[0_0_20px_rgba(6,182,212,0.4)] font-black'
+                  ? 'bg-gradient-to-b from-yellow-400 to-blue-600 text-black border-yellow-400 shadow-[0_0_20px_rgba(6,182,212,0.4)] font-black'
                   : 'bg-[#091024] text-gray-400 border-[#142042] hover:bg-[#0f1b3d] hover:text-white'
               }`}
             >
@@ -529,7 +529,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
               </span>
               <span
                 className={`text-[9px] px-1.5 py-0.2 rounded-full mt-0.5 font-mono ${
-                  isSelected ? 'bg-black/30 text-black' : tab.count > 0 ? 'bg-cyan-950 text-cyan-400' : 'text-gray-600'
+                  isSelected ? 'bg-black/30 text-black' : tab.count > 0 ? 'bg-cyan-950 text-yellow-400' : 'text-gray-600'
                 }`}
               >
                 {tab.count} vids
@@ -542,7 +542,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
         <button
           type="button"
           onClick={handleAddNewDay}
-          className="px-3 py-2 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 bg-[#0e1938] hover:bg-cyan-950 text-cyan-300 border border-cyan-500/40 hover:border-cyan-400 transition-all"
+          className="px-3 py-2 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 bg-[#0e1938] hover:bg-cyan-950 text-yellow-400 border border-yellow-400/40 hover:border-yellow-400 transition-all"
           title="Crear un nuevo dÃ­a en la programaciÃ³n (DÃ­a 2, DÃ­a 3, DÃ­a 4...)"
         >
           <Plus className="w-4 h-4" />
@@ -572,7 +572,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
             type="button"
             onClick={() => singleFileInputRef.current?.click()}
             disabled={isUploading}
-            className="bg-gradient-to-r from-blue-600 via-cyan-500 to-teal-400 hover:from-blue-500 hover:to-teal-300 text-black font-black px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_25px_rgba(6,182,212,0.45)] transition-all cursor-pointer"
+            className="bg-gradient-to-r from-blue-600 via-yellow-400 to-teal-400 hover:from-blue-500 hover:to-teal-300 text-black font-black px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_25px_rgba(6,182,212,0.45)] transition-all cursor-pointer"
           >
             <Upload className="w-4 h-4 text-black" />
             <span>+ SUBIR VIDEO AL DÃA {selectedDayOffset + 1} (MP4)</span>
@@ -582,7 +582,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
             <button
               type="button"
               onClick={handleCopyDayToNext}
-              className="bg-[#121d3f] hover:bg-[#1a2959] text-cyan-300 border border-cyan-500/40 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow"
+              className="bg-[#121d3f] hover:bg-[#1a2959] text-yellow-400 border border-yellow-400/40 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow"
               title="Copiar los videos de este dÃ­a al dÃ­a siguiente"
             >
               <Copy className="w-3.5 h-3.5" />
@@ -614,12 +614,12 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                 setCascadeStartTime(e.target.value);
                 handleCascadeDayTimes(e.target.value);
               }}
-              className="bg-[#111a36] border border-cyan-500/60 text-cyan-200 font-bold px-2.5 py-1.5 rounded-lg focus:outline-none"
+              className="bg-[#111a36] border border-yellow-400/60 text-cyan-200 font-bold px-2.5 py-1.5 rounded-lg focus:outline-none"
             />
             <button
               type="button"
               onClick={() => handleCascadeDayTimes()}
-              className="bg-cyan-950 border border-cyan-500/50 text-cyan-300 px-3 py-1.5 rounded-lg hover:bg-cyan-900 flex items-center gap-1 font-bold shadow"
+              className="bg-cyan-950 border border-yellow-400/50 text-yellow-400 px-3 py-1.5 rounded-lg hover:bg-cyan-900 flex items-center gap-1 font-bold shadow"
               title="Calcular horarios consecutivos segÃºn la duraciÃ³n real de cada video"
             >
               <RefreshCw className="w-3.5 h-3.5" />
@@ -631,25 +631,25 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
 
       {/* 4. STATUS NOTIFICATION BANNER */}
       {statusMessage && (
-        <div className="bg-cyan-950/90 border border-cyan-500 text-cyan-200 px-4 py-2.5 rounded-xl text-xs font-mono flex items-center gap-2 animate-fade-in shadow-lg">
-          <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+        <div className="bg-cyan-950/90 border border-yellow-400 text-cyan-200 px-4 py-2.5 rounded-xl text-xs font-mono flex items-center gap-2 animate-fade-in shadow-lg">
+          <CheckCircle2 className="w-4 h-4 text-yellow-400 shrink-0" />
           <span>{statusMessage}</span>
         </div>
       )}
 
       {/* 5. MAIN INTEGRATED TABLE */}
       {isLoading ? (
-        <div className="p-10 text-center text-cyan-400 text-xs font-mono animate-pulse">
+        <div className="p-10 text-center text-yellow-400 text-xs font-mono animate-pulse">
           Cargando videoteca y programaciÃ³n...
         </div>
       ) : currentDayVideos.length === 0 ? (
         /* Empty State */
         <div
           onClick={() => singleFileInputRef.current?.click()}
-          className="border-2 border-dashed border-cyan-500/30 hover:border-cyan-400 bg-[#070c1e]/70 hover:bg-[#070c1e] rounded-2xl p-12 text-center cursor-pointer transition-all flex flex-col items-center justify-center space-y-3"
+          className="border-2 border-dashed border-yellow-400/30 hover:border-yellow-400 bg-[#070c1e]/70 hover:bg-[#070c1e] rounded-2xl p-12 text-center cursor-pointer transition-all flex flex-col items-center justify-center space-y-3"
         >
-          <div className="w-14 h-14 rounded-full bg-cyan-950/80 border border-cyan-500/50 flex items-center justify-center shadow-[0_0_25px_rgba(6,182,212,0.3)]">
-            <Film className="w-7 h-7 text-cyan-400 animate-pulse" />
+          <div className="w-14 h-14 rounded-full bg-cyan-950/80 border border-yellow-400/50 flex items-center justify-center shadow-[0_0_25px_rgba(6,182,212,0.3)]">
+            <Film className="w-7 h-7 text-yellow-400 animate-pulse" />
           </div>
           <h3 className="text-base font-black text-white uppercase tracking-wider">
             NO HAY VIDEOS PROGRAMADOS PARA {selectedDayOffset === 0 ? 'HOY (DÃA 1)' : `EL DÃA ${selectedDayOffset + 1}`}
@@ -657,7 +657,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
           <p className="text-xs text-gray-400 max-w-md">
             Haz clic aquÃ­ para subir tu video MP4 a este dÃ­a. Se guardarÃ¡ permanentemente en tu videoteca local y podrÃ¡s asignarle hora y gÃ©nero.
           </p>
-          <span className="bg-gradient-to-r from-blue-600 to-cyan-500 text-black font-black text-xs px-5 py-2.5 rounded-xl shadow-lg">
+          <span className="bg-gradient-to-r from-blue-600 to-yellow-400 text-black font-black text-xs px-5 py-2.5 rounded-xl shadow-lg">
             + SUBIR VIDEO AL DÃA {selectedDayOffset + 1} (.MP4)
           </span>
         </div>
@@ -725,7 +725,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                           type="time"
                           value={video.time}
                           onChange={(e) => handleUpdateField(video.id, { time: e.target.value })}
-                          className="bg-[#101833] border border-cyan-500/50 text-cyan-300 font-mono font-bold px-2.5 py-1.5 rounded-lg text-xs focus:outline-none focus:border-cyan-400"
+                          className="bg-[#101833] border border-yellow-400/50 text-yellow-400 font-mono font-bold px-2.5 py-1.5 rounded-lg text-xs focus:outline-none focus:border-yellow-400"
                         />
                       </td>
 
@@ -735,7 +735,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                           type="text"
                           value={video.title}
                           onChange={(e) => handleUpdateField(video.id, { title: e.target.value })}
-                          className="w-full bg-[#101833] border border-[#1b2850] text-white font-bold px-2.5 py-1.5 rounded-lg text-xs focus:outline-none focus:border-cyan-500"
+                          className="w-full bg-[#101833] border border-[#1b2850] text-white font-bold px-2.5 py-1.5 rounded-lg text-xs focus:outline-none focus:border-yellow-400"
                         />
                         <span className="text-[10px] text-gray-500 block truncate mt-0.5 font-mono">
                           ðŸ“ {video.fileName}
@@ -771,7 +771,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                           value={video.sponsor}
                           onChange={(e) => handleUpdateField(video.id, { sponsor: e.target.value })}
                           placeholder="Auspiciante..."
-                          className="w-full bg-[#101833] border border-[#1b2850] text-gray-300 px-2.5 py-1.5 rounded-lg text-xs focus:outline-none focus:border-cyan-500"
+                          className="w-full bg-[#101833] border border-[#1b2850] text-gray-300 px-2.5 py-1.5 rounded-lg text-xs focus:outline-none focus:border-yellow-400"
                         />
                       </td>
 
@@ -808,7 +808,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                                 setPreviewTitle(video.title);
                               }
                             }}
-                            className="p-1.5 bg-[#121c3b] hover:bg-cyan-600 text-cyan-300 hover:text-white rounded-lg transition-all"
+                            className="p-1.5 bg-[#121c3b] hover:bg-yellow-400 text-yellow-400 hover:text-white rounded-lg transition-all"
                             title="Previsualizar video"
                           >
                             <Play className="w-3.5 h-3.5 fill-current" />
@@ -837,7 +837,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
       {/* 6. PREVIEW VIDEO MODAL */}
       {previewUrl && (
         <div className="fixed inset-0 z-60 bg-black/90 flex items-center justify-center p-4">
-          <div className="bg-[#080d21] border border-cyan-500/50 rounded-2xl max-w-2xl w-full p-4 space-y-3">
+          <div className="bg-[#080d21] border border-yellow-400/50 rounded-2xl max-w-2xl w-full p-4 space-y-3">
             <div className="flex items-center justify-between text-white border-b border-gray-800 pb-2">
               <span className="font-bold text-sm truncate">ðŸŽ¬ PREVISUALIZACIÃ“N: {previewTitle}</span>
               <button
@@ -860,6 +860,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
     </div>
   );
 };
+
 
 
 

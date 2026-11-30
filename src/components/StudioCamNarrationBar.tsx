@@ -384,7 +384,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
         <div className="flex items-center gap-2 text-xs">
           <button
             onClick={() => setIsDiagnosticModalOpen(!isDiagnosticModalOpen)}
-            className="flex items-center gap-1 bg-[#151525] hover:bg-[#202035] text-cyan-400 border border-cyan-700/50 px-2.5 py-1 rounded font-bold transition-all text-xs"
+            className="flex items-center gap-1 bg-[#151525] hover:bg-[#202035] text-yellow-400 border border-cyan-700/50 px-2.5 py-1 rounded font-bold transition-all text-xs"
           >
             <Wrench className="w-3.5 h-3.5" />
             <span>{isDiagnosticModalOpen ? 'OCULTAR PRUEBAS' : 'ðŸ› ï¸ PROBADOR DE HARDWARE'}</span>
@@ -409,7 +409,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
         {/* 1. Hardware Connection & Live Signal Meter */}
         <div className="bg-[#050508] p-3.5 rounded-lg border border-gray-800 flex flex-col gap-2.5">
           <div className="text-gray-300 font-bold text-xs uppercase flex items-center justify-between">
-            <span className="flex items-center gap-1.5 text-cyan-400">
+            <span className="flex items-center gap-1.5 text-yellow-400">
               <Mic className="w-4 h-4" />
               1. CONEXIÃ“N DEL MICRÃ“FONO
             </span>
@@ -435,7 +435,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
                 <span>SELECCIONAR DISPOSITIVO DE ENTRADA:</span>
                 <button
                   onClick={scanAudioDevices}
-                  className="text-cyan-400 hover:underline flex items-center gap-1"
+                  className="text-yellow-400 hover:underline flex items-center gap-1"
                   title="Volver a buscar micrÃ³fonos conectados"
                 >
                   <RefreshCw className="w-2.5 h-2.5" /> RE-ESCANEAR
@@ -450,7 +450,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
                     setTimeout(() => handleConnectHardware(isWebcamActive), 50);
                   }
                 }}
-                className="w-full bg-[#101018] text-white text-xs border border-gray-700 rounded px-2 py-1.5 font-mono focus:border-cyan-400 focus:outline-none"
+                className="w-full bg-[#101018] text-white text-xs border border-gray-700 rounded px-2 py-1.5 font-mono focus:border-yellow-400 focus:outline-none"
               >
                 {availableMics.map((mic, idx) => (
                   <option key={mic.deviceId || idx} value={mic.deviceId}>
@@ -468,11 +468,11 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
               className={`py-2 px-2 rounded-lg font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow ${
                 isMicActive && !isWebcamActive
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.5)]'
-                  : 'bg-[#181828] hover:bg-[#252540] text-cyan-300 hover:text-white border border-cyan-700/60'
+                  : 'bg-[#181828] hover:bg-[#252540] text-yellow-400 hover:text-white border border-cyan-700/60'
               }`}
               title="Activar Ãºnicamente el micrÃ³fono para narrar sin abrir la cÃ¡mara web"
             >
-              <Mic className="w-3.5 h-3.5 text-cyan-400" />
+              <Mic className="w-3.5 h-3.5 text-yellow-400" />
               <span>ðŸŽ™ï¸ SOLO MIC</span>
             </button>
 
@@ -481,11 +481,11 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
               className={`py-2 px-2 rounded-lg font-black text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all shadow ${
                 isWebcamActive
                   ? 'bg-blue-600 hover:bg-blue-500 text-white border border-blue-300 shadow-[0_0_15px_rgba(0,85,255,0.5)]'
-                  : 'bg-[#181828] hover:bg-[#252540] text-cyan-300 hover:text-white border border-cyan-700/60'
+                  : 'bg-[#181828] hover:bg-[#252540] text-yellow-400 hover:text-white border border-cyan-700/60'
               }`}
               title="Activar cÃ¡mara web y micrÃ³fono juntos para salir en vivo en video"
             >
-              <Video className="w-3.5 h-3.5 text-cyan-400" />
+              <Video className="w-3.5 h-3.5 text-yellow-400" />
               <span>ðŸ“¹ CÃMARA + MIC</span>
             </button>
           </div>
@@ -562,7 +562,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
         {/* 2. Breaking News Narration Presets */}
         <div className="bg-[#050508] p-3.5 rounded-lg border border-gray-800 flex flex-col gap-2.5 lg:col-span-2">
           <div className="text-gray-300 font-bold text-xs uppercase flex items-center justify-between">
-            <span className="flex items-center gap-1 text-cyan-400">
+            <span className="flex items-center gap-1 text-yellow-400">
               <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
               2. MODOS DE NARRACIÃ“N EN VIVO (CONMUTACIÃ“N DIRECTA)
             </span>
@@ -580,7 +580,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-black uppercase text-cyan-300 flex items-center gap-1">
+                <span className="text-[11px] font-black uppercase text-yellow-400 flex items-center gap-1">
                   <Split className="w-3.5 h-3.5" />
                   PANTALLA DIVIDIDA
                 </span>
@@ -687,7 +687,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
       {isDiagnosticModalOpen && (
         <div className="mt-4 p-3 bg-[#070710] border border-cyan-900/50 rounded-lg text-xs flex flex-col gap-3 animate-fadeIn">
           <div className="flex items-center justify-between pb-2 border-b border-gray-800">
-            <span className="text-cyan-400 font-bold flex items-center gap-1.5">
+            <span className="text-yellow-400 font-bold flex items-center gap-1.5">
               <Wrench className="w-4 h-4" />
               REPORTE DE DIAGNÃ“STICO DEL MICRÃ“FONO & ENTRADAS DE AUDIO
             </span>
@@ -729,6 +729,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
     </div>
   );
 };
+
 
 
 

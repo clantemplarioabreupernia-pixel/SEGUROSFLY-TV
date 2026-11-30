@@ -1561,7 +1561,7 @@ export default function App() {
         )}
 
         {/* CRISTABEL AUDIO ORB (6D PHYSICAL GLASSMORPHISM & REAL-TIME CAUCHY PARTICLES) */}
-        <div className="w-full rounded-2xl bg-[#0A2540] border border-amber-400/50 p-4 flex flex-wrap items-center justify-between gap-4 shadow-lg"><div className="flex items-center gap-3"><span className="px-2.5 py-1 rounded bg-amber-400 text-[#0A2540] font-black text-xs">SEGUROSFLY LIVE</span><div><h2 className="text-sm font-black text-white uppercase">MÁS QUE UN SEGURO DE VIAJE • COBERTURA +190 PAÍSES</h2><p className="text-xs text-sky-300 font-mono">ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA</p></div></div><a href="https://segurosfly.com" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0A2540] font-black text-xs uppercase tracking-wider">COTIZADOR SEGUROSFLY.COM</a></div>
+        <div className="w-full rounded-2xl bg-[#0A2540] border border-amber-400/50 p-4 flex flex-wrap items-center justify-between gap-4 shadow-lg"><div className="flex items-center gap-3"><span className="px-2.5 py-1 rounded bg-amber-400 text-[#0A2540] font-black text-xs">SEGUROSFLY LIVE</span><div><h2 className="text-sm font-black text-white uppercase">MÁS QUE UN SEGURO DE VIAJE • COBERTURA +190 PAÍSES</h2><p className="text-xs text-yellow-400 font-mono">ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA</p></div></div><a href="https://segurosfly.com" target="_blank" rel="noreferrer" className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0A2540] font-black text-xs uppercase tracking-wider">COTIZADOR SEGUROSFLY.COM</a></div>
 
         {/* 50% / 50% SPLIT LAYOUT: LEFT SIDE (ALL INSTRUCTIONS, CONTROLS & MODULES) + RIGHT SIDE (PERSISTENT STICKY COMPACT DOCK) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start my-2">
@@ -1828,12 +1828,12 @@ export default function App() {
         {/* STATIC BROADCAST METADATA FOOTER */}
         <footer className="mt-8 mb-4 pt-4 border-t border-slate-800 text-slate-400 font-mono text-[11px] flex flex-col sm:flex-row items-center justify-between gap-3 px-3">
           <div className="flex items-center gap-2 text-left">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+            <span className="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
             <span>
               <strong className="text-white font-bold">SEGUROSFLY TV</strong> â€” ASISTENCIA AL VIAJERO +190 PAISES</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
-            <span>CURADURÃA PERIODÃSTICA: <strong className="text-cyan-300">JAVIER ALBERTO ABREU & CRISTABEL PERNIA</strong></span>
+            <span>CURADURÃA PERIODÃSTICA: <strong className="text-yellow-400">JAVIER ALBERTO ABREU & CRISTABEL PERNIA</strong></span>
             <span>|</span>
             <span>PRODUCCIÃ“N: <strong className="text-purple-300">GRUPO FAMILIAR FLY GROUP CORP</strong></span>
             <span>|</span>
@@ -1884,6 +1884,7 @@ export default function App() {
     </div>
   );
 }
+
 
 
 

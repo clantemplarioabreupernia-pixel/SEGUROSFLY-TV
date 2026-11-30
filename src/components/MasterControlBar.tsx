@@ -64,12 +64,12 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
       <div className="flex flex-col xl:flex-row items-center justify-between gap-4">
         {/* Header Label */}
         <div className="flex items-center gap-3 self-start xl:self-center font-mono">
-          <div className="p-2 rounded-lg bg-pink-950/40 border border-pink-500/30 text-pink-400">
+          <div className="p-2 rounded-lg bg-pink-950/40 border border-amber-400/30 text-amber-400">
             <Sliders className="w-4 h-4" />
           </div>
           <div className="text-left">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] text-pink-400 font-extrabold tracking-widest uppercase">
+              <span className="text-[10px] text-amber-400 font-extrabold tracking-widest uppercase">
                 CONSOLA DE CONTROL OPERATIVO
               </span>
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -126,11 +126,11 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
               className={`px-2.5 py-1.5 rounded border font-bold flex items-center gap-1.5 transition-all text-xs ${
                 isPhoneConnected
                   ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]'
-                  : 'bg-[#18112b] hover:bg-[#251a42] text-pink-200 border-pink-500/50 hover:border-pink-400'
+                  : 'bg-[#18112b] hover:bg-[#251a42] text-pink-200 border-amber-400/50 hover:border-amber-400'
               }`}
               title="Vincular telÃ©fono por cÃ³digo QR para enlaces en vivo"
             >
-              <Smartphone className="w-3.5 h-3.5 text-pink-400" />
+              <Smartphone className="w-3.5 h-3.5 text-amber-400" />
               <span>{isPhoneConnected ? 'ðŸ“± MÃ“VIL OK' : 'ðŸ“± MÃ“VIL (QR)'}</span>
             </button>
           </div>
@@ -162,12 +162,12 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
               onClick={() => toggleAcousticAudio()}
               className={`px-2.5 py-1.5 rounded border font-bold flex items-center gap-1.5 transition-all text-xs ${
                 isAcousticOn
-                  ? 'bg-pink-950/80 text-pink-300 border-pink-500/80 shadow-[0_0_8px_rgba(236,72,153,0.3)]'
+                  ? 'bg-pink-950/80 text-pink-300 border-amber-400/80 shadow-[0_0_8px_rgba(236,72,153,0.3)]'
                   : 'bg-slate-900 text-slate-400 border-slate-700 hover:bg-slate-800'
               }`}
               title={isAcousticOn ? 'Apagar sonido de los efectos y logotipo animado' : 'Activar sonido de los efectos y logotipo animado'}
             >
-              {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-pink-400" /> : <BellOff className="w-3.5 h-3.5 text-slate-500" />}
+              {isAcousticOn ? <Bell className="w-3.5 h-3.5 text-amber-400" /> : <BellOff className="w-3.5 h-3.5 text-slate-500" />}
               <span>{isAcousticOn ? 'JINGLE ON' : 'JINGLE MUTE'}</span>
             </button>
 
@@ -177,12 +177,12 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
               onClick={onToggleDiagnostic}
               className={`px-2.5 py-1.5 rounded border font-bold flex items-center gap-1.5 transition-all text-xs ${
                 isDiagnosticOpen
-                  ? 'bg-cyan-950 text-cyan-200 border-cyan-400 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
-                  : 'bg-[#0e162e] hover:bg-[#152349] text-cyan-300 border-cyan-500/40'
+                  ? 'bg-cyan-950 text-cyan-200 border-yellow-400 shadow-[0_0_10px_rgba(6,182,212,0.4)]'
+                  : 'bg-[#0e162e] hover:bg-[#152349] text-yellow-400 border-yellow-400/40'
               }`}
               title="Panel de telemetrÃ­a de stream y latencia"
             >
-              <Activity className="w-3.5 h-3.5 text-cyan-400" />
+              <Activity className="w-3.5 h-3.5 text-yellow-400" />
               <span>TELEMETRÃA</span>
             </button>
 
@@ -206,12 +206,12 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
                 onClick={onToggleGraphics}
                 className={`px-2.5 py-1.5 rounded border font-bold flex items-center gap-1.5 transition-all text-xs ${
                   isGraphicsActive
-                    ? 'bg-purple-950 text-purple-200 border-purple-500/60'
+                    ? 'bg-purple-950 text-purple-200 border-yellow-500/60'
                     : 'bg-slate-900 text-slate-400 border-slate-700'
                 }`}
                 title="Conmutar entre seÃ±al con grafismo completo o seÃ±al limpia (Clean Feed)"
               >
-                <Layers className="w-3.5 h-3.5 text-purple-400" />
+                <Layers className="w-3.5 h-3.5 text-yellow-500" />
                 <span className="hidden sm:inline">{isGraphicsActive ? 'CG ON' : 'CLEAN'}</span>
               </button>
             )}
@@ -219,7 +219,7 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
             <button
               type="button"
               onClick={onOpenProgramModal}
-              className="bg-gradient-to-r from-pink-600 via-purple-600 to-cyan-600 hover:from-pink-500 hover:to-cyan-500 text-white font-black px-3.5 py-1.5 rounded border border-pink-400/60 shadow-[0_0_15px_rgba(236,72,153,0.35)] flex items-center gap-1.5 transition-all active:scale-95 text-xs"
+              className="bg-gradient-to-r from-amber-400 via-yellow-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-400 text-white font-black px-3.5 py-1.5 rounded border border-amber-400/60 shadow-[0_0_15px_rgba(236,72,153,0.35)] flex items-center gap-1.5 transition-all active:scale-95 text-xs"
               title="Abrir ventana limpia de salida de programa en Full HD (Pop-out)"
             >
               <Tv className="w-3.5 h-3.5" />
@@ -232,6 +232,7 @@ export const MasterControlBar: React.FC<MasterControlBarProps> = ({
     </div>
   );
 };
+
 
 
 

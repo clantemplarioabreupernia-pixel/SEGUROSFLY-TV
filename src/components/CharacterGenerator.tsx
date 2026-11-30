@@ -161,7 +161,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
 
           <button
             onClick={handleRestoreSavedConfig}
-            className="bg-[#121626] hover:bg-[#1c233c] text-cyan-300 hover:text-white border border-cyan-700/60 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow transition-all"
+            className="bg-[#121626] hover:bg-[#1c233c] text-yellow-400 hover:text-white border border-cyan-700/60 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow transition-all"
             title="Cargar la Ãºltima configuraciÃ³n guardada de zÃ³calos y cintillo"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -181,10 +181,10 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* LEFT: LOWER THIRD EDITOR (ZÃ“CALOS DE NOMBRE Y UBICACIÃ“N) */}
-        <div className="bg-[#030611] p-4 rounded-xl border border-[#00d2ff]/30 shadow-[0_0_20px_rgba(0,210,255,0.1)] flex flex-col justify-between">
+        <div className="bg-[#030611] p-4 rounded-xl border border-[#FACC15]/30 shadow-[0_0_20px_rgba(0,210,255,0.1)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 border-b border-[#0f274a] pb-2">
-              <span className="text-[#00d2ff] font-bold text-xs uppercase flex items-center gap-1.5">
+              <span className="text-[#FACC15] font-bold text-xs uppercase flex items-center gap-1.5">
                 <Edit3 className="w-4 h-4 text-[#00ff88]" />
                 ZÃ“CALO / BARRAS DE TITULACIÃ“N Y COBERTURA
               </span>
@@ -200,7 +200,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   }
                   className={`px-2.5 py-1 rounded text-[10px] font-bold border transition-all ${
                     lowerThird.maskHeight !== 'compact'
-                      ? 'bg-[#002b4d] text-[#00d2ff] border-[#00d2ff] shadow-[0_0_10px_rgba(0,210,255,0.4)]'
+                      ? 'bg-[#002b4d] text-[#FACC15] border-[#FACC15] shadow-[0_0_10px_rgba(0,210,255,0.4)]'
                       : 'bg-[#081224] text-gray-400 border-gray-700'
                   }`}
                   title="Activar cobertura alta de 116px para tapar al 100% los cintillos de otros canales retransmitidos"
@@ -227,7 +227,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
             {/* Inputs */}
             <div className="space-y-3 my-2 text-xs">
               <div>
-                <label className="text-cyan-300 text-[11px] block mb-1">
+                <label className="text-yellow-400 text-[11px] block mb-1">
                   UbicaciÃ³n / Badge Superior:
                 </label>
                 <input
@@ -237,12 +237,12 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     onUpdateLowerThird({ ...lowerThird, location: e.target.value })
                   }
                   placeholder="EJ: SANTA ISABEL â€” LA UNIÃ“N"
-                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#00d2ff] text-white p-2 rounded outline-none"
+                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-white p-2 rounded outline-none"
                 />
               </div>
 
               <div>
-                <label className="text-cyan-300 text-[11px] block mb-1">
+                <label className="text-yellow-400 text-[11px] block mb-1">
                   TÃ­tulo Principal / Nombre del Programa o Entrevistado:
                 </label>
                 <input
@@ -252,12 +252,12 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     onUpdateLowerThird({ ...lowerThird, title: e.target.value })
                   }
                   placeholder="EJ: ABG. CARLOS PERNÃA / NOCHE DE CINE"
-                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#00d2ff] text-white p-2 rounded outline-none font-bold"
+                  className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-white p-2 rounded outline-none font-bold"
                 />
               </div>
 
               <div>
-                <label className="text-cyan-300 text-[11px] block mb-1">
+                <label className="text-yellow-400 text-[11px] block mb-1">
                   SubtÃ­tulo / Auspiciador o DescripciÃ³n:
                 </label>
                 <input
@@ -299,7 +299,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       onUpdateLowerThird({ ...lowerThird, whatsapp: e.target.value })
                     }
                     placeholder="EJ: +593 99 999 9999"
-                    className="w-full bg-[#071120] border border-pink-900/60 focus:border-pink-400 text-pink-200 p-1.5 rounded outline-none text-xs"
+                    className="w-full bg-[#071120] border border-pink-900/60 focus:border-amber-400 text-pink-200 p-1.5 rounded outline-none text-xs"
                   />
                 </div>
               </div>
@@ -307,7 +307,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
               {/* Direct Photo Upload */}
               <div className="p-2 bg-[#091024] rounded-lg border border-cyan-900/40">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] text-cyan-300 font-bold">
+                  <span className="text-[10px] text-yellow-400 font-bold">
                     ðŸ“¸ FOTO DE LA MERCANCÃA EN CINTA:
                   </span>
                   {lowerThird.imageUrl && (
@@ -321,7 +321,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   )}
                 </div>
                 <div className="flex gap-2 mt-1">
-                  <label className="bg-cyan-700 hover:bg-cyan-600 text-white px-2.5 py-1 rounded text-[10px] font-bold cursor-pointer flex items-center gap-1 shrink-0">
+                  <label className="bg-cyan-700 hover:bg-yellow-400 text-white px-2.5 py-1 rounded text-[10px] font-bold cursor-pointer flex items-center gap-1 shrink-0">
                     <Upload className="w-3 h-3" />
                     <span>Subir Foto</span>
                     <input
@@ -368,10 +368,10 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 <button
                   type="button"
                   onClick={handleSaveAsCustomPreset}
-                  className="text-[10px] bg-[#0c1f3d] hover:bg-[#143160] text-cyan-300 px-2 py-0.5 rounded border border-cyan-500/40 flex items-center gap-1 font-bold"
+                  className="text-[10px] bg-[#0c1f3d] hover:bg-[#143160] text-yellow-400 px-2 py-0.5 rounded border border-yellow-400/40 flex items-center gap-1 font-bold"
                   title="Guardar el texto actual como una nueva plantilla personalizada"
                 >
-                  <BookmarkPlus className="w-3 h-3 text-cyan-400" />
+                  <BookmarkPlus className="w-3 h-3 text-yellow-400" />
                   <span>+ GUARDAR COMO PLANTILLA</span>
                 </button>
               </div>
@@ -379,7 +379,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
               {/* Custom User Presets */}
               {customPresets.length > 0 && (
                 <div className="mb-2 p-1.5 bg-[#070b16] rounded-lg border border-cyan-900/40">
-                  <span className="text-[9px] text-cyan-400 font-black block mb-1 uppercase tracking-wider">
+                  <span className="text-[9px] text-yellow-400 font-black block mb-1 uppercase tracking-wider">
                     MIS PLANTILLAS PERSONALIZADAS:
                   </span>
                   <div className="flex flex-wrap gap-1.5">
@@ -387,7 +387,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       <div
                         key={cp.id}
                         onClick={() => onUpdateLowerThird({ ...cp.lowerThird, enabled: true })}
-                        className="group px-2 py-1 bg-cyan-950/80 hover:bg-cyan-900 text-cyan-200 text-[10px] rounded border border-cyan-600/50 flex items-center gap-1.5 cursor-pointer transition-all"
+                        className="group px-2 py-1 bg-cyan-950/80 hover:bg-cyan-900 text-cyan-200 text-[10px] rounded border border-yellow-400/50 flex items-center gap-1.5 cursor-pointer transition-all"
                       >
                         <span className="font-bold">{cp.name}</span>
                         <button
@@ -414,7 +414,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N & DATOS'
                     )
                   }
-                  className="px-2 py-1 bg-gradient-to-r from-cyan-950 to-blue-950 hover:from-cyan-900 hover:to-blue-900 text-cyan-200 text-[10px] rounded border border-cyan-500/60 font-bold"
+                  className="px-2 py-1 bg-gradient-to-r from-cyan-950 to-blue-950 hover:from-cyan-900 hover:to-blue-900 text-cyan-200 text-[10px] rounded border border-yellow-400/60 font-bold"
                 >
                   ðŸ§¬ JAVIER ABREU (GOOGLE INNOVATOR & KNIGHT CENTER)
                 </button>
@@ -440,7 +440,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       'SALA DE REDACCIÃ“N // INVESTIGACIÃ“N CIENTÃFICA'
                     )
                   }
-                  className="px-2 py-1 bg-[#151928] hover:bg-cyan-950 text-cyan-300 text-[10px] rounded border border-cyan-700/60 font-bold"
+                  className="px-2 py-1 bg-[#151928] hover:bg-cyan-950 text-yellow-400 text-[10px] rounded border border-cyan-700/60 font-bold"
                 >
                   ðŸ“Š FACT-CHECKING & GOOGLE TRENDS
                 </button>
@@ -531,7 +531,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                       'OBSERVATORIO ESPACIAL // ESA - NASA'
                     )
                   }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-cyan-900/60 text-cyan-300 text-[10px] rounded border border-cyan-900/50"
+                  className="px-2 py-1 bg-[#12121a] hover:bg-cyan-900/60 text-yellow-400 text-[10px] rounded border border-cyan-900/50"
                 >
                   ðŸ”­ JAMES WEBB JWST
                 </button>
@@ -614,7 +614,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     setNewTickerCat(e.target.value as any)
                   }
-                  className="bg-[#111118] border border-gray-800 text-cyan-400 text-xs p-2 rounded outline-none"
+                  className="bg-[#111118] border border-gray-800 text-yellow-400 text-xs p-2 rounded outline-none"
                 >
                   <option value="NOTICIA">NOTICIA</option>
                   <option value="PUBLICIDAD">PUBLICIDAD</option>
@@ -695,6 +695,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     </div>
   );
 };
+
 
 
 

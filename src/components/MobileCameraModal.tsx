@@ -132,10 +132,10 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
         {/* Room PIN identifier box */}
         <div className="bg-[#050711] border border-cyan-900/80 rounded-xl p-2.5 mb-4 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Radio className="w-4 h-4 text-cyan-400" />
+            <Radio className="w-4 h-4 text-yellow-400" />
             <div className="text-left">
               <span className="text-[9px] text-gray-400 uppercase block font-bold">CÃ“DIGO DE SALA / PIN DE TRANSMISIÃ“N:</span>
-              <strong className="text-cyan-300 text-xs font-mono tracking-wider uppercase">{roomId}</strong>
+              <strong className="text-yellow-400 text-xs font-mono tracking-wider uppercase">{roomId}</strong>
             </div>
           </div>
 
@@ -149,7 +149,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
             </button>
             <button
               onClick={handleGenerateRandomPin}
-              className="bg-cyan-950 hover:bg-cyan-900 text-cyan-300 text-[10px] px-2 py-1 rounded border border-cyan-800 font-bold flex items-center gap-1"
+              className="bg-cyan-950 hover:bg-cyan-900 text-yellow-400 text-[10px] px-2 py-1 rounded border border-cyan-800 font-bold flex items-center gap-1"
               title="Generar nuevo PIN Ãºnico"
             >
               <RefreshCw className="w-3 h-3" />
@@ -159,17 +159,17 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
         </div>
 
         {isEditingRoom && (
-          <form onSubmit={handleSaveRoom} className="bg-[#0e1222] p-3 rounded-xl border border-cyan-500 mb-4 flex gap-2">
+          <form onSubmit={handleSaveRoom} className="bg-[#0e1222] p-3 rounded-xl border border-yellow-400 mb-4 flex gap-2">
             <input
               type="text"
               value={inputRoom}
               onChange={(e) => setInputRoom(e.target.value)}
               placeholder="Ejemplo: SEGUROSFLY-vivo-1"
-              className="flex-1 bg-black border border-cyan-800 text-xs text-cyan-300 p-2 rounded outline-none font-mono"
+              className="flex-1 bg-black border border-cyan-800 text-xs text-yellow-400 p-2 rounded outline-none font-mono"
             />
             <button
               type="submit"
-              className="bg-cyan-500 hover:bg-cyan-400 text-black font-black text-xs px-3 py-2 rounded uppercase"
+              className="bg-yellow-400 hover:bg-yellow-400 text-black font-black text-xs px-3 py-2 rounded uppercase"
             >
               GUARDAR
             </button>
@@ -228,7 +228,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
               type="text"
               readOnly
               value={roomLink}
-              className="flex-1 bg-[#0b0e1b] border border-gray-800 text-xs text-cyan-300 p-2 rounded outline-none select-all font-mono"
+              className="flex-1 bg-[#0b0e1b] border border-gray-800 text-xs text-yellow-400 p-2 rounded outline-none select-all font-mono"
             />
             <button
               onClick={handleCopy}
@@ -242,8 +242,8 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
 
         {/* Option 3: Manual IP / RTMP / HLS / Custom Stream */}
         <form onSubmit={handleConnectStream} className="bg-[#04060f] p-3.5 rounded-xl border border-gray-800 text-left">
-          <span className="text-cyan-400 font-bold text-xs uppercase block mb-2 flex items-center gap-1.5">
-            <Globe className="w-4 h-4 text-cyan-400" />
+          <span className="text-yellow-400 font-bold text-xs uppercase block mb-2 flex items-center gap-1.5">
+            <Globe className="w-4 h-4 text-yellow-400" />
             OPCIÃ“N 3: ENLACE RTMP / HLS / RTSP PERSONALIZADO
           </span>
           <div className="space-y-2">
@@ -266,6 +266,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
     </div>
   );
 };
+
 
 
 
