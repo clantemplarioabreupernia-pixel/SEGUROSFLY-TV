@@ -117,7 +117,7 @@ export const Multiviewer: React.FC<MultiviewerProps> = ({
         <SourceMonitorCard
           id="external"
           title="SEÑAL 3 // PROGRAMACIÓN & CINE (PLAYOUT 24/7)"
-          subtitle="PelÃ­culas, Series, Documentales y Escaleta"
+          subtitle="Películas, Series, Documentales y Escaleta"
           description="Transmisión continua de películas completas, series y programación general."
           icon={<Globe className="w-3.5 h-3.5 text-[#123550] font-black" />}
           isPgm={pgmSourceId === 'external'}
