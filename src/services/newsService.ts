@@ -59,7 +59,7 @@ export const fetchLiveNewsApi = async (): Promise<TickerItem[]> => {
   return [
     {
       id: `sci-fb-1`,
-      text: 'ðŸš€ NASA ARTEMIS // PREPARACIÃ“N DE TELEMETRÃA Y SISTEMAS AUTÃ“NOMOS PARA LA BASE LUNAR PERMANENTE // SEÃ‘AL OFICIAL EN DOMINIO PÃšBLICO',
+      text: '🚀 NASA ARTEMIS // PREPARACIÃ“N DE TELEMETRÍA Y SISTEMAS AUTÃ“NOMOS PARA LA BASE LUNAR PERMANENTE // SEÑAL OFICIAL EN DOMINIO PÃšBLICO',
       category: 'NOTICIA',
       active: true,
     },
@@ -77,13 +77,13 @@ export const fetchLiveNewsApi = async (): Promise<TickerItem[]> => {
     },
     {
       id: `sci-fb-4`,
-      text: 'ðŸ§  IA & SUPERCOMPUTACIÃ“N // GOOGLE DEEPMIND Y GEMINI EXPANDEN LA INVESTIGACIÃ“N EN PLEGAMIENTO DE PROTEÃNAS Y MODELOS CUÃNTICOS',
+      text: 'ðŸ§  IA & SUPERCOMPUTACIÃ“N // GOOGLE DEEPMIND Y GEMINI EXPANDEN LA INVESTIGACIÓN EN PLEGAMIENTO DE PROTEÃNAS Y MODELOS CUÃNTICOS',
       category: 'NOTICIA',
       active: true,
     },
     {
       id: `sci-fb-5`,
-      text: 'ðŸ“œ AVISO EDITORIAL & LEGAL // SEÃ‘AL CURADA BAJO EL AMPARO DEL ART. 19 DDHH, LEY DE COMUNICACIÃ“N Y TRANSFORMACIÃ“N PERIODÃSTICA // DIRECCIÃ“N: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA',
+      text: 'ðŸ“œ AVISO EDITORIAL & LEGAL // SEÑAL CURADA BAJO EL AMPARO DEL ART. 19 DDHH, LEY DE COMUNICACIÃ“N Y TRANSFORMACIÃ“N PERIODÃSTICA // DIRECCIÃ“N: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA',
       category: 'COMUNICADO',
       active: true,
     },

@@ -36,7 +36,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
   playoutMode = 'manual',
   autoReturnToStudio = true,
   isPhoneConnected = false,
-  reporterName = 'REPORTERO MÃ“VIL (CALLE)',
+  reporterName = 'REPORTERO MÓVIL (CALLE)',
   onSelectPvw,
   onSelectPgm,
   onSelectPip,
@@ -62,8 +62,8 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
 
   const sourcesList: { id: SourceId; label: string; short: string; keyNum: string }[] = [
     { id: 'cam1', label: 'CAM 1 ESTUDIO', short: 'CAM 1', keyNum: '1' },
-    { id: 'cam2', label: 'CAM 2 MÃ“VIL', short: 'CAM 2', keyNum: '2' },
-    { id: 'external', label: 'PROGRAMACIÃ“N / CINE', short: 'CINE', keyNum: '3' },
+    { id: 'cam2', label: 'CAM 2 MÓVIL', short: 'CAM 2', keyNum: '2' },
+    { id: 'external', label: 'PROGRAMACIÓN / CINE', short: 'CINE', keyNum: '3' },
     { id: 'media', label: 'COMERCIALES / ADS', short: 'ADS', keyNum: '4' },
   ];
 
@@ -94,9 +94,9 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                     ? 'bg-red-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.9)] animate-pulse'
                     : 'bg-emerald-600 hover:bg-emerald-500 text-black font-black'
                 }`}
-                title="Conmutar instantÃ¡neamente la seÃ±al del celular al aire"
+                title="Conmutar instantÃ¡neamente la señal del celular al aire"
               >
-                <span>ðŸ“± {pgmSourceId === 'cam2' ? 'ðŸ”´ MÃ“VIL AL AIRE' : 'ðŸŽ™ï¸ DAR PASE AL MÃ“VIL'}</span>
+                <span>📱 {pgmSourceId === 'cam2' ? 'ðŸ”´ MÓVIL AL AIRE' : '🎙️ï¸ DAR PASE AL MÓVIL'}</span>
               </button>
 
               <button
@@ -110,7 +110,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                     ? 'bg-blue-600 text-white'
                     : 'bg-gray-800 hover:bg-gray-700 text-gray-200'
                 }`}
-                title="Volver a la cÃ¡mara de la PC sin cortar la conexiÃ³n con el celular"
+                title="Volver a la cámara de la PC sin cortar la conexiÃ³n con el celular"
               >
                 <span>ðŸ  VOLVER A ESTUDIO</span>
               </button>
@@ -137,9 +137,9 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                 type="button"
                 onClick={onOpenMobileModal}
                 className="bg-yellow-950/80 hover:bg-yellow-900 border border-yellow-500/60 text-yellow-300 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all animate-pulse"
-                title="Vincular telÃ©fono mediante cÃ³digo QR para mÃ³viles de exteriores"
+                title="Vincular telÃ©fono mediante cÃ³digo QR para móviles de exteriores"
               >
-                <span>ðŸ“± VINCULAR MÃ“VIL (QR)</span>
+                <span>📱 VINCULAR MÓVIL (QR)</span>
               </button>
             )
           )}
@@ -153,10 +153,10 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
                   ? 'bg-blue-600 text-white border-blue-400 shadow-[0_0_12px_rgba(0,85,255,0.6)] animate-pulse'
                   : 'bg-[#12121e] text-yellow-400 border-cyan-800/60 hover:bg-cyan-900 hover:text-white'
               }`}
-              title="Alternar entre Piloto AutomÃ¡tico y Control Manual"
+              title="Alternar entre Piloto Automático y Control Manual"
             >
               <Radio className="w-3.5 h-3.5" />
-              <span>{playoutMode === 'autopilot' ? 'ðŸ¤– PILOTO AUTOMÃTICO (ON)' : 'ðŸ•¹ï¸ CONTROL MANUAL'}</span>
+              <span>{playoutMode === 'autopilot' ? 'ðŸ¤– PILOTO AUTOMÁTICO (ON)' : 'ðŸ•¹ï¸ CONTROL MANUAL'}</span>
             </button>
           )}
 
@@ -167,7 +167,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
             title="Lanzar tanda publicitaria con tecla [C]"
           >
             <Film className="w-4 h-4" />
-            <span>ðŸ“º PAUSA COMERCIAL [C]</span>
+            <span>📺 PAUSA COMERCIAL [C]</span>
           </button>
 
           {/* Emergency Panic Button */}
@@ -254,7 +254,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
             <div className="text-emerald-400 font-bold text-xs uppercase mb-2 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span>BANCO PVW (PREVISIÃ“N / PREVIEW)</span>
+                <span>BANCO PVW (PREVISIÓN / PREVIEW)</span>
               </div>
               <span className="text-[10px] text-gray-500">ATAJOS: [Shift + 1-4]</span>
             </div>
@@ -332,7 +332,7 @@ export const TBarSwitcher: React.FC<TBarSwitcherProps> = ({
         {/* T-BAR LEVER & TRANSITION ENGINE */}
         <div className="bg-[#050508] p-4 rounded-xl border border-gray-800 flex flex-col items-center justify-between h-full shadow-inner">
           <span className="text-yellow-400 font-bold text-xs uppercase tracking-wider mb-2 text-center">
-            PALANCA T-BAR // TRANSICIÃ“N
+            PALANCA T-BAR // TRANSICIÓN
           </span>
 
           {/* Interactive Mechanical T-Bar Slider */}

@@ -184,11 +184,11 @@ function getSourceLabel(id: SourceId): string {
     case 'cam1':
       return 'CAM 1: ESTUDIO / MASTER';
     case 'cam2':
-      return 'CAM 2: REPORTERO MÃ“VIL';
+      return 'CAM 2: REPORTERO MÓVIL';
     case 'external':
-      return 'SEÃ‘AL 3: CANAL NOTICIAS / TV';
+      return 'SEÑAL 3: CANAL NOTICIAS / TV';
     case 'media':
-      return 'SEÃ‘AL 4: ARCHIVO LOCAL / ADS';
+      return 'SEÑAL 4: ARCHIVO LOCAL / ADS';
     default:
       return String(id).toUpperCase();
   }
@@ -361,7 +361,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     if (primaryVideo && primaryVideo.readyState >= 2) {
       ctx.drawImage(primaryVideo, 0, 0, width, height);
     } else {
-      drawNoSignal(ctx, width, height, `SEÃ‘AL ${pgmSourceId.toUpperCase()} SINTONIZANDO...`);
+      drawNoSignal(ctx, width, height, `SEÑAL ${pgmSourceId.toUpperCase()} SINTONIZANDO...`);
     }
   } else if (layoutMode === 'split') {
     // 50/50 Split Screen
@@ -375,7 +375,7 @@ export function renderProgramCanvas(options: RenderOptions) {
       drawCoverVideo(ctx, primaryVideo, 0, 0, halfWidth - 2, height);
       ctx.restore();
     } else {
-      drawNoSignal(ctx, halfWidth - 2, height, `SEÃ‘AL A`, 0, 0);
+      drawNoSignal(ctx, halfWidth - 2, height, `SEÑAL A`, 0, 0);
     }
 
     // Divider Line (Cyan & Emerald Cyber Glow)
@@ -393,7 +393,7 @@ export function renderProgramCanvas(options: RenderOptions) {
       drawCoverVideo(ctx, secondaryVideo, halfWidth + 3, 0, halfWidth - 3, height);
       ctx.restore();
     } else {
-      drawNoSignal(ctx, halfWidth - 3, height, `SEÃ‘AL B (CALLE / EXTERNA)`, halfWidth + 3, 0);
+      drawNoSignal(ctx, halfWidth - 3, height, `SEÑAL B (CALLE / EXTERNA)`, halfWidth + 3, 0);
     }
 
     // Split labels overlay
@@ -406,7 +406,7 @@ export function renderProgramCanvas(options: RenderOptions) {
     if (primaryVideo && primaryVideo.readyState >= 2) {
       ctx.drawImage(primaryVideo, 0, 0, width, height);
     } else {
-      drawNoSignal(ctx, width, height, `SEÃ‘AL PRINCIPAL (${getSourceLabel(pgmSourceId)})`);
+      drawNoSignal(ctx, width, height, `SEÑAL PRINCIPAL (${getSourceLabel(pgmSourceId)})`);
     }
 
     // Picture-in-Picture window (Top Right)
@@ -515,7 +515,7 @@ export function renderProgramCanvas(options: RenderOptions) {
 
   ctx.fillStyle = '#fde047';
   ctx.font = 'bold 9.5px monospace';
-  ctx.fillText(lowerThird.location || 'CUENCA â€” ECUADOR // 24/7', 96, ribbonY + 76);
+  ctx.fillText(lowerThird.location || 'CUENCA — ECUADOR // 24/7', 96, ribbonY + 76);
 
   // Divider Line
   ctx.fillStyle = borderGrad;
@@ -621,7 +621,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   const infoX = rightBoxX;
   ctx.fillStyle = '#22c55e';
   ctx.font = '900 12px "Arial Black", sans-serif';
-  ctx.fillText('ðŸ“± PEDIDOS WHATSAPP:', infoX, ribbonY + 34);
+  ctx.fillText('📱 PEDIDOS WHATSAPP:', infoX, ribbonY + 34);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 14px monospace';
@@ -798,7 +798,7 @@ function drawEmergencyPlate(
   ctx.fillStyle = '#FACC15';
   ctx.font = '900 16px "Arial Black", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('ðŸš€ SEGUROSFLY TV 2.5 // NODO CIENTÃFICO EN ESPERA DE SEÃ‘AL', width / 2, cardY + 31);
+  ctx.fillText('🚀 SEGUROSFLY TV 2.5 // NODO CIENTÃFICO EN ESPERA DE SEÑAL', width / 2, cardY + 31);
 
   // SEGUROSFLY Faceted Diamond Vector Logo in Center
   drawFacetedDiamondLogo(ctx, width / 2 - 50, cardY + 68, 100, 75);
@@ -810,11 +810,11 @@ function drawEmergencyPlate(
 
   ctx.fillStyle = '#FACC15';
   ctx.font = '900 14px monospace';
-  ctx.fillText('FUENTES: NASA TV â€¢ CERN â€¢ ESA â€¢ JAXA â€¢ GOOGLE DEEPMIND', width / 2, cardY + 215);
+  ctx.fillText('FUENTES: NASA TV • CERN • ESA • JAXA • GOOGLE DEEPMIND', width / 2, cardY + 215);
 
   ctx.fillStyle = '#fef08a';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('CUENCA â€” ECUADOR // TRANSMISIÃ“N GLOBAL 24/7', width / 2, cardY + 255);
+  ctx.fillText('CUENCA — ECUADOR // TRANSMISIÃ“N GLOBAL 24/7', width / 2, cardY + 255);
 
   // Executive info
   ctx.fillStyle = '#94a3b8';
@@ -829,7 +829,7 @@ function drawEmergencyPlate(
 
   ctx.fillStyle = '#64748b';
   ctx.font = 'bold 11px sans-serif';
-  ctx.fillText('Â© SEGUROSFLY TV & GRUPO SEGUROSFLY VISIÃ“N â€” SEÃ‘AL OFICIAL', width / 2, cardY + 365);
+  ctx.fillText('Â© SEGUROSFLY TV & GRUPO SEGUROSFLY VISIÃ“N — SEÑAL OFICIAL', width / 2, cardY + 365);
 
   ctx.textAlign = 'left';
 }
@@ -864,7 +864,7 @@ function drawNoSignal(
 
   ctx.fillStyle = '#FFFFFF';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('SISTEMA SIMBIÃ“TICO EN ESPERA DE SEÃ‘AL', x + w / 2, y + h / 2 + 20);
+  ctx.fillText('SISTEMA SIMBIÃ“TICO EN ESPERA DE SEÑAL', x + w / 2, y + h / 2 + 20);
 
   ctx.restore();
 }

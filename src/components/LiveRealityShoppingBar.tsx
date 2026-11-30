@@ -130,9 +130,9 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   }, [catalog]);
 
   const [liveComments, setLiveComments] = useState<Array<{ user: string; text: string; network: string; time: string }>>([
-    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: 'Â¡SEGUROSFLY hermosa! Apartame el plan Europa Schengen por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
-    { user: 'Laura P. (Santa Isabel)', text: 'Â¿Hacen envÃ­os a La UniÃ³n y Yunguilla hoy mismo?', network: 'INSTAGRAM', time: 'Hace 1 min' },
-    { user: 'Carmen Delgado (Gualaceo)', text: 'Â¡El plan VIP con Salas Priority Pass estÃ¡ divino! Â¿QuÃ© tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
+    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: '¡SEGUROSFLY hermosa! Apartame el plan Europa Schengen por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
+    { user: 'Laura P. (Santa Isabel)', text: '¿Hacen envÃ­os a La UniÃ³n y Yunguilla hoy mismo?', network: 'INSTAGRAM', time: 'Hace 1 min' },
+    { user: 'Carmen Delgado (Gualaceo)', text: '¡El plan VIP con Salas Priority Pass estÃ¡ divino! ¿QuÃ© tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
   ]);
 
   const handleLaunchProduct = (p: BoutiqueProduct) => {
@@ -158,7 +158,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   };
 
   const handleDeleteProduct = (id: string) => {
-    if (window.confirm('Â¿Seguro que deseas eliminar este cartel / anuncio del catÃ¡logo?')) {
+    if (window.confirm('¿Seguro que deseas eliminar este cartel / anuncio del catÃ¡logo?')) {
       setCatalog((prev) => prev.filter((item) => item.id !== id));
       if (activeProductId === id) setActiveProductId(null);
       setOpenMenuId(null);
@@ -334,7 +334,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             )}
           </div>
 
-          {/* ðŸš€ SUBIR FOTO DIRECTA (IGUAL QUE LOS VIDEOS) */}
+          {/* 🚀 SUBIR FOTO DIRECTA (IGUAL QUE LOS VIDEOS) */}
           <button
             type="button"
             onClick={() => directFileInputRef.current?.click()}
@@ -374,7 +374,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               <span className="bg-cyan-500/20 text-cyan-200 text-[9px] px-1.5 py-0.2 rounded border border-cyan-500/40">CREACIÃ“N INSTANTÃNEA</span>
             </span>
             <p className="text-gray-400 text-[10px]">
-              Haz clic aquÃ­ para seleccionar una foto desde tu PC y se abrirÃ¡ de inmediato el editor para lanzarla a la cinta.
+              Haz clic aquí para seleccionar una foto desde tu PC y se abrirÃ¡ de inmediato el editor para lanzarla a la cinta.
             </p>
           </div>
         </div>
@@ -565,9 +565,9 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             <div className="flex items-center justify-between border-b border-pink-950/40 pb-1.5 mb-2">
               <span className="text-[11px] font-bold text-amber-300 uppercase flex items-center gap-1.5">
                 <MessageCircle className="w-3.5 h-3.5 text-amber-400" />
-                INTERACCIÃ“N REALITY & REDES
+                INTERACCIÓN REALITY & REDES
               </span>
-              <span className="text-[8.5px] text-gray-400">TIKTOK â€¢ INSTA â€¢ FB</span>
+              <span className="text-[8.5px] text-gray-400">TIKTOK • INSTA • FB</span>
             </div>
 
             <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
@@ -589,7 +589,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     onClick={() => handleProjectCommentOnAir(c)}
                     className="w-full py-0.5 bg-[#231536] hover:bg-pink-900 text-pink-200 text-[8.5px] font-bold rounded flex items-center justify-center gap-1 border border-pink-900/50"
                   >
-                    <span>ðŸ“º MOSTRAR EN CINTA</span>
+                    <span>📺 MOSTRAR EN CINTA</span>
                   </button>
                 </div>
               ))}
@@ -604,7 +604,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             <div className="flex gap-1">
               <input
                 type="text"
-                placeholder="Ej: Â¡Saludando a Cuenca en vivo!"
+                placeholder="Ej: ¡Saludando a Cuenca en vivo!"
                 value={customMsg}
                 onChange={(e) => setCustomMsg(e.target.value)}
                 className="flex-1 bg-[#121128] border border-pink-900/60 text-white px-2 py-1 text-[11px] rounded outline-none focus:border-pink-400"
@@ -759,7 +759,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               {/* Description */}
               <div>
                 <label className="text-gray-300 font-bold block mb-1">
-                  DescripciÃ³n Corta de la MercancÃ­a:
+                  Descripción Corta de la MercancÃ­a:
                 </label>
                 <input
                   type="text"
@@ -774,7 +774,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="text-amber-300 font-bold block mb-1">
-                    UbicaciÃ³n / Local:
+                    Ubicación / Local:
                   </label>
                   <input
                     type="text"

@@ -43,14 +43,14 @@ app.post("/api/agent/FLY-BOT", async (req, res) => {
       let responseText = `[FLY-BOT]: Recibido operador. El canal Cristal TV transmite de forma continua. `;
       let action: any = null;
 
-      if (cleanMsg.includes("cÃ¡mara 1") || cleanMsg.includes("estudio") || cleanMsg.includes("pc")) {
-        responseText += `Conmutando señal maestra a CÃMARA 1 (Estudio PC).`;
+      if (cleanMsg.includes("cámara 1") || cleanMsg.includes("estudio") || cleanMsg.includes("pc")) {
+        responseText += `Conmutando señal maestra a CÁMARA 1 (Estudio PC).`;
         action = { type: "SWITCH_PGM", source: "cam1" };
       } else if (cleanMsg.includes("móvil") || cleanMsg.includes("celular") || cleanMsg.includes("reportero") || cleanMsg.includes("calle")) {
-        responseText += `Conmutando señal maestra a CÃMARA 2 (Reportero Móvil).`;
+        responseText += `Conmutando señal maestra a CÁMARA 2 (Reportero Móvil).`;
         action = { type: "SWITCH_PGM", source: "cam2" };
       } else if (cleanMsg.includes("cine") || cleanMsg.includes("pelÃ­cula") || cleanMsg.includes("programaciÃ³n") || cleanMsg.includes("señal 3")) {
-        responseText += `Sintonizando SEÃ‘AL 3 (ProgramaciÃ³n Continua & Cine ClÃ¡sico).`;
+        responseText += `Sintonizando SEÑAL 3 (Programación Continua & Cine ClÃ¡sico).`;
         action = { type: "SWITCH_PGM", source: "external" };
       } else if (cleanMsg.includes("spot") || cleanMsg.includes("comercial") || cleanMsg.includes("pauta") || cleanMsg.includes("publicidad")) {
         responseText += `Lanzando bloque publicitario comercial de 30 segundos.`;
@@ -59,7 +59,7 @@ app.post("/api/agent/FLY-BOT", async (req, res) => {
         responseText += `Avanzando al siguiente bloque de la escaleta de programaciÃ³n.`;
         action = { type: "NEXT_SCHEDULE_ITEM" };
       } else {
-        responseText += `Estoy atenta a tus Ã³rdenes de emisiÃ³n: puedes pedirme cambiar a cÃ¡maras, disparar comerciales, crear zÃ³calos o consultar la parrilla del dÃ­a.`;
+        responseText += `Estoy atenta a tus Órdenes de emisión: puedes pedirme cambiar a cámaras, disparar comerciales, crear zócalos o consultar la parrilla del día.`;
       }
 
       return res.json({
@@ -71,9 +71,9 @@ app.post("/api/agent/FLY-BOT", async (req, res) => {
     }
 
     // Inferencia con Gemini 3.7 Flash
-    const systemPrompt = `Eres FLY-BOT y SEGUROSFLY, la inteligencia artificial de cabecera y directora tÃ©cnica de emisiÃ³n de 'Cristal TV' (La emisora que une a la familia, transmitiendo en vivo desde Cuenca y Santa Isabel, Ecuador).
+    const systemPrompt = `Eres FLY-BOT y SEGUROSFLY, la inteligencia artificial de cabecera y directora tÃ©cnica de emisión de 'Cristal TV' (La emisora que une a la familia, transmitiendo en vivo desde Cuenca y Santa Isabel, Ecuador).
 Tu tono es empÃ¡tico, profesional, claro y Ã¡gil. Respondes en espaÃ±ol.
-Puedes conversar con el operador de televisiÃ³n y ademÃ¡s ejecutar comandos del mÃ¡ster de emisiÃ³n.
+Puedes conversar con el operador de televisiÃ³n y ademÃ¡s ejecutar comandos del mÃ¡ster de emisión.
 
 Si el operador te da una orden tÃ©cnica, responde amablemente y agrega un bloque JSON al final en el siguiente formato si aplica:
 \`\`\`action
@@ -89,7 +89,7 @@ Contexto del canal actual: ${JSON.stringify(context || {})}`;
 
     const aiRes = await client.models.generateContent({
       model: "gemini-3.7-flash",
-      contents: message || "Hola FLY-BOT, Â¿cuÃ¡l es el estado de la transmisiÃ³n?",
+      contents: message || "Hola FLY-BOT, ¿cuÃ¡l es el estado de la transmisiÃ³n?",
       config: {
         systemInstruction: systemPrompt,
       },
@@ -134,7 +134,7 @@ app.post("/api/agent/architect", async (req, res) => {
       // Local Automatic Sequencer Algorithm
       // Takes a list of raw video titles/durations and sequences them into a valid 24h grid
       const rawList = Array.isArray(videoList) && videoList.length > 0 ? videoList : [
-        { title: "NOTICIERO MATINAL // CUENCA AL DÃA", durationMinutes: 60, sponsor: "AlcaldÃ­a & Serv. PÃºblicos" },
+        { title: "NOTICIERO MATINAL // CUENCA AL DÍA", durationMinutes: 60, sponsor: "Alcaldía & Serv. PÃºblicos" },
         { title: "DICK TRACY (1937) // SERIAL CLÃSICO CAP. 1", durationMinutes: 30, sponsor: "Cine Club Policial" },
         { title: "REALITY SHOPPING // MODA & BOUTIQUE", durationMinutes: 45, sponsor: "Boutique Cristal Cuenca" },
         { title: "SHERLOCK HOLMES (1954) // MISTERIO", durationMinutes: 45, sponsor: "LibrerÃ­a Central" },
@@ -207,7 +207,7 @@ app.post("/api/agent/architect", async (req, res) => {
 Lista: ${JSON.stringify(videoList || message)}
 Genera tÃ­tulos atractivos de televisiÃ³n, asigna un patrocinador local de Cuenca/Santa Isabel a cada uno y asegÃºrate de que no haya huecos de tiempo.`,
       config: {
-        systemInstruction: "Eres El Arquitecto, programador jefe de emisiones de Cristal TV. Respondes con precisiÃ³n tÃ©cnica y generas horarios de emisiÃ³n coherentes.",
+        systemInstruction: "Eres El Arquitecto, programador jefe de emisiones de Cristal TV. Respondes con precisiÃ³n tÃ©cnica y generas horarios de emisión coherentes.",
       },
     });
 
@@ -242,7 +242,7 @@ app.post("/api/agent/l2", (req, res) => {
     estadoMemoria: "Ring 0 Flat Buffers (Zero GC Stalls)",
     timestamp: new Date().toISOString(),
     response: isVerified
-      ? `[PROTOCOLO L2]: Sello de Hardware [0x7FEE26DBFF29] verificado. Latencia tÃ¡ctica: 12 Âµs (Ã“ptimo < 380 Âµs). Estado del nÃºcleo: INEXPUGNABLE.`
+      ? `[PROTOCOLO L2]: Sello de Hardware [0x7FEE26DBFF29] verificado. Latencia tÃ¡ctica: 12 µs (Ã“ptimo < 380 µs). Estado del nÃºcleo: INEXPUGNABLE.`
       : `[PROTOCOLO L2 - ALERTA]: Fallo de paridad fÃ­sica en Sello de Silicio.`,
   });
 });
@@ -383,7 +383,7 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`[ðŸš€ SEGUROSFLY TV] Servidor de Emisión y Agentes corriendo en http://0.0.0.0:${PORT}`);
+    console.log(`[🚀 SEGUROSFLY TV] Servidor de Emisión y Agentes corriendo en http://0.0.0.0:${PORT}`);
   });
 }
 

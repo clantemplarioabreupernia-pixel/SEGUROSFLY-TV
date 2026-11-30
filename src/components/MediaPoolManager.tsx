@@ -41,7 +41,7 @@ const LOCAL_SPONSORS_PRESETS: LocalSponsorSpot[] = [
     duration: '00:30',
     durationSeconds: 30,
     url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'La seÃ±al que une al Austro Ecuatoriano.',
+    tagline: 'La señal que une al Austro Ecuatoriano.',
   },
 ];
 
@@ -138,7 +138,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   ? 'bg-emerald-950 text-emerald-300 border-emerald-500'
                   : 'bg-gray-900 text-gray-400 border-gray-700'
               }`}
-              title="Al terminar el comercial, regresa automÃ¡ticamente la seÃ±al al estudio (CAM 1)"
+              title="Al terminar el comercial, regresa automÃ¡ticamente la señal al estudio (CAM 1)"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>{autoReturnToStudio ? 'AUTO-RETORNO AL ESTUDIO (ON)' : 'AUTO-RETORNO (OFF)'}</span>
@@ -146,7 +146,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
           )}
 
           <span className="text-xs text-purple-300 bg-purple-950/60 px-2.5 py-1 rounded border border-purple-800">
-            SEÃ‘AL 4: MEDIA
+            SEÑAL 4: MEDIA
           </span>
         </div>
       </div>
@@ -156,7 +156,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-xs font-black text-amber-400 uppercase flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-amber-400" />
-            RONDA RÃPIDA DE ANUNCIANTES DEL VALLE (PAUTA LOCAL SANTA ISABEL)
+            RONDA RÁPIDA DE ANUNCIANTES DEL VALLE (PAUTA LOCAL SANTA ISABEL)
           </span>
           <span className="text-[10px] text-gray-500">1-CLIC LANZAMIENTO EN AIRE</span>
         </div>
@@ -239,7 +239,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
                   <option value="NOVELA">ðŸŽ­ CAPÃTULO DE TELENOVELA / SERIE</option>
                   <option value="NOTICIA">ðŸ“° NOTICIERO EDITADO / REPORTAJE</option>
                   <option value="DOCUMENTAL">ðŸŒ DOCUMENTAL / EXPEDICIONES</option>
-                  <option value="COMERCIAL">ðŸ“¢ SPOT PUBLICITARIO / ANUNCIO LOCAL</option>
+                  <option value="COMERCIAL">📢 SPOT PUBLICITARIO / ANUNCIO LOCAL</option>
                   <option value="PROMO">â­ PROMO / IDENTIFICADOR DE CANAL</option>
                   <option value="INTRO">ðŸŽµ CORTINILLA / INTRODUCCIÃ“N</option>
                 </select>

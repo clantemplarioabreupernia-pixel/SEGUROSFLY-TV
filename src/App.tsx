@@ -67,13 +67,13 @@ const INITIAL_MEDIA_CLIPS: MediaClip[] = [
 const INITIAL_TICKER_ITEMS: TickerItem[] = [
   {
     id: 't-1',
-    text: 'ðŸš€ SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N Y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN',
+    text: '🚀 SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÓN Y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN',
     category: 'NOTICIA',
     active: true,
   },
   {
     id: 't-2',
-    text: 'âš¡ CRÃ“NICAS DE LA IA: ANÃLISIS DE INGENIERÃA EN ARQUITECTURAS CLOUD, GEMINI ENTERPRISE & GOOGLE FOR DEVELOPERS POR JAVIER ABREU (GOOGLE CLOUD INNOVATOR & KNIGHT CENTER)',
+    text: '⚡ CRÓNICAS DE LA IA: ANÃLISIS DE INGENIERÃA EN ARQUITECTURAS CLOUD, GEMINI ENTERPRISE & GOOGLE FOR DEVELOPERS POR JAVIER ABREU (GOOGLE CLOUD INNOVATOR & KNIGHT CENTER)',
     category: 'COMUNICADO',
     active: true,
   },
@@ -85,7 +85,7 @@ const INITIAL_TICKER_ITEMS: TickerItem[] = [
   },
   {
     id: 't-4',
-    text: 'ðŸ“Š PERIODISMO DE DATOS Y FACT-CHECKING CON HERRAMIENTAS GOOGLE NEWS INITIATIVE (GNI) Y PINPOINT // DERECHO AL DESARROLLO INTELECTUAL Y LIBERTAD DE INFORMACIÃ“N',
+    text: '📊 PERIODISMO DE DATOS Y FACT-CHECKING CON HERRAMIENTAS GOOGLE NEWS INITIATIVE (GNI) Y PINPOINT // DERECHO AL DESARROLLO INTELECTUAL Y LIBERTAD DE INFORMACIÃ“N',
     category: 'COMUNICADO',
     active: true,
   },
@@ -94,14 +94,14 @@ const INITIAL_TICKER_ITEMS: TickerItem[] = [
 const generateDefault15DaySchedule = (): ScheduleItem[] => {
   const items: ScheduleItem[] = [];
 
-  // Plantilla oficial cientÃ­fica de 24 horas y 15 dÃ­as
+  // Plantilla oficial cientÃ­fica de 24 horas y 15 días
   const baseDayTemplates = [
     {
       time: '06:00',
       title: 'HIMNO NACIONAL DEL ECUADOR & APERTURA CÃVICA CIENTÃFICA',
       type: 'ESPECIAL' as const,
       desc: 'Cadena oficial de apertura cÃ­vica con los sÃ­mbolos patrios de la RepÃºblica del Ecuador para inicio de jornada',
-      sponsor: 'SEGUROSFLY TV - ProducciÃ³n Central',
+      sponsor: 'SEGUROSFLY TV - Producción Central',
       mediaUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
       videoFileName: 'HIMNO_NACIONAL_ECUADOR.MP4',
       videoDuration: '03:30',
@@ -142,7 +142,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-sol-1',
-          title: 'PARTE 1: TELEMETRÃA DEL OBSERVATORIO DE DINÃMICA SOLAR (SDO)',
+          title: 'PARTE 1: TELEMETRÍA DEL OBSERVATORIO DE DINÃMICA SOLAR (SDO)',
           type: 'PROGRAMA' as const,
           duration: '10:00',
           durationSeconds: 600,
@@ -317,7 +317,7 @@ const generateDefault15DaySchedule = (): ScheduleItem[] => {
       items: [
         {
           id: 'clip-noaa-1',
-          title: 'NOAA // DINÃMICA CLIMÃTICA Y TELEMETRÃA GEOESTACIONARIA',
+          title: 'NOAA // DINÃMICA CLIMÃTICA Y TELEMETRÍA GEOESTACIONARIA',
           type: 'PROGRAMA' as const,
           duration: '45:00',
           durationSeconds: 2700,
@@ -482,7 +482,7 @@ export default function App() {
     return 'segurosfly-tv-live';
   });
 
-  // Master Video Switcher state (Defaults to ProgramaciÃ³n / Cine for continuous 24/7 broadcast)
+  // Master Video Switcher state (Defaults to Programación / Cine for continuous 24/7 broadcast)
   const [pgmSourceId, setPgmSourceId] = useState<SourceId>('external');
   const [pvwSourceId, setPvwSourceId] = useState<SourceId>('cam1');
   const [pipSourceId, setPipSourceId] = useState<SourceId>('cam2');
@@ -495,13 +495,13 @@ export default function App() {
 
   // Mobile WebRTC Reporter Connection State on Master Studio
   const [isPhoneConnected, setIsPhoneConnected] = useState<boolean>(false);
-  const [mobileReporterName, setMobileReporterName] = useState<string>('REPORTERO MÃ“VIL (CALLE)');
+  const [mobileReporterName, setMobileReporterName] = useState<string>('REPORTERO MÓVIL (CALLE)');
   const [mobileReporterLocation, setMobileReporterLocation] = useState<string>('COBERTURA MUNDIAL 24/7');
   const masterPeerRef = useRef<Peer | null>(null);
   const activeCallRef = useRef<MediaConnection | null>(null);
   const activeDataConnRef = useRef<DataConnection | null>(null);
 
-  // Video Elements Map for Canvas Engine (cam1: PC Studio, cam2: Mobile, external: ProgramaciÃ³n/Cine, media: Comerciales)
+  // Video Elements Map for Canvas Engine (cam1: PC Studio, cam2: Mobile, external: Programación/Cine, media: Comerciales)
   const sourcesMapRef = useRef<Map<SourceId, HTMLVideoElement | null>>(new Map());
 
   // Character Generator state (loads saved state if available)
@@ -514,7 +514,7 @@ export default function App() {
       enabled: true,
       title: 'SEGUROSFLY // MAS QUE UN SEGURO DE VIAJE',
       subtitle: 'INVESTIGADOR & DESARROLLADOR DE SOFTWARE // GOOGLE CLOUD INNOVATOR & KNIGHT CENTER',
-      location: 'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N & DIVULGACIÃ“N',
+      location: 'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÓN & DIVULGACIÃ“N',
       theme: 'SEGUROSFLY',
       maskHeight: 'tall_broadcast',
     };
@@ -542,7 +542,7 @@ export default function App() {
     });
   }, []);
 
-  // 15-Day TV Grid Schedule state with localStorage persistence (PROGRAMACIÃ“N / CINE / SERIES)
+  // 15-Day TV Grid Schedule state with localStorage persistence (PROGRAMACIÓN / CINE / SERIES)
   const [scheduleItems, setScheduleItems] = useState<ScheduleItem[]>(() => {
     try {
       const saved = localStorage.getItem('segurosfly_tv_schedule_v1');
@@ -595,12 +595,12 @@ export default function App() {
     } catch (_) {}
   }, [tickerItems]);
 
-  // Audio Console state (Cam 1: PC, Cam 2: MÃ³vil, External: ProgramaciÃ³n & Cine, Media: Comerciales / Ads, Master)
+  // Audio Console state (Cam 1: PC, Cam 2: Móvil, External: Programación & Cine, Media: Comerciales / Ads, Master)
   const [audioChannels, setAudioChannels] = useState<AudioChannelState[]>([
     { id: 'cam1', label: 'CAM 1 // ESTUDIO PC', volume: 0.9, muted: false, solo: false },
-    { id: 'cam2', label: 'CAM 2 // REPORTERO MÃ“VIL', volume: 0.9, muted: false, solo: false },
-    { id: 'external', label: 'SEÃ‘AL 3 // PROGRAMACIÃ“N & CINE', volume: 0.85, muted: false, solo: false },
-    { id: 'media', label: 'SEÃ‘AL 4 // COMERCIALES / SPOTS', volume: 0.9, muted: true, solo: false },
+    { id: 'cam2', label: 'CAM 2 // REPORTERO MÓVIL', volume: 0.9, muted: false, solo: false },
+    { id: 'external', label: 'SEÑAL 3 // PROGRAMACIÓN & CINE', volume: 0.85, muted: false, solo: false },
+    { id: 'media', label: 'SEÑAL 4 // COMERCIALES / SPOTS', volume: 0.9, muted: true, solo: false },
     { id: 'master', label: 'MASTER MIXER // SALA PGM', volume: 1.0, muted: false, solo: false },
   ]);
 
@@ -710,11 +710,11 @@ export default function App() {
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 36px monospace';
       ctx.textAlign = 'center';
-      ctx.fillText('CAM 2 // REPORTERO MÃ“VIL', 640, 520);
+      ctx.fillText('CAM 2 // REPORTERO MÓVIL', 640, 520);
 
       ctx.fillStyle = '#00ffcc';
       ctx.font = 'bold 22px monospace';
-      ctx.fillText('ESPERANDO CONEXIÃ“N WEBRTC (ESCANEA EL QR CON EL TELÃ‰FONO)', 640, 560);
+      ctx.fillText('ESPERANDO CONEXIÓN WEBRTC (ESCANEA EL QR CON EL TELÃ‰FONO)', 640, 560);
 
       ctx.fillStyle = '#94a3b8';
       ctx.font = '18px monospace';
@@ -910,7 +910,7 @@ export default function App() {
         setIsMicActive(true);
       })
       .catch((err) => {
-        console.warn('CÃ¡mara/MicrÃ³fono de PC no detectados en inicio:', err);
+        console.warn('Cámara/Micrófono de PC no detectados en inicio:', err);
         videoCam1.src = 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
         videoCam1.loop = true;
         videoCam1.play().catch(() => {});
@@ -926,7 +926,7 @@ export default function App() {
     sourcesMapRef.current.set('cam2', videoCam2);
     resetCam2ToStandby();
 
-    // 3. Setup SEÃ‘AL 3 Video (PROGRAMACIÃ“N, CINE, SERIES, NOVELAS, DOCUMENTALES)
+    // 3. Setup SEÑAL 3 Video (PROGRAMACIÓN, CINE, SERIES, NOVELAS, DOCUMENTALES)
     const videoExt = document.createElement('video');
     videoExt.autoplay = true;
     videoExt.muted = !isAudioUnmuted;
@@ -941,7 +941,7 @@ export default function App() {
     videoExt.play().catch(() => {});
     sourcesMapRef.current.set('external', videoExt);
 
-    // 4. Setup SEÃ‘AL 4 Video (COMERCIALES, SPOTS 15-30s, ANUNCIOS LOCALES, PAUTA)
+    // 4. Setup SEÑAL 4 Video (COMERCIALES, SPOTS 15-30s, ANUNCIOS LOCALES, PAUTA)
     const videoMedia = document.createElement('video');
     videoMedia.autoplay = true;
     videoMedia.muted = true;
@@ -950,7 +950,7 @@ export default function App() {
     videoMedia.src = INITIAL_MEDIA_CLIPS[0].url;
     videoMedia.onended = () => {
       if (autoReturnToStudio) {
-        // Return smoothly to programming on SEÃ‘AL 3 if program is active, otherwise study CAM 1
+        // Return smoothly to programming on SEÑAL 3 if program is active, otherwise study CAM 1
         setPgmSourceId(currentlyPlayingItemId ? 'external' : 'cam1');
         const progVid = sourcesMapRef.current.get('external');
         if (progVid) progVid.muted = !isAudioUnmuted;
@@ -1071,7 +1071,7 @@ export default function App() {
             }
 
             setIsPhoneConnected(true);
-            const metaName = (incomingCall.metadata && incomingCall.metadata.name) || 'REPORTERO MÃ“VIL (CALLE)';
+            const metaName = (incomingCall.metadata && incomingCall.metadata.name) || 'REPORTERO MÓVIL (CALLE)';
             const metaLoc = (incomingCall.metadata && incomingCall.metadata.location) || 'ASISTENCIA INTERNACIONAL +190 PAISES';
             setMobileReporterName(metaName);
             setMobileReporterLocation(metaLoc);
@@ -1080,7 +1080,7 @@ export default function App() {
             setLowerThird((prev) => ({
               ...prev,
               title: metaName.toUpperCase(),
-              subtitle: 'REPORTERO DE EXTERIORES EN VIVO // ENLACE MÃ“VIL',
+              subtitle: 'REPORTERO DE EXTERIORES EN VIVO // ENLACE MÓVIL',
               location: metaLoc.toUpperCase(),
             }));
 
@@ -1225,7 +1225,7 @@ export default function App() {
     setPvwSourceId(prevPgm);
   };
 
-  // Play clip on air from COMERCIALES (SEÃ‘AL 4) with clean audio and countdown
+  // Play clip on air from COMERCIALES (SEÑAL 4) with clean audio and countdown
   const handlePlayClipOnAir = (clip: MediaClip) => {
     setActiveClipId(clip.id);
     const mediaVideo = sourcesMapRef.current.get('media');
@@ -1237,7 +1237,7 @@ export default function App() {
       mediaVideo.onended = () => {
         setActiveClipId(null);
         if (autoReturnToStudio) {
-          // If a program was playing on SEÃ‘AL 3, return to it seamlessly!
+          // If a program was playing on SEÑAL 3, return to it seamlessly!
           setPgmSourceId(currentlyPlayingItemId ? 'external' : 'cam1');
           const extVideo = sourcesMapRef.current.get('external');
           if (extVideo) {
@@ -1258,7 +1258,7 @@ export default function App() {
     setPgmSourceId('media');
     setLayoutMode('full');
 
-    // AFV Audio Follows Video: Unmute Media (SEÃ‘AL 4), Mute others
+    // AFV Audio Follows Video: Unmute Media (SEÑAL 4), Mute others
     setAudioChannels((prev) =>
       prev.map((c) => {
         if (c.id === 'media') return { ...c, muted: false, volume: 1 };
@@ -1270,13 +1270,13 @@ export default function App() {
       enabled: true,
       title: clip.title,
       subtitle: clip.sponsor ? `PAUTA COMERCIAL // ${clip.sponsor}` : `ESPACIO PUBLICITARIO // ${clip.category}`,
-      location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
+      location: 'SEGUROSFLY TV — ASISTENCIA INTERNACIONAL +190 PAISES',
       theme: 'SEGUROSFLY',
       maskHeight: 'tall_broadcast',
     });
   };
 
-  // Direct Playout of Scheduled Program from PROGRAMACIÃ“N & CINE (SEÃ‘AL 3)
+  // Direct Playout of Scheduled Program from PROGRAMACIÓN & CINE (SEÑAL 3)
   const handleDirectPlayScheduleItem = (item: ScheduleItem, specificClip?: ScheduleClipItem) => {
     const progVideo = sourcesMapRef.current.get('external');
     const targetClip = specificClip || item.items?.[0];
@@ -1299,7 +1299,7 @@ export default function App() {
       progVideo.muted = false;
       progVideo.volume = 1;
       
-      // Auto-chaining event on SEÃ‘AL 3: plays next clip in block or next movie seamlessly
+      // Auto-chaining event on SEÑAL 3: plays next clip in block or next movie seamlessly
       progVideo.onended = () => {
         if (playoutMode === 'loop' || (playoutMode as string) === 'autopilot') {
           handlePlayNextInSequence(item.id, targetClip?.id);
@@ -1319,7 +1319,7 @@ export default function App() {
     setPgmSourceId('external');
     setLayoutMode('full');
 
-    // AFV Audio Follows Video: Unmute External (SEÃ‘AL 3 - ProgramaciÃ³n), Mute other channels
+    // AFV Audio Follows Video: Unmute External (SEÑAL 3 - Programación), Mute other channels
     setAudioChannels((prev) =>
       prev.map((c) => {
         if (c.id === 'external') return { ...c, muted: false, volume: 0.9 };
@@ -1330,14 +1330,14 @@ export default function App() {
     setLowerThird({
       enabled: true,
       title: targetTitle,
-      subtitle: targetSponsor ? `AUSPICIA: ${targetSponsor} // EN VIVO` : (item.description || 'PROGRAMACIÃ“N CONTINUA 24/7'),
-      location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
+      subtitle: targetSponsor ? `AUSPICIA: ${targetSponsor} // EN VIVO` : (item.description || 'PROGRAMACIÓN CONTINUA 24/7'),
+      location: 'SEGUROSFLY TV — ASISTENCIA INTERNACIONAL +190 PAISES',
       theme: 'SEGUROSFLY',
       maskHeight: 'tall_broadcast',
     });
   };
 
-  // Play next clip in current block, or move to next block (or loop around) on SEÃ‘AL 3
+  // Play next clip in current block, or move to next block (or loop around) on SEÑAL 3
   const handlePlayNextInSequence = (currentItemId: string, currentClipId?: string) => {
     const currentItemIndex = scheduleItems.findIndex((i) => i.id === currentItemId);
     if (currentItemIndex === -1 && scheduleItems.length > 0) {
@@ -1547,8 +1547,8 @@ export default function App() {
             <div className="flex items-center gap-2 text-left">
               <span className="text-xl">ðŸ”‡</span>
               <div>
-                <strong className="text-red-300 uppercase">Audio silenciado por polÃ­ticas del navegador:</strong>
-                <p className="text-[11px] text-gray-300">Haz clic en el botÃ³n verde para escuchar la previa y la emisiÃ³n en vivo con sonido real.</p>
+                <strong className="text-red-300 uppercase">Audio silenciado por políticas del navegador:</strong>
+                <p className="text-[11px] text-gray-300">Haz clic en el botón verde para escuchar la previa y la emisión en vivo con sonido real.</p>
               </div>
             </div>
             <button
@@ -1571,7 +1571,7 @@ export default function App() {
           {/* ========================================================================= */}
           <div className="lg:col-span-6 flex flex-col gap-3 text-center">
             
-            {/* 1. MASTER MULTIVIEWER (MATRIZ DE FUENTES CAM 1, CAM 2, SEÃ‘AL 3, MEDIA 4) */}
+            {/* 1. MASTER MULTIVIEWER (MATRIZ DE FUENTES CAM 1, CAM 2, SEÑAL 3, MEDIA 4) */}
             <Multiviewer
               pgmSourceId={pgmSourceId}
               pvwSourceId={pvwSourceId}
@@ -1668,9 +1668,9 @@ export default function App() {
               onSetSoldOutOnAir={(productName) => {
                 setLowerThird({
                   enabled: true,
-                  title: `ðŸ”´ Â¡VENDIDO / APARTADO! â€” ${productName}`,
+                  title: `ðŸ”´ ¡VENDIDO / APARTADO! — ${productName}`,
                   subtitle: 'GRACIAS POR SU PREFERENCIA // SIGUIENTE PIEZA EN PANTALLA',
-                  location: 'CUENCA â€” EN VIVO',
+                  location: 'CUENCA — EN VIVO',
                   theme: 'gold',
                   maskHeight: 'tall_broadcast',
                   productBadge: 'VENDIDO',
@@ -1680,8 +1680,8 @@ export default function App() {
                 setLowerThird({
                   enabled: true,
                   title: msg,
-                  subtitle: 'INTERACCIÃ“N EN VIVO MULTIREDES (TIKTOK / INSTAGRAM / FACEBOOK)',
-                  location: 'CUENCA â€” EN VIVO',
+                  subtitle: 'INTERACCIÓN EN VIVO MULTIREDES (TIKTOK / INSTAGRAM / FACEBOOK)',
+                  location: 'CUENCA — EN VIVO',
                   theme: 'SEGUROSFLY',
                   maskHeight: 'tall_broadcast',
                 });
@@ -1705,7 +1705,7 @@ export default function App() {
               </div>
             )}
 
-            {/* 3. CONSOLA DE NARRACIÃ“N EN VIVO // CÃMARA Y MICRÃ“FONO DE PC */}
+            {/* 3. CONSOLA DE NARRACIÓN EN VIVO // CÁMARA Y MICRÓFONO DE PC */}
             <StudioCamNarrationBar
               onAttachStreamToCam1={handleAttachStreamToCam1}
               pvwSourceId={pvwSourceId}
@@ -1718,7 +1718,7 @@ export default function App() {
               onSetLayout={setLayoutMode}
             />
 
-            {/* 4. EL TELAR SEGUROSFLY // CUADRO DE MANDO UNIFICADO DE AGENTES & INGESTA RÃPIDA */}
+            {/* 4. EL TELAR SEGUROSFLY // CUADRO DE MANDO UNIFICADO DE AGENTES & INGESTA RÁPIDA */}
             <SEGUROSFLYUnifiedAgentPanel
               onSwitchPgmSource={(src) => setPgmSourceId(src)}
               onTriggerCommercialBreak={(dur) => {
@@ -1732,7 +1732,7 @@ export default function App() {
               isPhoneConnected={isPhoneConnected}
             />
 
-            {/* 5. MÃ“DULO ÃšNICO: PARRILLA & VIDEOTECA MAESTRA CON GESTIÃ“N LIBRE DÃA A DÃA */}
+            {/* 5. MÃ“DULO ÃšNICO: PARRILLA & VIDEOTECA MAESTRA CON GESTIÓN LIBRE DÍA A DÍA */}
             <UnifiedBroadcastScheduleManager
               onScheduleUpdated={(items) => setScheduleItems(items)}
               onPlayDirectVideo={(url, title, sponsor, category) => {
@@ -1748,8 +1748,8 @@ export default function App() {
                 setLowerThird({
                   enabled: true,
                   title: title,
-                  subtitle: sponsor ? `AUSPICIA: ${sponsor}` : (category ? `GÃ‰NERO: ${category}` : 'SEGUROSFLY TV â€” EN VIVO'),
-                  location: 'CUENCA â€” SANTA ISABEL',
+                  subtitle: sponsor ? `AUSPICIA: ${sponsor}` : (category ? `GÉNERO: ${category}` : 'SEGUROSFLY TV — EN VIVO'),
+                  location: 'CUENCA — SANTA ISABEL',
                   theme: 'SEGUROSFLY',
                   maskHeight: 'tall_broadcast',
                 });
@@ -1830,12 +1830,12 @@ export default function App() {
           <div className="flex items-center gap-2 text-left">
             <span className="w-2 h-2 rounded-full bg-yellow-400 animate-ping"></span>
             <span>
-              <strong className="text-white font-bold">SEGUROSFLY TV</strong> â€” ASISTENCIA AL VIAJERO +190 PAISES</span>
+              <strong className="text-white font-bold">SEGUROSFLY TV</strong> — ASISTENCIA AL VIAJERO +190 PAISES</span>
           </div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400">
             <span>CURADURÃA PERIODÃSTICA: <strong className="text-yellow-400">JAVIER ALBERTO ABREU & SEGUROSFLY PERNIA</strong></span>
             <span>|</span>
-            <span>PRODUCCIÃ“N: <strong className="text-purple-300">GRUPO FAMILIAR FLY GROUP CORP</strong></span>
+            <span>PRODUCCIÓN: <strong className="text-purple-300">GRUPO FAMILIAR FLY GROUP CORP</strong></span>
             <span>|</span>
             <span className="text-emerald-400 font-bold">1080p 60FPS</span>
           </div>

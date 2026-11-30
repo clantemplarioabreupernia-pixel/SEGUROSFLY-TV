@@ -40,13 +40,13 @@ export const CleanBroadcastPopoutView: React.FC = () => {
     enabled: true,
     title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
     subtitle: 'CURADURÃA PERIODÃSTICA: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA // KNIGHT CENTER & GOOGLE CLOUD',
-    location: 'CUENCA â€” ECUADOR // SEÃ‘AL AEROESPACIAL 24/7',
+    location: 'CUENCA — ECUADOR // SEÑAL AEROESPACIAL 24/7',
     theme: 'SEGUROSFLY',
     maskHeight: 'tall_broadcast',
   });
 
   const [tickerText, setTickerText] = useState(
-    'ðŸš€ SEGUROSFLY TV 2.5 // CANAL OFICIAL DE ASISTENCIA AL VIAJERO 24/7'
+    '🚀 SEGUROSFLY TV 2.5 // CANAL OFICIAL DE ASISTENCIA AL VIAJERO 24/7'
   );
   const [tickerOffset, setTickerOffset] = useState(0);
 

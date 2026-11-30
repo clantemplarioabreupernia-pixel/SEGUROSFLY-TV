@@ -32,7 +32,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
   onClose,
   onConnectCustomStream,
   isPhoneConnected = false,
-  reporterName = 'CAM 2 // REPORTERO MÃ“VIL',
+  reporterName = 'CAM 2 // REPORTERO MÓVIL',
   roomId = 'SEGUROSFLY-tv-central',
   onChangeRoomId,
 }) => {
@@ -112,14 +112,14 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
           <div className="flex items-center gap-2">
             <Smartphone className="w-5 h-5 text-emerald-400 animate-pulse" />
             <h2 className="text-white font-black text-sm sm:text-base uppercase tracking-wider">
-              ENLACE MÃ“VIL â‡„ PC // CAM 2
+              ENLACE MÓVIL â‡„ PC // CAM 2
             </h2>
           </div>
 
           {isPhoneConnected ? (
             <span className="bg-emerald-500 text-black text-[10px] font-black px-2.5 py-1 rounded-full flex items-center gap-1 shadow-[0_0_12px_rgba(16,185,129,0.8)]">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>MÃ“VIL EN VIVO</span>
+              <span>MÓVIL EN VIVO</span>
             </span>
           ) : (
             <span className="bg-amber-950/80 text-amber-300 border border-amber-600/80 text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1">
@@ -177,7 +177,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
         )}
 
         <p className="text-xs text-gray-300 leading-relaxed mb-4">
-          Transmite la cÃ¡mara y micrÃ³fono de cualquier celular directamente a la PC en <strong className="text-emerald-400">CAM 2</strong> con video de retorno de estudio bidireccional y latencia ultra baja.
+          Transmite la cámara y micrÃ³fono de cualquier celular directamente a la PC en <strong className="text-emerald-400">CAM 2</strong> con video de retorno de estudio bidireccional y latencia ultra baja.
         </p>
 
         {/* QR Code and Quick Scan Box */}
@@ -203,7 +203,7 @@ export const MobileCameraModal: React.FC<MobileCameraModalProps> = ({
               1. ESCANEA EL CÃ“DIGO QR CON EL CELULAR
             </span>
             <p className="text-gray-300 text-[11px] leading-relaxed">
-              Abre la cÃ¡mara de tu telÃ©fono y enfoca este cÃ³digo QR. Se abrirÃ¡ la consola mÃ³vil en vivo y se enlazarÃ¡ automÃ¡ticamente con esta PC.
+              Abre la cámara de tu telÃ©fono y enfoca este cÃ³digo QR. Se abrirÃ¡ la consola móvil en vivo y se enlazarÃ¡ automÃ¡ticamente con esta PC.
             </p>
             <div className="flex items-center gap-2 pt-1">
               <button

@@ -253,7 +253,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
       // Extract Track Label
       const audioTrack = stream.getAudioTracks()[0];
       if (audioTrack) {
-        setActiveMicLabel(audioTrack.label || 'MicrÃ³fono Predeterminado del Sistema');
+        setActiveMicLabel(audioTrack.label || 'Micrófono Predeterminado del Sistema');
       }
 
       onAttachStreamToCam1(stream);
@@ -268,15 +268,15 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
 
       if (errorMsg === 'NotAllowedError' || errorMsg === 'PermissionDeniedError') {
         setMicError(
-          'âŒ Permiso denegado: El navegador bloqueÃ³ el acceso al micrÃ³fono. Haz clic en el Ã­cono del candado o cÃ¡mara en la barra de direcciones de tu navegador y selecciona "Permitir".'
+          'âŒ Permiso denegado: El navegador bloqueÃ³ el acceso al micrÃ³fono. Haz clic en el Ã­cono del candado o cámara en la barra de direcciones de tu navegador y selecciona "Permitir".'
         );
       } else if (errorMsg === 'NotFoundError' || errorMsg === 'DevicesNotFoundError') {
         setMicError(
-          'âš ï¸ MicrÃ³fono no encontrado: No se detectÃ³ ningÃºn micrÃ³fono conectado a tu computadora o estÃ¡ desconectado fÃ­sicamente.'
+          'âš ï¸ Micrófono no encontrado: No se detectÃ³ ningÃºn micrÃ³fono conectado a tu computadora o estÃ¡ desconectado fÃ­sicamente.'
         );
       } else if (errorMsg === 'NotReadableError' || errorMsg === 'TrackStartError') {
         setMicError(
-          'ðŸ”’ MicrÃ³fono ocupado: Otra aplicaciÃ³n (Zoom, Meet, Teams o Discord) estÃ¡ usando el micrÃ³fono en este momento. CiÃ©rrala y reintenta.'
+          'ðŸ”’ Micrófono ocupado: Otra aplicaciÃ³n (Zoom, Meet, Teams o Discord) estÃ¡ usando el micrÃ³fono en este momento. CiÃ©rrala y reintenta.'
         );
       } else {
         // If video failed, attempt fallback to audio only
@@ -373,7 +373,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
         <div className="flex items-center gap-2">
           <Radio className="w-5 h-5 text-emerald-400 animate-pulse" />
           <h2 className="text-white font-black text-xs sm:text-sm uppercase tracking-widest flex items-center gap-2">
-            <span>CONSOLA & DIAGNÃ“STICO DE MICRÃ“FONO (ESTUDIO CENTRAL)</span>
+            <span>CONSOLA & DIAGNÓSTICO DE MICRÓFONO (ESTUDIO CENTRAL)</span>
             <span className="bg-emerald-950 text-emerald-400 border border-emerald-700 text-[10px] px-2 py-0.5 rounded font-bold hidden sm:inline">
               NARRADOR / PRESENTADOR
             </span>
@@ -411,7 +411,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
           <div className="text-gray-300 font-bold text-xs uppercase flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-yellow-400">
               <Mic className="w-4 h-4" />
-              1. CONEXIÃ“N DEL MICRÃ“FONO
+              1. CONEXIÓN DEL MICRÓFONO
             </span>
             {isMicActive && (
               <span
@@ -454,7 +454,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
               >
                 {availableMics.map((mic, idx) => (
                   <option key={mic.deviceId || idx} value={mic.deviceId}>
-                    {mic.label || `MicrÃ³fono ${idx + 1} (${mic.deviceId.slice(0, 8)}...)`}
+                    {mic.label || `Micrófono ${idx + 1} (${mic.deviceId.slice(0, 8)}...)`}
                   </option>
                 ))}
               </select>
@@ -470,10 +470,10 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.5)]'
                   : 'bg-[#181828] hover:bg-[#252540] text-yellow-400 hover:text-white border border-cyan-700/60'
               }`}
-              title="Activar Ãºnicamente el micrÃ³fono para narrar sin abrir la cÃ¡mara web"
+              title="Activar Ãºnicamente el micrÃ³fono para narrar sin abrir la cámara web"
             >
               <Mic className="w-3.5 h-3.5 text-yellow-400" />
-              <span>ðŸŽ™ï¸ SOLO MIC</span>
+              <span>🎙️ï¸ SOLO MIC</span>
             </button>
 
             <button
@@ -483,19 +483,19 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
                   ? 'bg-blue-600 hover:bg-blue-500 text-white border border-blue-300 shadow-[0_0_15px_rgba(0,85,255,0.5)]'
                   : 'bg-[#181828] hover:bg-[#252540] text-yellow-400 hover:text-white border border-cyan-700/60'
               }`}
-              title="Activar cÃ¡mara web y micrÃ³fono juntos para salir en vivo en video"
+              title="Activar cámara web y micrÃ³fono juntos para salir en vivo en video"
             >
               <Video className="w-3.5 h-3.5 text-yellow-400" />
-              <span>ðŸ“¹ CÃMARA + MIC</span>
+              <span>ðŸ“¹ CÁMARA + MIC</span>
             </button>
           </div>
 
           {/* Dynamic Real-time Audio VU Meter */}
           <div className="flex flex-col gap-1 mt-1">
             <div className="flex items-center justify-between text-[10px] text-gray-400 font-bold">
-              <span>NIVEL DE SEÃ‘AL ENTRADA:</span>
+              <span>NIVEL DE SEÑAL ENTRADA:</span>
               <span className="text-emerald-400">
-                {audioLevel === 0 ? 'SIN SEÃ‘AL' : `${audioLevel} dBFS`}
+                {audioLevel === 0 ? 'SIN SEÑAL' : `${audioLevel} dBFS`}
               </span>
             </div>
             <div className="w-full bg-gray-950 h-3 rounded overflow-hidden border border-gray-800 relative flex items-center p-0.5">
@@ -544,7 +544,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
             <div className="text-[10px] text-yellow-300 bg-yellow-950/60 p-2 rounded border border-yellow-700 flex items-start gap-1.5">
               <AlertCircle className="w-3.5 h-3.5 text-yellow-400 shrink-0 mt-0.5" />
               <span>
-                <strong>MicrÃ³fono conectado pero en silencio:</strong> Si estÃ¡s hablando y la barra
+                <strong>Micrófono conectado pero en silencio:</strong> Si estÃ¡s hablando y la barra
                 no sube, revisa si el cable tiene un switch de <em>MUTE</em> fÃ­sico o sube el volumen
                 del micrÃ³fono en los ajustes de sonido de tu sistema operativo.
               </span>
@@ -564,7 +564,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
           <div className="text-gray-300 font-bold text-xs uppercase flex items-center justify-between">
             <span className="flex items-center gap-1 text-yellow-400">
               <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
-              2. MODOS DE NARRACIÃ“N EN VIVO (CONMUTACIÃ“N DIRECTA)
+              2. MODOS DE NARRACIÓN EN VIVO (CONMUTACIÓN DIRECTA)
             </span>
             <span className="text-[10px] text-gray-500">CANAL + VOZ DE ESTUDIO</span>
           </div>
@@ -689,7 +689,7 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
           <div className="flex items-center justify-between pb-2 border-b border-gray-800">
             <span className="text-yellow-400 font-bold flex items-center gap-1.5">
               <Wrench className="w-4 h-4" />
-              REPORTE DE DIAGNÃ“STICO DEL MICRÃ“FONO & ENTRADAS DE AUDIO
+              REPORTE DE DIAGNÓSTICO DEL MICRÓFONO & ENTRADAS DE AUDIO
             </span>
             <span className="text-[10px] text-gray-400">Tasa de Muestreo: {micSampleRate} Hz</span>
           </div>
@@ -701,14 +701,14 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
                 {activeMicLabel || (availableMics.length > 0 ? availableMics[0].label || 'Dispositivo de Entrada' : 'Ninguno seleccionado')}
               </strong>
               <span className="text-[10px] text-emerald-400 mt-1 block">
-                Total MicrÃ³fonos en PC: {availableMics.length}
+                Total Micrófonos en PC: {availableMics.length}
               </span>
             </div>
 
             <div className="bg-[#0f0f1c] p-2.5 rounded border border-gray-800">
-              <span className="text-gray-400 block text-[10px]">2. ESTADO DE SEÃ‘AL FÃSICA:</span>
+              <span className="text-gray-400 block text-[10px]">2. ESTADO DE SEÑAL FÃSICA:</span>
               <strong className={`block mt-0.5 ${audioLevel > 0 ? 'text-emerald-400' : 'text-yellow-400'}`}>
-                {isMicActive ? (audioLevel > 0 ? 'âœ… Recibiendo Ondas de Voz' : 'âš ï¸ En Silencio (0%)') : 'âŒ Desconectado / Inactivo'}
+                {isMicActive ? (audioLevel > 0 ? '✅ Recibiendo Ondas de Voz' : 'âš ï¸ En Silencio (0%)') : 'âŒ Desconectado / Inactivo'}
               </strong>
               <span className="text-[10px] text-gray-400 mt-1 block">
                 Pico MÃ¡ximo: {peakLevel}%
@@ -719,8 +719,8 @@ export const StudioCamNarrationBar: React.FC<StudioCamNarrationBarProps> = ({
               <span className="text-gray-400 block text-[10px]">3. GUÃA SI NO SE ESCUCHA:</span>
               <ul className="text-[10px] text-gray-300 list-disc list-inside space-y-0.5 mt-0.5">
                 <li>Revisa el conector jack 3.5mm o USB del micrÃ³fono.</li>
-                <li>Verifica si los auriculares tienen botÃ³n o rueda de mute.</li>
-                <li>En Windows: ConfiguraciÃ³n â†’ Privacidad â†’ MicrÃ³fono (Permitir).</li>
+                <li>Verifica si los auriculares tienen botón o rueda de mute.</li>
+                <li>En Windows: Configuración â†’ Privacidad â†’ Micrófono (Permitir).</li>
               </ul>
             </div>
           </div>

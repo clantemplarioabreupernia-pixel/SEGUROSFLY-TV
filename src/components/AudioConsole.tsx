@@ -66,7 +66,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                     ? 'bg-emerald-500 text-black font-black shadow-[0_0_10px_rgba(16,185,129,0.5)]'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Escuchar la seÃ±al seleccionada en Preview (Previa)"
+                title="Escuchar la señal seleccionada en Preview (Previa)"
               >
                 ðŸŸ¢ PREVIA (CUE)
               </button>
@@ -77,7 +77,7 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                     ? 'bg-red-600 text-white font-black shadow-[0_0_10px_rgba(239,68,68,0.5)]'
                     : 'text-gray-400 hover:text-white'
                 }`}
-                title="Escuchar la seÃ±al que estÃ¡ transmitiendo al aire (Programa)"
+                title="Escuchar la señal que estÃ¡ transmitiendo al aire (Programa)"
               >
                 ðŸ”´ PROGRAMA (PGM)
               </button>
@@ -95,14 +95,14 @@ export const AudioConsole: React.FC<AudioConsoleProps> = ({
                     : 'bg-emerald-950 text-emerald-300 border-emerald-500'
                   : 'bg-[#12121c] text-gray-400 border-gray-800 hover:text-white'
               }`}
-              title="AtenÃºa automÃ¡ticamente la mÃºsica y seÃ±al externa cuando habla el presentador"
+              title="AtenÃºa automÃ¡ticamente la mÃºsica y señal externa cuando habla el presentador"
             >
               <Wand2 className="w-3.5 h-3.5" />
               <span>
                 {duckingConfig.enabled
                   ? duckingConfig.isDuckingActive
-                    ? 'ðŸŽ™ï¸ DUCKING: ATENUANDO FONDO (-45%)'
-                    : 'ðŸŽ™ï¸ AUTO-DUCKING: ACTIVO'
+                    ? '🎙️ï¸ DUCKING: ATENUANDO FONDO (-45%)'
+                    : '🎙️ï¸ AUTO-DUCKING: ACTIVO'
                   : 'AUTO-DUCKING: APAGADO'}
               </span>
             </button>

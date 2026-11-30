@@ -73,10 +73,10 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
           <Tv className="w-5 h-5 text-amber-400 animate-pulse" />
           <div>
             <h2 className="text-white font-black text-sm uppercase tracking-widest flex items-center gap-2">
-              <span>REJILLA MAESTRA DE CANALES Y SEÃ‘ALES ABIERTAS (SEÃ‘AL 3 EXT)</span>
+              <span>REJILLA MAESTRA DE CANALES Y SEÑALES ABIERTAS (SEÑAL 3 EXT)</span>
             </h2>
             <p className="text-[11px] text-gray-400">
-              Selecciona cualquier seÃ±al para cargarla en <strong className="text-amber-400">SEÃ‘AL 3</strong>. Puedes enviarla a <strong>PREVIO (PVW)</strong> o <strong>DIRECTO AL AIRE (PGM)</strong>.
+              Selecciona cualquier señal para cargarla en <strong className="text-amber-400">SEÑAL 3</strong>. Puedes enviarla a <strong>PREVIO (PVW)</strong> o <strong>DIRECTO AL AIRE (PGM)</strong>.
             </p>
           </div>
         </div>
@@ -195,7 +195,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                         onRemoveCustomChannel(chan.id);
                       }}
                       className="text-gray-600 hover:text-red-500 p-1"
-                      title="Eliminar seÃ±al personalizada"
+                      title="Eliminar señal personalizada"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -208,7 +208,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                 </h3>
 
                 <p className="text-[10px] text-gray-400 leading-normal line-clamp-2">
-                  {chan.description || 'SeÃ±al de televisiÃ³n continua de alta fidelidad.'}
+                  {chan.description || 'Señal de televisiÃ³n continua de alta fidelidad.'}
                 </p>
               </div>
 
@@ -235,7 +235,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
                         ? 'bg-amber-500 text-black shadow'
                         : 'bg-[#12121c] hover:bg-amber-600 hover:text-black text-amber-300 border border-amber-800/60'
                     }`}
-                    title="Cargar seÃ±al en Previas (PVW)"
+                    title="Cargar señal en Previas (PVW)"
                   >
                     <Play className="w-2.5 h-2.5 fill-current" />
                     <span>PVW</span>
@@ -292,7 +292,7 @@ export const ChannelSelector: React.FC<ChannelSelectorProps> = ({
               <label className="text-[11px] text-gray-400 block mb-1">Nombre del Canal:</label>
               <input
                 type="text"
-                placeholder="EJ: CANAL INSTITUCIONAL / SEÃ‘AL PÃšBLICA"
+                placeholder="EJ: CANAL INSTITUCIONAL / SEÑAL PÃšBLICA"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
                 className="w-full bg-[#111118] border border-gray-800 focus:border-amber-500 text-white p-2 rounded outline-none"

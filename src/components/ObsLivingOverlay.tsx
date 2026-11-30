@@ -165,7 +165,7 @@ export const ObsLivingOverlay: React.FC = () => {
             <span className="text-emerald-300 font-bold">{telemetryValues.solarFlux} W/mÂ²</span>
           </div>
           <div className="flex flex-col border-l border-gray-800 pl-3">
-            <span className="text-gray-400 text-[8px] uppercase">EMISIÃ“N</span>
+            <span className="text-gray-400 text-[8px] uppercase">EMISIÓN</span>
             <span className="text-red-400 font-black flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping" />
               1080P 60FPS
@@ -257,7 +257,7 @@ export const ObsLivingOverlay: React.FC = () => {
           {/* Marquee with Full Legal & Scientific Attribution */}
           <div className="flex-1 overflow-hidden relative flex items-center py-3">
              <div className="animate-marquee whitespace-nowrap text-lg font-bold tracking-wide flex gap-16 text-cyan-100">
-               <span>ðŸš€ SEÃ‘AL DE TRANSFERENCIA CIENTÃFICA Y TECNOLÃ“GICA // AMPARADA EN EL ART. 19 DE LA DECLARACIÃ“N UNIVERSAL DE DD.HH. Y LA LEY ORGÃNICA DE COMUNICACIÃ“N</span>
+               <span>🚀 SEÑAL DE TRANSFERENCIA CIENTÃFICA Y TECNOLÃ“GICA // AMPARADA EN EL ART. 19 DE LA DECLARACIÃ“N UNIVERSAL DE DD.HH. Y LA LEY ORGÃNICA DE COMUNICACIÃ“N</span>
                <span>ðŸ§¬ CURADURÃA PERIODÃSTICA & ANÃLISIS POR LOS ESPECIALISTAS: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA (KNIGHT CENTER & GOOGLE CLOUD)</span>
                <span>ðŸ›°ï¸ FUENTES OFICIALES EN DOMINIO PÃšBLICO Y ACCESO ABIERTO: NASA, CERN GINEBRA, ESA EUROPA, JAXA JAPÃ“N & INOCAR ECUADOR</span>
                <span>âš›ï¸ TRANSFORMANDO EL RUIDO INFORMATIVO EN CONOCIMIENTO SOBERANO Y RIGOR CIENTÃFICO</span>
@@ -295,7 +295,7 @@ export const ObsLivingOverlay: React.FC = () => {
               <MessageSquare size={14} /> Saludo Chat
             </button>
             <button onClick={triggerPoint} className="bg-violet-500/20 hover:bg-violet-500/40 border border-violet-500/50 p-1.5 rounded flex items-center justify-center gap-1 text-[11px] text-violet-200">
-              <Tag size={14} /> SeÃ±alar Ley
+              <Tag size={14} /> Señalar Ley
             </button>
             <button onClick={triggerYawn} className="bg-blue-500/20 hover:bg-blue-500/40 border border-blue-500/50 p-1.5 rounded flex items-center justify-center gap-1 text-[11px] text-blue-200">
               <Moon size={14} /> Modo Noche

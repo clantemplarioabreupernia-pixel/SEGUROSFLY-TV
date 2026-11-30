@@ -74,7 +74,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
     {
       id: 'init-1',
       sender: 'agent',
-      text: 'Â¡Hola, Javier! Soy FLY-BOT, tu copiloto de producciÃ³n para SEGUROSFLY TV (Periodismo de InvestigaciÃ³n y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN"CrÃ³nicas de la IA" y conmutaciÃ³n de seÃ±ales oficiales de la NASA, ESA, CERN y Google Developers.',
+      text: '¡Hola, Javier! Soy FLY-BOT, tu copiloto de producción para SEGUROSFLY TV (Periodismo de InvestigaciÃ³n y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN"Crónicas de la IA" y conmutaciÃ³n de señales oficiales de la NASA, ESA, CERN y Google Developers.',
       time: '08:00',
     },
   ]);
@@ -278,12 +278,12 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
       onUpdateLowerThird({
         enabled: true,
         title: action.title || 'SEGUROSFLY TV EN VIVO',
-        subtitle: action.subtitle || 'CUENCA â€” SANTA ISABEL',
+        subtitle: action.subtitle || 'CUENCA — SANTA ISABEL',
         location: action.location || 'CUENCA // EN VIVO',
         theme: 'SEGUROSFLY',
         maskHeight: 'tall_broadcast',
       });
-      return `ZÃ³calo al aire: "${action.title}"`;
+      return `Zócalo al aire: "${action.title}"`;
     }
 
     return '';
@@ -349,65 +349,65 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
       let fallbackText = `[FLY-BOT]: Recibido operador. `;
       let actionApplied = '';
 
-      if (lower.includes('mÃ³vil') || lower.includes('celular') || lower.includes('reportero')) {
+      if (lower.includes('móvil') || lower.includes('celular') || lower.includes('reportero')) {
         if (onSwitchPgmSource) onSwitchPgmSource('cam2');
-        fallbackText += `Cambiando a CÃ¡mara 2 (Reportero MÃ³vil).`;
-        actionApplied = 'CÃMARA 2 (MÃ“VIL) AL AIRE';
-      } else if (lower.includes('estudio') || lower.includes('cÃ¡mara 1') || lower.includes('pc') || lower.includes('central')) {
+        fallbackText += `Cambiando a Cámara 2 (Reportero Móvil).`;
+        actionApplied = 'CÁMARA 2 (MÓVIL) AL AIRE';
+      } else if (lower.includes('estudio') || lower.includes('cámara 1') || lower.includes('pc') || lower.includes('central')) {
         if (onSwitchPgmSource) onSwitchPgmSource('cam1');
-        fallbackText += `Cambiando a CÃ¡mara 1 (Estudio Central de Javier Abreu).`;
-        actionApplied = 'CÃMARA 1 (ESTUDIO) AL AIRE';
+        fallbackText += `Cambiando a Cámara 1 (Estudio Central de Javier Abreu).`;
+        actionApplied = 'CÁMARA 1 (ESTUDIO) AL AIRE';
       } else if (lower.includes('google') || lower.includes('gemini') || lower.includes('crÃ³nicas') || lower.includes('cronicas')) {
         if (onSwitchPgmSource) onSwitchPgmSource('external');
         if (onUpdateLowerThird) {
           onUpdateLowerThird({
             enabled: true,
-            title: 'CRÃ“NICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
+            title: 'CRÓNICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
             subtitle: 'ANÃLISIS DE INGENIERÃA: ARQUITECTURA DE AGENTES, VERTEX AI Y CLOUD',
             location: 'LABORATORIO DE DESARROLLO // JAVIER ABREU',
             theme: 'SEGUROSFLY',
             maskHeight: 'tall_broadcast',
           });
         }
-        fallbackText += `Activando seÃ±al y zÃ³calo de CrÃ³nicas de la IA con enfoque de arquitectura de software y Gemini Enterprise.`;
-        actionApplied = 'CRÃ“NICAS DE LA IA AL AIRE';
+        fallbackText += `Activando señal y zócalo de Crónicas de la IA con enfoque de arquitectura de software y Gemini Enterprise.`;
+        actionApplied = 'CRÓNICAS DE LA IA AL AIRE';
       } else if (lower.includes('fact-checking') || lower.includes('datos') || lower.includes('pinpoint') || lower.includes('trends')) {
         if (onUpdateLowerThird) {
           onUpdateLowerThird({
             enabled: true,
             title: 'PERIODISMO DE DATOS & FACT-CHECKING // GNI & PINPOINT',
             subtitle: 'VERIFICACIÃ“N TÃ‰CNICA DE FUENTES CON GOOGLE TRENDS Y HERRAMIENTAS GNI',
-            location: 'SALA DE REDACCIÃ“N // INVESTIGACIÃ“N CIENTÃFICA',
+            location: 'SALA DE REDACCIÓN // INVESTIGACIÓN CIENTÃFICA',
             theme: 'SEGUROSFLY',
             maskHeight: 'tall_broadcast',
           });
         }
-        fallbackText += `Activando zÃ³calo de Periodismo de Datos y VerificaciÃ³n TÃ©cnica con Google News Initiative.`;
-        actionApplied = 'ZÃ“CALO PERIODISMO DE DATOS AL AIRE';
+        fallbackText += `Activando zócalo de Periodismo de Datos y VerificaciÃ³n TÃ©cnica con Google News Initiative.`;
+        actionApplied = 'ZÓCALO PERIODISMO DE DATOS AL AIRE';
       } else if (lower.includes('nasa') || lower.includes('artemis') || lower.includes('espacial')) {
         if (onSwitchPgmSource) onSwitchPgmSource('external');
         if (onUpdateLowerThird) {
           onUpdateLowerThird({
             enabled: true,
             title: 'MISIÃ“N ARTEMIS // BASE LUNAR & PROPULSIÃ“N SLS',
-            subtitle: 'SEÃ‘AL OFICIAL NASA TV EN DOMINIO PÃšBLICO // ANÃLISIS DE TELEMETRÃA',
-            location: 'CABO CAÃ‘AVERAL â€” CENTRO KENNEDY',
+            subtitle: 'SEÑAL OFICIAL NASA TV EN DOMINIO PÃšBLICO // ANÃLISIS DE TELEMETRÍA',
+            location: 'CABO CAÃ‘AVERAL — CENTRO KENNEDY',
             theme: 'SEGUROSFLY',
             maskHeight: 'tall_broadcast',
           });
         }
-        fallbackText += `Sintonizando transmisiÃ³n de NASA TV (Dominio PÃºblico) y zÃ³calo de telemetrÃ­a de la misiÃ³n Artemis.`;
+        fallbackText += `Sintonizando transmisiÃ³n de NASA TV (Dominio PÃºblico) y zócalo de telemetrÃ­a de la misiÃ³n Artemis.`;
         actionApplied = 'NASA TV (DOMINIO PÃšBLICO) AL AIRE';
-      } else if (lower.includes('cine') || lower.includes('programaciÃ³n') || lower.includes('seÃ±al 3')) {
+      } else if (lower.includes('cine') || lower.includes('programaciÃ³n') || lower.includes('señal 3')) {
         if (onSwitchPgmSource) onSwitchPgmSource('external');
-        fallbackText += `Sintonizando ProgramaciÃ³n Continua y CuradurÃ­a CientÃ­fica.`;
-        actionApplied = 'SEÃ‘AL 3 (GRILLA) AL AIRE';
+        fallbackText += `Sintonizando Programación Continua y CuradurÃ­a CientÃ­fica.`;
+        actionApplied = 'SEÑAL 3 (GRILLA) AL AIRE';
       } else if (lower.includes('spot') || lower.includes('comercial') || lower.includes('pauta')) {
         if (onTriggerCommercialBreak) onTriggerCommercialBreak(30);
         fallbackText += `Lanzando pausa / spot de 30 segundos.`;
         actionApplied = 'SPOT / PAUSA 30S AL AIRE';
       } else {
-        fallbackText += `Operando a 60 FPS con enlace maestro. Lista para alternar cÃ¡maras de estudio, cargar seÃ±ales de Google Developers/NASA o actualizar los zÃ³calos de investigaciÃ³n.`;
+        fallbackText += `Operando a 60 FPS con enlace maestro. Lista para alternar cámaras de estudio, cargar señales de Google Developers/NASA o actualizar los zócalos de investigaciÃ³n.`;
       }
 
       const agentMsgObj = {
@@ -467,7 +467,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
         time: timeStr,
         title: v.title,
         type: v.type || 'CINE_CLASICO',
-        description: `EmisiÃ³n de ${v.title} con pauta comercial de ${v.sponsor}.`,
+        description: `Emisión de ${v.title} con pauta comercial de ${v.sponsor}.`,
         sponsor: v.sponsor || 'SegurosFly TV',
         mediaUrl: v.mediaUrl || 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4',
         videoDuration: `${v.durationMinutes}:00`,
@@ -553,8 +553,8 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
       onApplyGeneratedSchedule(newItems, allDays);
       alert(
         allDays
-          ? `âœ… Â¡Ã‰XITO! La parrilla ha sido generada y sincronizada para los 15 DÃAS de emisiÃ³n continua.`
-          : `âœ… Â¡Ã‰XITO! La parrilla ha sido aplicada al DÃA DE HOY en el MÃ¡ster de SegurosFly TV.`
+          ? `✅ ¡Ã‰XITO! La parrilla ha sido generada y sincronizada para los 15 DÍAS de emisión continua.`
+          : `✅ ¡Ã‰XITO! La parrilla ha sido aplicada al DÍA DE HOY en el Máster de SegurosFly TV.`
       );
     }
   };
@@ -596,11 +596,11 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                 PANEL DE AUTOMATIZACIÓN FLY <span className="text-yellow-400">// CUADRO DE MANDO</span>
               </span>
               <span className="bg-cyan-950/80 border border-yellow-400/40 text-yellow-400 text-[10px] px-2 py-0.5 rounded font-mono font-black tracking-widest uppercase">
-                AUTARQUÃA TOTAL
+                AUTARQUÍA TOTAL
               </span>
             </div>
             <p className="text-[11px] text-gray-400">
-              Orquestador de TrÃ¡fico de EmisiÃ³n, Control por Voz & DiagnÃ³stico L2 de Hardware
+              Orquestador de Tráfico de Emisión, Control por Voz & Diagnóstico L2 de Hardware
             </p>
           </div>
         </div>
@@ -614,7 +614,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
 
           <div className="bg-[#0b1022] border border-[#1e294b] px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-emerald-400">
             <Zap className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-            <span>LATENCIA: <strong>{l2Status.latencyUs} Âµs</strong> (60 FPS)</span>
+            <span>LATENCIA: <strong>{l2Status.latencyUs} µs</strong> (60 FPS)</span>
           </div>
 
           <div className="bg-[#0b1022] border border-purple-800/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5 text-purple-300">
@@ -650,7 +650,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             }`}
           >
             <Layers className="w-4 h-4 text-amber-300" />
-            <span>2. EL ARQUITECTO (INGESTA RÃPIDA & PARRILLA)</span>
+            <span>2. EL ARQUITECTO (INGESTA RÁPIDA & PARRILLA)</span>
           </button>
 
           {/* Tab 3: Protocolo L2 */}
@@ -663,7 +663,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             }`}
           >
             <ShieldCheck className="w-4 h-4 text-purple-300" />
-            <span>3. PROTOCOLO L2 (MÃ‰TRICAS Y SALUD)</span>
+            <span>3. PROTOCOLO L2 (MÉTRICAS Y SALUD)</span>
           </button>
         </div>
 
@@ -692,7 +692,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
       </div>
 
       {/* ========================================================================= */}
-      {/* PESTAÃ‘A 1: SEGUROSFLY & FLY-BOT (DIÃLOGO POR VOZ Y CONSOLA DE EMISIÃ“N)     */}
+      {/* PESTAÃ‘A 1: SEGUROSFLY & FLY-BOT (DIÃLOGO POR VOZ Y CONSOLA DE EMISIÓN)     */}
       {/* ========================================================================= */}
       {activeTab === 'SEGUROSFLY1' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
@@ -700,50 +700,50 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
           <div className="lg:col-span-4 bg-[#080d1d] border border-[#1a2548] p-3 rounded-xl flex flex-col gap-2">
             <span className="text-[11px] font-mono uppercase text-yellow-400 font-bold flex items-center gap-1.5">
               <Zap className="w-3.5 h-3.5" />
-              Ã“rdenes RÃ¡pidas al MÃ¡ster
+              Órdenes Rápidas al Máster
             </span>
             <p className="text-[11px] text-gray-400">
-              Haz clic o pÃ­dele por voz a FLY-BOT cualquiera de estas acciones:
+              Haz clic o pídele por voz a FLY-BOT cualquiera de estas acciones:
             </p>
 
             <div className="grid grid-cols-1 gap-1.5 mt-1">
               <button
-                onClick={() => handleUserSubmitMessage('Pasa a la CÃ¡mara 1 del Estudio Central')}
+                onClick={() => handleUserSubmitMessage('Pasa a la Cámara 1 del Estudio Central')}
                 className="w-full text-left bg-[#101830] hover:bg-blue-900/40 border border-blue-800/40 hover:border-blue-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
-                <span>ðŸŽ™ï¸ Poner CÃ¡mara 1 (Estudio Central)</span>
+                <span>🎙️ï¸ Poner Cámara 1 (Estudio Central)</span>
                 <span className="text-[10px] text-blue-400 font-mono">PGM CAM1</span>
               </button>
 
               <button
-                onClick={() => handleUserSubmitMessage('Sintoniza la seÃ±al de Google Developers & Gemini')}
+                onClick={() => handleUserSubmitMessage('Sintoniza la señal de Google Developers & Gemini')}
                 className="w-full text-left bg-[#101830] hover:bg-emerald-900/40 border border-emerald-800/40 hover:border-emerald-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
-                <span>âš¡ Poner Google Developers & Gemini</span>
-                <span className="text-[10px] text-emerald-400 font-mono">CRÃ“NICAS IA</span>
+                <span>⚡ Poner Google Developers & Gemini</span>
+                <span className="text-[10px] text-emerald-400 font-mono">CRÓNICAS IA</span>
               </button>
 
               <button
-                onClick={() => handleUserSubmitMessage('Sintoniza la seÃ±al de NASA TV o Artemis')}
+                onClick={() => handleUserSubmitMessage('Sintoniza la señal de NASA TV o Artemis')}
                 className="w-full text-left bg-[#101830] hover:bg-amber-900/40 border border-amber-800/40 hover:border-amber-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
-                <span>ðŸš€ Sintonizar NASA TV (Dominio PÃºblico)</span>
+                <span>🚀 Sintonizar NASA TV (Dominio PÃºblico)</span>
                 <span className="text-[10px] text-amber-400 font-mono">NASA TV</span>
               </button>
 
               <button
-                onClick={() => handleUserSubmitMessage('Aplica el zÃ³calo de CrÃ³nicas de la IA')}
+                onClick={() => handleUserSubmitMessage('Aplica el zócalo de Crónicas de la IA')}
                 className="w-full text-left bg-[#101830] hover:bg-cyan-900/40 border border-cyan-800/40 hover:border-yellow-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
-                <span>ðŸ·ï¸ Activar ZÃ³calo: CrÃ³nicas de la IA</span>
-                <span className="text-[10px] text-yellow-400 font-mono">ZÃ“CALO IA</span>
+                <span>ðŸ·ï¸ Activar Zócalo: Crónicas de la IA</span>
+                <span className="text-[10px] text-yellow-400 font-mono">ZÓCALO IA</span>
               </button>
 
               <button
-                onClick={() => handleUserSubmitMessage('Aplica el zÃ³calo de Periodismo de Datos y Fact-Checking')}
+                onClick={() => handleUserSubmitMessage('Aplica el zócalo de Periodismo de Datos y Fact-Checking')}
                 className="w-full text-left bg-[#101830] hover:bg-purple-900/40 border border-purple-800/40 hover:border-yellow-500 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
-                <span>ðŸ“Š Activar ZÃ³calo: Fact-Checking & GNI</span>
+                <span>📊 Activar Zócalo: Fact-Checking & GNI</span>
                 <span className="text-[10px] text-yellow-500 font-mono">GNI / TRENDS</span>
               </button>
 
@@ -751,7 +751,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                 onClick={() => handleUserSubmitMessage('Lanza un spot de 30 segundos')}
                 className="w-full text-left bg-[#101830] hover:bg-rose-900/40 border border-rose-800/40 hover:border-rose-400 p-2 rounded-lg text-xs font-semibold text-gray-200 hover:text-white transition-all flex items-center justify-between"
               >
-                <span>ðŸ“¢ Disparar Pausa / Spot (30s)</span>
+                <span>📢 Disparar Pausa / Spot (30s)</span>
                 <span className="text-[10px] text-rose-400 font-mono">SPOT 30S</span>
               </button>
             </div>
@@ -768,7 +768,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                 >
                   <div className="flex items-center gap-1.5 text-[10px] text-gray-400 font-mono mb-0.5">
                     <span>{msg.sender === 'user' ? 'OPERADOR' : 'SEGUROSFLY & FLY-BOT'}</span>
-                    <span>â€¢ {msg.time}</span>
+                    <span>• {msg.time}</span>
                   </div>
 
                   <div
@@ -784,7 +784,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                     {msg.actionApplied && (
                       <div className="mt-2 pt-2 border-t border-cyan-800/40 flex items-center gap-1.5 text-xs text-yellow-400 font-mono font-bold">
                         <CheckCircle2 className="w-3.5 h-3.5 text-yellow-400" />
-                        <span>ACCIÃ“N EJECUTADA: {msg.actionApplied}</span>
+                        <span>ACCIÓN EJECUTADA: {msg.actionApplied}</span>
                       </div>
                     )}
                   </div>
@@ -829,7 +829,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                     handleUserSubmitMessage(inputMessage);
                   }
                 }}
-                placeholder="Escribe o habla: 'Pasa a cÃ¡mara mÃ³vil', 'Lanza comercial 30s', 'Â¿QuÃ© sigue?'..."
+                placeholder="Escribe o habla: 'Pasa a cámara móvil', 'Lanza comercial 30s', '¿QuÃ© sigue?'..."
                 className="flex-1 bg-[#101830] border border-[#1e2d54] text-white text-xs sm:text-sm px-3 py-2 rounded-lg focus:outline-none focus:border-yellow-400 font-sans"
               />
 
@@ -910,13 +910,13 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
           {isBulkPasteOpen && (
             <div className="bg-[#0b1022] border-2 border-amber-500/40 p-3 rounded-xl space-y-2">
               <div className="flex items-center justify-between text-xs text-amber-300 font-mono font-bold">
-                <span>FORMATO: TÃTULO | DURACIÃ“N_MINUTOS | PATROCINADOR | URL_VIDEO</span>
+                <span>FORMATO: TÃTULO | DURACIÓN_MINUTOS | PATROCINADOR | URL_VIDEO</span>
                 <span className="text-gray-400">Pega un video por lÃ­nea</span>
               </div>
               <textarea
                 value={bulkText}
                 onChange={(e) => setBulkText(e.target.value)}
-                placeholder={`NOTICIERO MATINAL | 60 | AlcaldÃ­a Cuenca | https://.../noticias.mp4\nDICK TRACY CAP. 1 | 30 | Cine Club | https://.../dick.mp4\nREALITY SHOPPING MODA | 45 | Boutique SEGUROSFLY | https://.../moda.mp4`}
+                placeholder={`NOTICIERO MATINAL | 60 | Alcaldía Cuenca | https://.../noticias.mp4\nDICK TRACY CAP. 1 | 30 | Cine Club | https://.../dick.mp4\nREALITY SHOPPING MODA | 45 | Boutique SEGUROSFLY | https://.../moda.mp4`}
                 rows={4}
                 className="w-full bg-[#060a16] border border-[#1e2d54] text-white text-xs font-mono p-2.5 rounded-lg focus:outline-none focus:border-amber-500"
               />
@@ -946,7 +946,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                     <th className="p-2.5">ORDEN</th>
                     <th className="p-2.5">HORA CALCULADA</th>
                     <th className="p-2.5">TÃTULO DEL CONTENIDO</th>
-                    <th className="p-2.5">DURACIÃ“N (MIN)</th>
+                    <th className="p-2.5">DURACIÓN (MIN)</th>
                     <th className="p-2.5">PATROCINADOR / AUSPICIANTE</th>
                     <th className="p-2.5 text-center">REORDENAR</th>
                     <th className="p-2.5 text-center">ELIMINAR</th>
@@ -1042,7 +1042,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
           <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0b1024] p-3.5 rounded-xl border-2 border-amber-500/30">
             <div>
               <strong className="text-sm text-white font-bold block">
-                âš¡ SECUENCIA CALCULADA: {calculatedItems.length} BLOQUES CONTINUOS
+                ⚡ SECUENCIA CALCULADA: {calculatedItems.length} BLOQUES CONTINUOS
               </strong>
               <span className="text-xs text-gray-400">
                 Horarios recalculados en cascada desde las {startTime} hasta{' '}
@@ -1056,7 +1056,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                 className="bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-black font-black px-4 py-2 rounded-lg text-xs font-mono uppercase shadow-lg flex items-center gap-2 transition-all"
               >
                 <Zap className="w-4 h-4 fill-black" />
-                <span>APLICAR AL DÃA DE HOY</span>
+                <span>APLICAR AL DÍA DE HOY</span>
               </button>
 
               <button
@@ -1064,7 +1064,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
                 className="bg-gradient-to-r from-yellow-400 to-blue-600 hover:from-yellow-400 hover:to-blue-500 text-white font-black px-4 py-2 rounded-lg text-xs font-mono uppercase shadow-lg flex items-center gap-2 transition-all"
               >
                 <Copy className="w-4 h-4" />
-                <span>REPLICAR A LOS 15 DÃAS</span>
+                <span>REPLICAR A LOS 15 DÍAS</span>
               </button>
             </div>
           </div>
@@ -1072,7 +1072,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
       )}
 
       {/* ========================================================================= */}
-      {/* PESTAÃ‘A 3: PROTOCOLO L2 (TELEMETRÃA, RENDIMIENTO Y SEGURIDAD)            */}
+      {/* PESTAÃ‘A 3: PROTOCOLO L2 (TELEMETRÍA, RENDIMIENTO Y SEGURIDAD)            */}
       {/* ========================================================================= */}
       {activeTab === 'l2' && (
         <div className="space-y-3 font-mono text-xs">
@@ -1086,7 +1086,7 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             <div className="bg-[#080d1d] border border-yellow-400/30 p-3 rounded-xl">
               <span className="text-[10px] text-gray-400 block mb-1">LATENCIA DE CONDUCCIÃ“N</span>
               <strong className="text-yellow-400 text-base">{l2Status.latencyUs} Microsegundos</strong>
-              <span className="text-[10px] text-yellow-400 block mt-1">Umbral crÃ­tico: &lt; 380 Âµs</span>
+              <span className="text-[10px] text-yellow-400 block mt-1">Umbral crÃ­tico: &lt; 380 µs</span>
             </div>
 
             <div className="bg-[#080d1d] border border-emerald-600/30 p-3 rounded-xl">
@@ -1105,8 +1105,8 @@ export const SEGUROSFLYUnifiedAgentPanel: React.FC<SEGUROSFLYUnifiedAgentPanelPr
             </div>
             <p className="text-[11px] text-gray-400 leading-relaxed font-sans">
               La arquitectura opera sobre arrays tipados planos en memoria (Float32Array) y Web Audio API sin
-              interrupciones del recolector de basura (GC-Proof). Los zÃ³calos de Live Reality Shopping, el T-Bar Switcher
-              y el enlace WebRTC mÃ³vil estÃ¡n anclados a la raÃ­z criptogrÃ¡fica de SegurosFly TV.
+              interrupciones del recolector de basura (GC-Proof). Los zócalos de Live Reality Shopping, el T-Bar Switcher
+              y el enlace WebRTC móvil estÃ¡n anclados a la raÃ­z criptogrÃ¡fica de SegurosFly TV.
             </p>
           </div>
         </div>

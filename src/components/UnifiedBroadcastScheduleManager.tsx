@@ -55,12 +55,12 @@ interface UnifiedBroadcastScheduleManagerProps {
 const CATEGORY_OPTIONS: Array<{ value: StoredLocalVideo['category']; label: string; icon: string; badgeColor: string }> = [
   { value: 'NOTICIAS', label: 'Noticias / Informativo', icon: 'ðŸ“°', badgeColor: 'bg-blue-900/60 text-blue-300 border-blue-500/40' },
   { value: 'CINE_CLASICO', label: 'PelÃ­cula / Cine ClÃ¡sico', icon: 'ðŸŽ¬', badgeColor: 'bg-amber-900/60 text-amber-300 border-amber-500/40' },
-  { value: 'NOVELA', label: 'Telenovela / Serie', icon: 'ðŸ“º', badgeColor: 'bg-pink-900/60 text-pink-300 border-amber-400/40' },
+  { value: 'NOVELA', label: 'Telenovela / Serie', icon: '📺', badgeColor: 'bg-pink-900/60 text-pink-300 border-amber-400/40' },
   { value: 'REALITY_SHOW', label: 'Reality / Shopping en Vivo', icon: 'ðŸ›ï¸', badgeColor: 'bg-emerald-900/60 text-emerald-300 border-emerald-500/40' },
   { value: 'DOCUMENTAL', label: 'Documental / Reportaje', icon: 'ðŸŒ', badgeColor: 'bg-cyan-900/60 text-yellow-400 border-yellow-400/40' },
   { value: 'DEPORTES', label: 'Deportes / Torneo', icon: 'âš½', badgeColor: 'bg-green-900/60 text-green-300 border-green-500/40' },
   { value: 'MUSICAL', label: 'Musical / Concierto', icon: 'ðŸŽµ', badgeColor: 'bg-purple-900/60 text-purple-300 border-yellow-500/40' },
-  { value: 'PUBLICIDAD', label: 'Publicidad / Spot', icon: 'ðŸ“¢', badgeColor: 'bg-yellow-900/60 text-yellow-300 border-yellow-500/40' },
+  { value: 'PUBLICIDAD', label: 'Publicidad / Spot', icon: '📢', badgeColor: 'bg-yellow-900/60 text-yellow-300 border-yellow-500/40' },
   { value: 'CULTURA', label: 'Cultura / Institucional', icon: 'ðŸ›ï¸', badgeColor: 'bg-indigo-900/60 text-indigo-300 border-indigo-500/40' },
   { value: 'ESPECIAL', label: 'Especial / Cobertura', icon: 'â­', badgeColor: 'bg-rose-900/60 text-rose-300 border-rose-500/40' },
 ];
@@ -76,7 +76,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
 }) => {
   const [allVideos, setAllVideos] = useState<StoredLocalVideo[]>([]);
   const [selectedDayOffset, setSelectedDayOffset] = useState<number>(0);
-  const [totalDaysCount, setTotalDaysCount] = useState<number>(1); // DÃ­as flexibles (inicia en 1 dÃ­a, ampliable libremente)
+  const [totalDaysCount, setTotalDaysCount] = useState<number>(1); // DÃ­as flexibles (inicia en 1 día, ampliable libremente)
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [isUploading, setIsUploading] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -119,7 +119,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
       const list = await getAllStoredVideos();
       setAllVideos(list);
 
-      // Calcular cantidad de dÃ­as segÃºn los videos guardados (mÃ­nimo 1 dÃ­a)
+      // Calcular cantidad de días segÃºn los videos guardados (mÃ­nimo 1 día)
       const maxDay = list.reduce((max, v) => Math.max(max, v.dayOffset || 0), 0);
       setTotalDaysCount(Math.max(1, maxDay + 1));
 
@@ -146,7 +146,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
         time: v.time,
         title: v.title,
         type: v.category,
-        description: `EmisiÃ³n de ${v.title} en SEGUROSFLY TV.`,
+        description: `Emisión de ${v.title} en SEGUROSFLY TV.`,
         sponsor: v.sponsor || 'SEGUROSFLY TV',
         mediaUrl: v.objectUrl || '',
         videoFileName: v.fileName,
@@ -258,7 +258,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
       setAllVideos(updated);
       syncToSchedule(updated);
 
-      setStatusMessage(`âœ… Video "${cleanTitle}" guardado para el DÃ­a ${selectedDayOffset + 1}.`);
+      setStatusMessage(`✅ Video "${cleanTitle}" guardado para el DÃ­a ${selectedDayOffset + 1}.`);
       setTimeout(() => setStatusMessage(null), 3000);
     } catch (err) {
       console.error('Error saving video:', err);
@@ -297,7 +297,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
     const combined = [...otherDays, ...updatedDay];
     setAllVideos(combined);
     syncToSchedule(combined);
-    setStatusMessage('âš¡ Horarios de emisiÃ³n recalculados en cascada');
+    setStatusMessage('⚡ Horarios de emisión recalculados en cascada');
     setTimeout(() => setStatusMessage(null), 2500);
   };
 
@@ -343,7 +343,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
 
   // Clear current day only
   const handleClearCurrentDay = async () => {
-    if (confirm(`Â¿Borrar los ${currentDayVideos.length} videos programados para el DÃ­a ${selectedDayOffset + 1}?`)) {
+    if (confirm(`¿Borrar los ${currentDayVideos.length} videos programados para el DÃ­a ${selectedDayOffset + 1}?`)) {
       for (const v of currentDayVideos) {
         await deleteStoredVideo(v.id);
       }
@@ -357,7 +357,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
 
   // Clear ALL schedule and vault
   const handleClearAllScheduleAndVault = async () => {
-    if (confirm('âš ï¸ Â¿BORRAR TODA LA PROGRAMACIÃ“N Y VACIAR LA VIDEOTECA LOCAL?')) {
+    if (confirm('âš ï¸ ¿BORRAR TODA LA PROGRAMACIÓN Y VACIAR LA VIDEOTECA LOCAL?')) {
       await clearAllStoredVideos();
       setAllVideos([]);
       setTotalDaysCount(1);
@@ -378,14 +378,14 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
     const nextDay = totalDaysCount;
     setTotalDaysCount(nextDay + 1);
     setSelectedDayOffset(nextDay);
-    setStatusMessage(`ðŸ“… Se ha creado el DÃ­a ${nextDay + 1}. Ahora puedes programar videos para este dÃ­a.`);
+    setStatusMessage(`ðŸ“… Se ha creado el DÃ­a ${nextDay + 1}. Ahora puedes programar videos para este día.`);
     setTimeout(() => setStatusMessage(null), 3000);
   };
 
-  // Copiar la programaciÃ³n del dÃ­a actual hacia el dÃ­a siguiente
+  // Copiar la programaciÃ³n del día actual hacia el día siguiente
   const handleCopyDayToNext = async () => {
     if (currentDayVideos.length === 0) {
-      alert('No hay videos en este dÃ­a para copiar.');
+      alert('No hay videos en este día para copiar.');
       return;
     }
 
@@ -414,7 +414,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
       setAllVideos(updated);
       syncToSchedule(updated);
       setSelectedDayOffset(targetDay);
-      setStatusMessage(`âœ… ProgramaciÃ³n copiada exitosamente al DÃ­a ${targetDay + 1}.`);
+      setStatusMessage(`✅ Programación copiada exitosamente al DÃ­a ${targetDay + 1}.`);
       setTimeout(() => setStatusMessage(null), 3000);
     } catch (err) {
       console.error('Error copying day:', err);
@@ -432,7 +432,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
     for (let i = 0; i < totalDaysCount; i++) {
       const d = new Date(today);
       d.setDate(d.getDate() + i);
-      const dayName = i === 0 ? 'HOY (DÃA 1)' : i === 1 ? 'MAÃ‘ANA (DÃA 2)' : `DÃA ${i + 1} (${dayNames[d.getDay()]})`;
+      const dayName = i === 0 ? 'HOY (DÍA 1)' : i === 1 ? 'MAÃ‘ANA (DÍA 2)' : `DÍA ${i + 1} (${dayNames[d.getDay()]})`;
       const dateShort = `${d.getDate()}/${d.getMonth() + 1}`;
       const count = allVideos.filter((v) => (v.dayOffset ?? 0) === i).length;
       tabs.push({ offset: i, label: dayName, dateStr: dateShort, count });
@@ -459,7 +459,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
               </span>
             </div>
             <p className="text-xs text-gray-400">
-              GestiÃ³n libre dÃ­a a dÃ­a (DÃ­a 1, DÃ­a 2, DÃ­a 3...). Sube tus videos uno a uno sin saturar la memoria y programa a tu propio ritmo.
+              Gestión libre día a día (DÃ­a 1, DÃ­a 2, DÃ­a 3...). Sube tus videos uno a uno sin saturar la memoria y programa a tu propio ritmo.
             </p>
           </div>
         </div>
@@ -486,10 +486,10 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                   ? 'bg-gradient-to-r from-emerald-600 to-teal-700 text-white border-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)]'
                   : 'bg-[#0e1631] text-gray-300 border-gray-700 hover:border-gray-500'
               }`}
-              title="Cambiar entre EmisiÃ³n Continua en Bucle o Control Manual"
+              title="Cambiar entre Emisión Continua en Bucle o Control Manual"
             >
               <Repeat className="w-3.5 h-3.5" />
-              <span>{playoutMode === 'loop' ? 'BUCLE AUTOMÃTICO ACTIVO' : 'MODO MANUAL'}</span>
+              <span>{playoutMode === 'loop' ? 'BUCLE AUTOMÁTICO ACTIVO' : 'MODO MANUAL'}</span>
             </button>
           )}
 
@@ -508,7 +508,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
         </div>
       </div>
 
-      {/* 2. DYNAMIC DAY TABS STRIP (DÃA 1, DÃA 2, DÃA 3... + BOTÃ“N AGREGAR DÃA) */}
+      {/* 2. DYNAMIC DAY TABS STRIP (DÍA 1, DÍA 2, DÍA 3... + BOTÓN AGREGAR DÍA) */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-[#142042] custom-scrollbar">
         {dayTabs.map((tab) => {
           const isSelected = selectedDayOffset === tab.offset;
@@ -538,19 +538,19 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
           );
         })}
 
-        {/* BotÃ³n para agregar el siguiente dÃ­a libremente */}
+        {/* BotÃ³n para agregar el siguiente día libremente */}
         <button
           type="button"
           onClick={handleAddNewDay}
           className="px-3 py-2 rounded-xl text-xs font-bold shrink-0 flex items-center gap-1.5 bg-[#0e1938] hover:bg-cyan-950 text-yellow-400 border border-yellow-400/40 hover:border-yellow-400 transition-all"
-          title="Crear un nuevo dÃ­a en la programaciÃ³n (DÃ­a 2, DÃ­a 3, DÃ­a 4...)"
+          title="Crear un nuevo día en la programaciÃ³n (DÃ­a 2, DÃ­a 3, DÃ­a 4...)"
         >
           <Plus className="w-4 h-4" />
-          <span>+ AGREGAR DÃA {totalDaysCount + 1}</span>
+          <span>+ AGREGAR DÍA {totalDaysCount + 1}</span>
         </button>
       </div>
 
-      {/* 3. TOOLBAR: UPLOAD 1-BY-1, CASCADE TIME, COPIAR DÃA */}
+      {/* 3. TOOLBAR: UPLOAD 1-BY-1, CASCADE TIME, COPIAR DÍA */}
       <div className="bg-[#080e22] border border-[#17254e] p-3 rounded-xl flex flex-wrap items-center justify-between gap-3">
         {/* Hidden file input */}
         <input
@@ -575,7 +575,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
             className="bg-gradient-to-r from-blue-600 via-yellow-400 to-teal-400 hover:from-blue-500 hover:to-teal-300 text-black font-black px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow-[0_0_25px_rgba(6,182,212,0.45)] transition-all cursor-pointer"
           >
             <Upload className="w-4 h-4 text-black" />
-            <span>+ SUBIR VIDEO AL DÃA {selectedDayOffset + 1} (MP4)</span>
+            <span>+ SUBIR VIDEO AL DÍA {selectedDayOffset + 1} (MP4)</span>
           </button>
 
           {currentDayVideos.length > 0 && (
@@ -583,10 +583,10 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
               type="button"
               onClick={handleCopyDayToNext}
               className="bg-[#121d3f] hover:bg-[#1a2959] text-yellow-400 border border-yellow-400/40 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow"
-              title="Copiar los videos de este dÃ­a al dÃ­a siguiente"
+              title="Copiar los videos de este día al día siguiente"
             >
               <Copy className="w-3.5 h-3.5" />
-              <span>COPIAR AL DÃA {selectedDayOffset + 2}</span>
+              <span>COPIAR AL DÍA {selectedDayOffset + 2}</span>
             </button>
           )}
 
@@ -595,10 +595,10 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
               type="button"
               onClick={handleClearCurrentDay}
               className="bg-red-950/50 hover:bg-red-900/80 text-red-300 border border-red-500/30 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all"
-              title="Vaciar solo este dÃ­a seleccionado"
+              title="Vaciar solo este día seleccionado"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              <span>LIMPIAR ESTE DÃA</span>
+              <span>LIMPIAR ESTE DÍA</span>
             </button>
           )}
         </div>
@@ -652,13 +652,13 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
             <Film className="w-7 h-7 text-yellow-400 animate-pulse" />
           </div>
           <h3 className="text-base font-black text-white uppercase tracking-wider">
-            NO HAY VIDEOS PROGRAMADOS PARA {selectedDayOffset === 0 ? 'HOY (DÃA 1)' : `EL DÃA ${selectedDayOffset + 1}`}
+            NO HAY VIDEOS PROGRAMADOS PARA {selectedDayOffset === 0 ? 'HOY (DÍA 1)' : `EL DÍA ${selectedDayOffset + 1}`}
           </h3>
           <p className="text-xs text-gray-400 max-w-md">
-            Haz clic aquÃ­ para subir tu video MP4 a este dÃ­a. Se guardarÃ¡ permanentemente en tu videoteca local y podrÃ¡s asignarle hora y gÃ©nero.
+            Haz clic aquí para subir tu video MP4 a este día. Se guardarÃ¡ permanentemente en tu videoteca local y podrÃ¡s asignarle hora y género.
           </p>
           <span className="bg-gradient-to-r from-blue-600 to-yellow-400 text-black font-black text-xs px-5 py-2.5 rounded-xl shadow-lg">
-            + SUBIR VIDEO AL DÃA {selectedDayOffset + 1} (.MP4)
+            + SUBIR VIDEO AL DÍA {selectedDayOffset + 1} (.MP4)
           </span>
         </div>
       ) : (
@@ -671,10 +671,10 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                   <th className="p-3 text-center w-16">ORDEN</th>
                   <th className="p-3 w-28">HORARIO</th>
                   <th className="p-3 min-w-[240px]">TÃTULO / PROGRAMA</th>
-                  <th className="p-3 min-w-[200px]">CLASIFICACIÃ“N / GÃ‰NERO</th>
-                  <th className="p-3 w-24">DURACIÃ“N</th>
+                  <th className="p-3 min-w-[200px]">CLASIFICACIÓN / GÉNERO</th>
+                  <th className="p-3 w-24">DURACIÓN</th>
                   <th className="p-3 min-w-[160px]">PATROCINADOR</th>
-                  <th className="p-3 text-center w-32">EMISIÃ“N / ACCIÃ“N</th>
+                  <th className="p-3 text-center w-32">EMISIÓN / ACCIÓN</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#131d3d]">

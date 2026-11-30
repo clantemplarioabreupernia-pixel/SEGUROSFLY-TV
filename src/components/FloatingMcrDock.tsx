@@ -145,7 +145,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                     ? 'bg-red-600 text-white border-red-300 shadow-[0_0_8px_rgba(239,68,68,0.8)]'
                     : 'bg-red-950/60 text-red-300 border-red-800 hover:bg-red-800'
                 }`}
-                title="Escuchar audio de la seÃ±al al aire"
+                title="Escuchar audio de la señal al aire"
               >
                 <Volume2 className="w-2.5 h-2.5" />
                 <span>{audioMonitorSource === 'pgm' && isAudioUnmuted ? 'AUDIO ON' : 'AUDIO'}</span>
@@ -205,7 +205,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
                     ? 'bg-emerald-500 text-black border-emerald-300 shadow-[0_0_8px_rgba(16,185,129,0.8)]'
                     : 'bg-emerald-950/60 text-emerald-300 border-emerald-800 hover:bg-emerald-800'
                 }`}
-                title="Escuchar audio de la seÃ±al en Previa"
+                title="Escuchar audio de la señal en Previa"
               >
                 <Headphones className="w-2.5 h-2.5" />
                 <span>{audioMonitorSource === 'pvw' && isAudioUnmuted ? 'AUDÃFONOS' : 'AUDÃFONOS'}</span>
@@ -238,7 +238,7 @@ export const FloatingMcrDock: React.FC<FloatingMcrDockProps> = ({
             title="Conmutar Preview directamente a Programa (Corte Directo)"
           >
             <Scissors className="w-3.5 h-3.5" />
-            <span>CORTE RÃPIDO (CUT DIRECTO A PGM)</span>
+            <span>CORTE RÁPIDO (CUT DIRECTO A PGM)</span>
           </button>
         </div>
       )}

@@ -50,7 +50,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     return propRoomId || (typeof window !== 'undefined' ? localStorage.getItem('SEGUROSFLY_studio_room_id') || 'SEGUROSFLY-tv-central' : 'SEGUROSFLY-tv-central');
   });
 
-  // Mode Selector: 'reporter' (Transmisor a PC MÃ¡ster) vs 'pocket_master' (Consola de Bolsillo AutÃ³noma)
+  // Mode Selector: 'reporter' (Transmisor a PC Máster) vs 'pocket_master' (Consola de Bolsillo AutÃ³noma)
   const [mobileMode, setMobileMode] = useState<'reporter' | 'pocket_master'>('reporter');
 
   // Camera & Device hardware states
@@ -71,14 +71,14 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
   const [masterOnline, setMasterOnline] = useState<boolean>(false);
   const [targetMasterPeerId, setTargetMasterPeerId] = useState<string>(`SEGUROSFLY-master-${currentRoomId}`);
 
-  // Return Video from Master PC (IFB / SeÃ±al de Retorno de la EmisiÃ³n)
+  // Return Video from Master PC (IFB / Señal de Retorno de la Emisión)
   const [returnStream, setReturnStream] = useState<MediaStream | null>(null);
   const [showReturnPip, setShowReturnPip] = useState(true);
   const [returnAudioMuted, setReturnAudioMuted] = useState(false);
 
   // Reporter / Presenter Identity
   const [reporterName, setReporterName] = useState('SEGUROSFLY PERNÃA (REALITY CUENCA)');
-  const [reporterLocation, setReporterLocation] = useState('CUENCA â€” SANTA ISABEL');
+  const [reporterLocation, setReporterLocation] = useState('CUENCA — SANTA ISABEL');
   const [isEditingMeta, setIsEditingMeta] = useState(false);
   const [isEditingRoom, setIsEditingRoom] = useState(false);
   const [tempRoomInput, setTempRoomInput] = useState(currentRoomId);
@@ -89,7 +89,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     enabled: true,
     title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
     subtitle: 'CURADURÃA PERIODÃSTICA: SEGUROSFLY & ASISTENCIA 24/7',
-    location: 'CUENCA â€” ECUADOR // SEÃ‘AL AEROESPACIAL 24/7',
+    location: 'CUENCA — ECUADOR // SEÑAL AEROESPACIAL 24/7',
     theme: 'SEGUROSFLY',
     maskHeight: 'tall_broadcast',
   });
@@ -164,11 +164,11 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
       return newStream;
     } catch (err: any) {
-      console.warn('Error al acceder a la cÃ¡mara del celular:', err);
+      console.warn('Error al acceder a la cámara del celular:', err);
       setCameraPermissionError(
         err?.name === 'NotAllowedError'
-          ? 'Permiso de cÃ¡mara o micrÃ³fono denegado en el navegador. Por favor permite el acceso en la barra de direcciones.'
-          : 'No se pudo iniciar la cÃ¡mara en este dispositivo. Intenta recargar la pÃ¡gina o presiona activar cÃ¡mara.'
+          ? 'Permiso de cámara o micrÃ³fono denegado en el navegador. Por favor permite el acceso en la barra de direcciones.'
+          : 'No se pudo iniciar la cámara en este dispositivo. Intenta recargar la pÃ¡gina o presiona activar cámara.'
       );
       return null;
     }
@@ -252,7 +252,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
       peer.on('open', (id) => {
         if (isCancelled) return;
-        console.log('[MÃ³vil Reportero] Peer abierto con ID:', id);
+        console.log('[Móvil Reportero] Peer abierto con ID:', id);
         setConnectionStatus('connecting');
         if (currentStream) {
           connectToStudio(peer!, currentStream);
@@ -260,7 +260,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
       });
 
       peer.on('error', (err: any) => {
-        console.warn('[MÃ³vil Reportero] PeerJS advertencia/error:', err?.type || err);
+        console.warn('[Móvil Reportero] PeerJS advertencia/error:', err?.type || err);
         if (isCancelled) return;
         
         if (err?.type === 'peer-unavailable') {
@@ -351,7 +351,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
       callRef.current = outgoingCall;
 
       outgoingCall.on('stream', (remoteStudioStream) => {
-        console.log('[MÃ³vil Reportero] Retorno de video y audio recibido del Master PC:', remoteStudioStream);
+        console.log('[Móvil Reportero] Retorno de video y audio recibido del Master PC:', remoteStudioStream);
         setReturnStream(remoteStudioStream);
         if (returnVideoRef.current) {
           returnVideoRef.current.srcObject = remoteStudioStream;
@@ -365,7 +365,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
       });
 
       outgoingCall.on('error', (e) => {
-        console.warn('[MÃ³vil Reportero] Error en llamada WebRTC:', e);
+        console.warn('[Móvil Reportero] Error en llamada WebRTC:', e);
         setConnectionStatus('error');
       });
 
@@ -450,7 +450,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         });
         setIsTorchOn(nextTorch);
       } catch (err) {
-        console.warn('Torch no soportada en esta cÃ¡mara:', err);
+        console.warn('Torch no soportada en esta cámara:', err);
       }
     }
   };
@@ -527,7 +527,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         {cameraPermissionError && (
           <div className="absolute inset-0 bg-black/95 z-20 flex flex-col items-center justify-center p-6 text-center">
             <AlertTriangle className="w-12 h-12 text-amber-400 mb-3 animate-bounce" />
-            <h3 className="text-white font-bold text-base uppercase mb-2">Acceso a CÃ¡mara y MicrÃ³fono Requerido</h3>
+            <h3 className="text-white font-bold text-base uppercase mb-2">Acceso a Cámara y Micrófono Requerido</h3>
             <p className="text-xs text-gray-300 leading-relaxed mb-4 max-w-sm">
               {cameraPermissionError}
             </p>
@@ -536,7 +536,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
               className="bg-emerald-500 hover:bg-emerald-400 text-black font-black px-6 py-3 rounded-xl text-sm shadow-xl flex items-center gap-2 uppercase tracking-wider"
             >
               <Camera className="w-5 h-5" />
-              <span>ACTIVAR CÃMARA AHORA</span>
+              <span>ACTIVAR CÁMARA AHORA</span>
             </button>
           </div>
         )}
@@ -610,7 +610,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
               }`}
             >
               <Tv className="w-3.5 h-3.5" />
-              <span>2. MÃSTER BOLSILLO</span>
+              <span>2. MÁSTER BOLSILLO</span>
             </button>
           </div>
 
@@ -620,7 +620,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
               onClick={onSwitchToStudio}
               className="bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs px-2.5 py-1.5 rounded-lg border border-gray-600 font-bold flex items-center gap-1"
             >
-              <span>ðŸ–¥ï¸ PC MÃSTER</span>
+              <span>ðŸ–¥ï¸ PC MÁSTER</span>
             </button>
           )}
         </div>
@@ -660,7 +660,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
           <div className="flex items-center gap-1.5">
             <span className={`text-[10px] font-bold ${masterOnline ? 'text-emerald-400' : 'text-amber-400'}`}>
-              {masterOnline ? 'PC MÃSTER LISTA' : 'BUSCANDO PC...'}
+              {masterOnline ? 'PC MÁSTER LISTA' : 'BUSCANDO PC...'}
             </span>
           </div>
         </div>
@@ -732,11 +732,11 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
       <div className="relative z-40 bg-gradient-to-t from-black/95 via-black/85 to-transparent p-3 pb-safe flex flex-col gap-2.5">
         
         {/* ========================================================================= */}
-        {/* CASO 1: CONTROLES DEL MÃ“VIL ENLAZADO A PC (CAM 2 REPORTERO DE CALLE)       */}
+        {/* CASO 1: CONTROLES DEL MÓVIL ENLAZADO A PC (CAM 2 REPORTERO DE CALLE)       */}
         {/* ========================================================================= */}
         {mobileMode === 'reporter' && (
           <div className="flex flex-col gap-2 bg-gray-950/90 border border-emerald-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
-            {/* Audio VU Bar & ZÃ³calo info */}
+            {/* Audio VU Bar & Zócalo info */}
             <div className="flex items-center justify-between gap-3 bg-black/70 p-2 rounded-xl border border-gray-800">
               <div className="flex-1 flex items-center gap-2">
                 <button
@@ -800,14 +800,14 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                   type="text"
                   value={reporterLocation}
                   onChange={(e) => setReporterLocation(e.target.value)}
-                  placeholder="UbicaciÃ³n (ej: Cuenca - Parque CalderÃ³n)"
+                  placeholder="Ubicación (ej: Cuenca - Parque CalderÃ³n)"
                   className="bg-black border border-gray-700 text-white text-xs p-2 rounded outline-none"
                 />
                 <button
                   type="submit"
                   className="py-1.5 bg-yellow-400 hover:bg-yellow-400 text-black font-black text-xs rounded uppercase"
                 >
-                  ACTUALIZAR EN PC MÃSTER
+                  ACTUALIZAR EN PC MÁSTER
                 </button>
               </form>
             )}
@@ -900,7 +900,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
         )}
 
         {/* ========================================================================= */}
-        {/* CASO 2: CONTROLES DEL MÃSTER DE BOLSILLO (CONSOLA AUTÃ“NOMA)                */}
+        {/* CASO 2: CONTROLES DEL MÁSTER DE BOLSILLO (CONSOLA AUTÃ“NOMA)                */}
         {/* ========================================================================= */}
         {mobileMode === 'pocket_master' && (
           <div className="flex flex-col gap-2 bg-gray-950/90 border border-yellow-500/40 p-2.5 rounded-2xl backdrop-blur-md shadow-2xl">
@@ -915,7 +915,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                 }`}
               >
                 <Camera className="w-4 h-4" />
-                <span>1. MÃ“VIL</span>
+                <span>1. MÓVIL</span>
               </button>
 
               <button

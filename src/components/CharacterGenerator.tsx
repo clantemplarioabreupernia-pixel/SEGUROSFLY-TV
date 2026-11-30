@@ -53,7 +53,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
     try {
       localStorage.setItem('SEGUROSFLY_current_lower_third', JSON.stringify(lowerThird));
       localStorage.setItem('SEGUROSFLY_current_ticker_items', JSON.stringify(tickerItems));
-      showFeedback('Â¡ConfiguraciÃ³n de ZÃ³calos y Cinta Guardada!');
+      showFeedback('¡Configuración de Zócalos y Cinta Guardada!');
     } catch (e) {
       console.error(e);
       showFeedback('Error al guardar');
@@ -71,14 +71,14 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
       if (savedTickers && onSetAllTickerItems) {
         onSetAllTickerItems(JSON.parse(savedTickers));
       }
-      showFeedback('Â¡ConfiguraciÃ³n restaurada con Ã©xito!');
+      showFeedback('¡Configuración restaurada con Ã©xito!');
     } catch (e) {
       console.error(e);
       showFeedback('No se pudo restaurar');
     }
   };
 
-  // Guardar zÃ³calo actual como Plantilla Personalizada
+  // Guardar zócalo actual como Plantilla Personalizada
   const handleSaveAsCustomPreset = () => {
     const presetName = prompt('Nombre para la nueva plantilla:', lowerThird.title || 'Mi Titular');
     if (!presetName || !presetName.trim()) return;
@@ -146,7 +146,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
         <div className="flex items-center gap-2">
           <Type className="w-5 h-5 text-yellow-400 animate-pulse" />
           <h2 className="text-white font-black text-sm uppercase tracking-widest">
-            GENERADOR DE CARACTERES Y CINTA LED (ZÃ“CALOS Y PUBLICIDAD)
+            GENERADOR DE CARACTERES Y CINTA LED (ZÓCALOS Y PUBLICIDAD)
           </h2>
         </div>
 
@@ -162,7 +162,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
           <button
             onClick={handleRestoreSavedConfig}
             className="bg-[#121626] hover:bg-[#1c233c] text-yellow-400 hover:text-white border border-cyan-700/60 px-3 py-1.5 rounded-lg text-xs font-black flex items-center gap-1.5 shadow transition-all"
-            title="Cargar la Ãºltima configuraciÃ³n guardada de zÃ³calos y cintillo"
+            title="Cargar la Ãºltima configuraciÃ³n guardada de zócalos y cintillo"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>RESTAURAR GUARDADO</span>
@@ -174,19 +174,19 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
             title="Guardar permanente la configuraciÃ³n actual en el navegador"
           >
             <Save className="w-4 h-4" />
-            <span>GUARDAR CONFIGURACIÃ“N</span>
+            <span>GUARDAR CONFIGURACIÓN</span>
           </button>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* LEFT: LOWER THIRD EDITOR (ZÃ“CALOS DE NOMBRE Y UBICACIÃ“N) */}
+        {/* LEFT: LOWER THIRD EDITOR (ZÓCALOS DE NOMBRE Y UBICACIÓN) */}
         <div className="bg-[#030611] p-4 rounded-xl border border-[#FACC15]/30 shadow-[0_0_20px_rgba(0,210,255,0.1)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 border-b border-[#0f274a] pb-2">
               <span className="text-[#FACC15] font-bold text-xs uppercase flex items-center gap-1.5">
                 <Edit3 className="w-4 h-4 text-[#00ff88]" />
-                ZÃ“CALO / BARRAS DE TITULACIÃ“N Y COBERTURA
+                ZÓCALO / BARRAS DE TITULACIÓN Y COBERTURA
               </span>
 
               <div className="flex items-center gap-2">
@@ -228,7 +228,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
             <div className="space-y-3 my-2 text-xs">
               <div>
                 <label className="text-yellow-400 text-[11px] block mb-1">
-                  UbicaciÃ³n / Badge Superior:
+                  Ubicación / Badge Superior:
                 </label>
                 <input
                   type="text"
@@ -236,7 +236,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     onUpdateLowerThird({ ...lowerThird, location: e.target.value })
                   }
-                  placeholder="EJ: SANTA ISABEL â€” LA UNIÃ“N"
+                  placeholder="EJ: SANTA ISABEL — LA UNIÃ“N"
                   className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-white p-2 rounded outline-none"
                 />
               </div>
@@ -258,7 +258,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
 
               <div>
                 <label className="text-yellow-400 text-[11px] block mb-1">
-                  SubtÃ­tulo / Auspiciador o DescripciÃ³n:
+                  SubtÃ­tulo / Auspiciador o Descripción:
                 </label>
                 <input
                   type="text"
@@ -363,7 +363,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
             <div className="mt-3 pt-3 border-t border-gray-900">
               <div className="flex items-center justify-between mb-1.5">
                 <span className="text-[10px] text-gray-500 font-bold uppercase">
-                  PLANTILLAS RÃPIDAS DE EJECUTIVOS Y COBERTURA:
+                  PLANTILLAS RÁPIDAS DE EJECUTIVOS Y COBERTURA:
                 </span>
                 <button
                   type="button"
@@ -411,7 +411,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     applyPresetLT(
                       'JAVIER ALBERTO ABREU MOLINA',
                       'INVESTIGADOR & DESARROLLADOR DE SOFTWARE // GOOGLE CLOUD INNOVATOR & KNIGHT CENTER',
-                      'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N & DATOS'
+                      'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÓN & DATOS'
                     )
                   }
                   className="px-2 py-1 bg-gradient-to-r from-cyan-950 to-blue-950 hover:from-cyan-900 hover:to-blue-900 text-cyan-200 text-[10px] rounded border border-yellow-400/60 font-bold"
@@ -422,14 +422,14 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'CRÃ“NICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
+                      'CRÓNICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
                       'ANÃLISIS DE INGENIERÃA: ARQUITECTURA DE AGENTES, VERTEX AI Y CLOUD',
                       'LABORATORIO DE DESARROLLO // JAVIER ABREU'
                     )
                   }
                   className="px-2 py-1 bg-gradient-to-r from-emerald-950 to-teal-950 hover:from-emerald-900 hover:to-teal-900 text-emerald-200 text-[10px] rounded border border-emerald-500/60 font-bold"
                 >
-                  âš¡ CRÃ“NICAS DE LA IA (GEMINI ENTERPRISE)
+                  ⚡ CRÓNICAS DE LA IA (GEMINI ENTERPRISE)
                 </button>
 
                 <button
@@ -437,25 +437,25 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     applyPresetLT(
                       'PERIODISMO DE DATOS & FACT-CHECKING // GNI & PINPOINT',
                       'VERIFICACIÃ“N TÃ‰CNICA DE FUENTES CON GOOGLE TRENDS Y HERRAMIENTAS GNI',
-                      'SALA DE REDACCIÃ“N // INVESTIGACIÃ“N CIENTÃFICA'
+                      'SALA DE REDACCIÓN // INVESTIGACIÓN CIENTÃFICA'
                     )
                   }
                   className="px-2 py-1 bg-[#151928] hover:bg-cyan-950 text-yellow-400 text-[10px] rounded border border-cyan-700/60 font-bold"
                 >
-                  ðŸ“Š FACT-CHECKING & GOOGLE TRENDS
+                  📊 FACT-CHECKING & GOOGLE TRENDS
                 </button>
 
                 <button
                   onClick={() =>
                     applyPresetLT(
                       'MISIÃ“N ARTEMIS // BASE LUNAR & PROPULSIÃ“N SLS',
-                      'SEÃ‘AL OFICIAL NASA TV EN DOMINIO PÃšBLICO // ANÃLISIS DE TELEMETRÃA',
-                      'CABO CAÃ‘AVERAL â€” CENTRO KENNEDY'
+                      'SEÑAL OFICIAL NASA TV EN DOMINIO PÃšBLICO // ANÃLISIS DE TELEMETRÍA',
+                      'CABO CAÃ‘AVERAL — CENTRO KENNEDY'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-amber-900/60 text-amber-300 text-[10px] rounded border border-amber-900/50"
                 >
-                  ðŸš€ NASA ARTEMIS (DOMINIO PÃšBLICO)
+                  🚀 NASA ARTEMIS (DOMINIO PÃšBLICO)
                 </button>
 
                 <button
@@ -515,7 +515,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     applyPresetLT(
                       'CERN // GRAN COLISIONADOR DE HADRONES (LHC)',
                       'COLISIONES A 13.6 TEV // BÃšSQUEDA DE MATERIA OSCURA Y FÃSICA CUÃNTICA',
-                      'GINEBRA â€” SUIZA // DETECTOR ATLAS'
+                      'GINEBRA — SUIZA // DETECTOR ATLAS'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-purple-900/60 text-purple-300 text-[10px] rounded border border-purple-900/50"
@@ -553,7 +553,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onClick={() =>
                     applyPresetLT(
                       'INOCAR // RESERVA MARINA GALÃPAGOS & ANTÃRTIDA',
-                      'INVESTIGACIÃ“N OCEANOGRÃFICA Y BIODIVERSIDAD SOBERANA',
+                      'INVESTIGACIÓN OCEANOGRÃFICA Y BIODIVERSIDAD SOBERANA',
                       'ECUADOR // ESTACIÃ“N PEDRO VICENTE MALDONADO'
                     )
                   }
@@ -566,8 +566,8 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onClick={() =>
                     applyPresetLT(
                       'LA EMISORA QUE UNE A LA FAMILIA',
-                      'UNA PRODUCCIÃ“N DE GRUPO FLY GROUP CORP',
-                      'SEGUROSFLY TV â€” SEÃ‘AL MATRIZ'
+                      'UNA PRODUCCIÓN DE GRUPO FLY GROUP CORP',
+                      'SEGUROSFLY TV — SEÑAL MATRIZ'
                     )
                   }
                   className="px-2 py-1 bg-[#12121a] hover:bg-emerald-900/60 text-emerald-300 text-[10px] rounded border border-emerald-900/50"

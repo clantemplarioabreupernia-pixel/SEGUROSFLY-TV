@@ -51,7 +51,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               }`}
             >
               <Activity className="w-3.5 h-3.5 text-yellow-400" />
-              <span>TELEMETRÃA 60 FPS</span>
+              <span>TELEMETRÍA 60 FPS</span>
             </button>
 
             <button
@@ -81,7 +81,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
 
           <div className="flex items-center gap-2 text-[10px] text-yellow-400 bg-cyan-950/40 px-2 py-1 rounded border border-cyan-800/40 font-black">
             <ShieldCheck className="w-3.5 h-3.5 text-yellow-400" />
-            <span>NÃšCLEO RING 0 // AUTARQUÃA TOTAL</span>
+            <span>NÃšCLEO RING 0 // AUTARQUÍA TOTAL</span>
           </div>
         </div>
 
@@ -106,7 +106,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
                 </div>
                 <div className="mt-2 pt-2 border-t border-cyan-900/40 flex items-center justify-between text-[10px] text-gray-400">
                   <span>Latencia PUF:</span>
-                  <span className="text-emerald-300 font-bold">{pufResult.measuredLatencyUs} Âµs (&lt;380 Âµs)</span>
+                  <span className="text-emerald-300 font-bold">{pufResult.measuredLatencyUs} µs (&lt;380 µs)</span>
                 </div>
               </div>
 
@@ -134,7 +134,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               <div className="bg-[#080d1a] border border-emerald-500/30 p-3 rounded-lg flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between text-gray-400 text-[10px] uppercase font-bold mb-1">
-                    <span>GestiÃ³n de Memoria</span>
+                    <span>Gestión de Memoria</span>
                     <Layers className="w-3 h-3 text-emerald-400" />
                   </div>
                   <div className="text-emerald-300 font-black text-sm">
@@ -154,7 +154,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
             {/* Action Bar for PUF Verification */}
             <div className="bg-[#0a1020] border border-cyan-800/40 p-3 rounded-lg flex items-center justify-between flex-wrap gap-2">
               <div className="text-[11px] text-gray-300">
-                <span className="text-yellow-400 font-bold">NÃšCLEO SOBERANO Q-SEGUROSFLY:</span> Operando en silicio local con autarquÃ­a total de emisiÃ³n 24/7.
+                <span className="text-yellow-400 font-bold">NÃšCLEO SOBERANO Q-SEGUROSFLY:</span> Operando en silicio local con autarquÃ­a total de emisión 24/7.
               </div>
               <button
                 onClick={handleReverifyPUF}
@@ -224,7 +224,7 @@ export const DiagnosticPanel: React.FC<DiagnosticPanelProps> = ({ stats, current
               <span>CENTRO DE MEDIOS SEGUROSFLY // NODO BROADCAST CENTRAL</span>
             </div>
             <p className="mb-2">
-              <strong className="text-white">PROCESAMIENTO:</strong> Plataforma de emisiÃ³n de video en alta definiciÃ³n con integraciÃ³n de protocolos HLS y sincronizaciÃ³n directa AETHER-9.
+              <strong className="text-white">PROCESAMIENTO:</strong> Plataforma de emisión de video en alta definiciÃ³n con integraciÃ³n de protocolos HLS y sincronizaciÃ³n directa AETHER-9.
             </p>
             <p className="text-gray-400 text-[11px] border-t border-gray-900 pt-2">
               "El valor nominal del aporte es asignado por el ser humano que colabora y no por el mercado financiero. MÃ©rito del nodo registrado exitosamente."
