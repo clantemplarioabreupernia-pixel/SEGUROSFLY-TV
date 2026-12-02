@@ -1,4 +1,4 @@
-﻿import { LayoutMode, LowerThirdConfig, SourceId } from '../types';
+import { LayoutMode, LowerThirdConfig, SourceId } from '../types';
 const SEGUROSFLYLogoUrl = 'data:image/svg+xml;utf8,<svg xmlns="http://w3.org" viewBox="0 0 120 120"><path d="M26 6 C46 22, 68 46, 76 68 C54 58, 34 40, 22 24 C20 16, 22 10, 26 6 Z" fill="%23123550"/><path d="M20 34 C40 48, 60 66, 68 82 C48 75, 30 62, 20 48 C18 42, 18 38, 20 34 Z" fill="%23123550"/><path d="M24 58 C40 69, 54 81, 60 93 C44 88, 30 78, 24 68 Z" fill="%23123550"/><path d="M36 82 C47 89, 55 97, 56 107 C45 104, 37 97, 36 82 Z" fill="%23123550"/><path d="M22 66 C4 84, 18 98, 54 84 C88 70, 108 42, 92 30 C84 24, 72 25, 62 28" stroke="%23F8B133" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M66 21 L54 29 L67 34 Z" fill="%23F8B133"/></svg>';
 
 
@@ -515,7 +515,7 @@ export function renderProgramCanvas(options: RenderOptions) {
 
   ctx.fillStyle = '#fde047';
   ctx.font = 'bold 9.5px monospace';
-  ctx.fillText(lowerThird.location || 'CUENCA — ECUADOR // 24/7', 96, ribbonY + 76);
+  ctx.fillText(lowerThird.location || 'SEGUROSFLY // +190 PAÍSES 24/7', 96, ribbonY + 76);
 
   // Divider Line
   ctx.fillStyle = borderGrad;
@@ -814,7 +814,7 @@ function drawEmergencyPlate(
 
   ctx.fillStyle = '#fef08a';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText('CUENCA — ECUADOR // TRANSMISIÃ“N GLOBAL 24/7', width / 2, cardY + 255);
+  ctx.fillText('SEGUROSFLY TV // ASISTENCIA AL VIAJERO 24/7', width / 2, cardY + 255);
 
   // Executive info
   ctx.fillStyle = '#94a3b8';

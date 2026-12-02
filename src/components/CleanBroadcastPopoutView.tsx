@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SourceId, LayoutMode, LowerThirdConfig, Channel } from '../types';
 import { CURATED_CHANNELS } from '../data/curatedChannels';
 import { renderProgramCanvas, spawnSEGUROSFLYHearts } from '../utils/canvasRenderer';
@@ -40,7 +40,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
     enabled: true,
     title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
     subtitle: 'CURADURÃA PERIODÃSTICA: JAVIER ALBERTO ABREU MOLINA & SEGUROSFLY PERNIA // KNIGHT CENTER & GOOGLE CLOUD',
-    location: 'CUENCA — ECUADOR // SEÑAL AEROESPACIAL 24/7',
+    location: 'SEGUROSFLY TV // SEÑAL INTERNACIONAL 24/7',
     theme: 'SEGUROSFLY',
     maskHeight: 'tall_broadcast',
   });

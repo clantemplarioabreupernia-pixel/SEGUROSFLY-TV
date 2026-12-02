@@ -1664,7 +1664,7 @@ export default function App() {
                   enabled: true,
                   title: `ðŸ”´ Â¡VENDIDO / APARTADO! â€” ${productName}`,
                   subtitle: 'GRACIAS POR SU PREFERENCIA // SIGUIENTE PIEZA EN PANTALLA',
-                  location: 'CUENCA â€” EN VIVO',
+                  location: 'SEGUROSFLY — EN VIVO',
                   theme: 'gold',
                   priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
                   productBadge: 'VENDIDO',
@@ -1675,7 +1675,7 @@ export default function App() {
                   enabled: true,
                   title: msg,
                   subtitle: 'INTERACCIÃ“N EN VIVO MULTIREDES (TIKTOK / INSTAGRAM / FACEBOOK)',
-                  location: 'CUENCA â€” EN VIVO',
+                  location: 'SEGUROSFLY — EN VIVO',
                   theme: 'SEGUROSFLY',
                   priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
                 });
@@ -1743,7 +1743,7 @@ export default function App() {
                   enabled: true,
                   title: title,
                   subtitle: sponsor ? `AUSPICIA: ${sponsor}` : (category ? `GÃ‰NERO: ${category}` : 'SEGUROSFLY TV â€” EN VIVO'),
-                  location: 'CUENCA â€” SANTA ISABEL',
+                  location: 'ASISTENCIA GLOBAL +190 PAISES',
                   theme: 'SEGUROSFLY',
                   priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
                 });

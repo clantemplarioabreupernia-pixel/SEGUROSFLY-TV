@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ShoppingBag,
   Sparkles,
@@ -202,7 +202,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
         setFormData({
           name: fileNameClean || 'MERCANCÃA EXCLUSIVA',
           price: '$25.00',
-          description: 'Prenda / Producto disponible en vivo en Cuenca',
+          description: 'Plan de asistencia internacional disponible 24/7',
           storeLocation: '://segurosfly.com',
           badge: 'OFERTA',
           imageUrl: imageResult,
@@ -241,7 +241,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
         name: formData.name!.trim().toUpperCase(),
         price: formData.price || '$0.00',
         description: formData.description || 'MercancÃ­a exclusiva en vivo',
-        storeLocation: formData.storeLocation || 'Cuenca - Ecuador',
+        storeLocation: formData.storeLocation || 'Cobertura Global +190 Paises',
         badge: (formData.badge as any) || 'EXCLUSIVO',
         imageUrl: formData.imageUrl || '',
         whatsapp: formData.whatsapp || globalWhatsapp,
@@ -604,7 +604,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             <div className="flex gap-1">
               <input
                 type="text"
-                placeholder="Ej: ¡Saludando a Cuenca en vivo!"
+                placeholder="Ej: Conectando viajeros en vivo desde aeropuerto"
                 value={customMsg}
                 onChange={(e) => setCustomMsg(e.target.value)}
                 className="flex-1 bg-[#121128] border border-pink-900/60 text-black font-extrabold px-2 py-1 text-[11px] rounded outline-none focus:border-pink-400"
@@ -780,7 +780,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     type="text"
                     value={formData.storeLocation}
                     onChange={(e) => setFormData({ ...formData, storeLocation: e.target.value })}
-                    placeholder="Ej: Cuenca - Calle Larga"
+                    placeholder="Ej: Ej: Aeropuerto Internacional / Destino Europa"
                     className="w-full bg-[#12152b] border border-amber-900/60 focus:border-amber-400 text-black font-extrabold p-2 rounded-lg outline-none"
                   />
                 </div>

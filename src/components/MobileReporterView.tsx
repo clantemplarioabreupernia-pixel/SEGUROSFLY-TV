@@ -78,7 +78,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
 
   // Reporter / Presenter Identity
   const [reporterName, setReporterName] = useState('SEGUROSFLY PERNÃA (REALITY CUENCA)');
-  const [reporterLocation, setReporterLocation] = useState('CUENCA — SANTA ISABEL');
+  const [reporterLocation, setReporterLocation] = useState('ASISTENCIA GLOBAL +190 PAISES');
   const [isEditingMeta, setIsEditingMeta] = useState(false);
   const [isEditingRoom, setIsEditingRoom] = useState(false);
   const [tempRoomInput, setTempRoomInput] = useState(currentRoomId);
@@ -89,7 +89,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
     enabled: true,
     title: 'SEGUROSFLY TV 2.5 // ASISTENCIA AL VIAJERO +190 PAISES',
     subtitle: 'CURADURÃA PERIODÃSTICA: SEGUROSFLY & ASISTENCIA 24/7',
-    location: 'CUENCA — ECUADOR // SEÑAL AEROESPACIAL 24/7',
+    location: 'SEGUROSFLY TV // SEÑAL INTERNACIONAL 24/7',
     theme: 'SEGUROSFLY',
     maskHeight: 'tall_broadcast',
   });
@@ -800,7 +800,7 @@ export const MobileReporterView: React.FC<MobileReporterViewProps> = ({
                   type="text"
                   value={reporterLocation}
                   onChange={(e) => setReporterLocation(e.target.value)}
-                  placeholder="Ubicación (ej: Cuenca - Parque CalderÃ³n)"
+                  placeholder="Ubicación (ej: Aeropuerto El Dorado / Madrid Barajas)"
                   className="bg-black border border-gray-700 text-black font-extrabold text-xs p-2 rounded outline-none"
                 />
                 <button
