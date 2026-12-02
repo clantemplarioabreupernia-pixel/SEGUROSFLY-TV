@@ -15,13 +15,13 @@ import { CleanBroadcastPopoutView } from './components/CleanBroadcastPopoutView'
 import { ObsLivingOverlay } from './components/ObsLivingOverlay';
 import { StudioCamNarrationBar } from './components/StudioCamNarrationBar';
 import { DiagnosticPanel } from './components/DiagnosticPanel';
-import { CristalLogo as SEGUROSFLYLogo } from './components/CristalLogo';
+import { SegurosFlyLogo as SEGUROSFLYLogo } from './components/SegurosFlyLogo';
 
 import { MasterControlBar } from './components/MasterControlBar';
 import { LiveRealityShoppingBar } from './components/LiveRealityShoppingBar';
 import { FloatingMcrDock } from './components/FloatingMcrDock';
 import { SEGUROSFLYUnifiedAgentPanel } from './components/OmegaUnifiedAgentPanel';
-import SEGUROSFLYTvPC from './components/CristalTvPC';
+import SEGUROSFLYTvPC from './components/SegurosFlyTvBackground';
 import { fetchLiveNewsApi } from './services/newsService';
 import { CURATED_CHANNELS } from './data/curatedChannels';
 

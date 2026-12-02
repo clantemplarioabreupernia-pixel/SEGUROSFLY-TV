@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Peer, { MediaConnection, DataConnection } from 'peerjs';
 import {
   Camera,
@@ -28,7 +28,7 @@ import {
   CheckCircle2,
   AlertTriangle,
 } from 'lucide-react';
-import { CristalLogo as SEGUROSFLYLogo } from './CristalLogo';
+import { SegurosFlyLogo as SEGUROSFLYLogo } from './SegurosFlyLogo';
 import { ScheduleItem, LowerThirdConfig } from '../types';
 
 interface MobileReporterViewProps {

@@ -1,6 +1,6 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Clock, ShieldCheck, MessageCircle, Award } from 'lucide-react';
-import { CristalLogo } from './CristalLogo';
+import { SegurosFlyLogo } from './SegurosFlyLogo';
 
 interface StatusBarProps {
   nodeName?: string;
@@ -30,7 +30,7 @@ export const StatusBar: React.FC<StatusBarProps> = () => {
 
       {/* Barra de navegación oficial SegurosFly */}
       <div className="max-w-[1600px] mx-auto px-4 py-2 flex items-center justify-between gap-2">
-        <CristalLogo size="md" showText={true} />
+        <SegurosFlyLogo size="md" showText={true} />
 
         <nav className="hidden xl:flex items-center gap-5 text-xs font-extrabold text-[#123550]">
           <span className="border-b-2 border-[#F8B133] pb-0.5">Turismo</span>

@@ -1,5 +1,5 @@
-﻿import React, { useEffect, useState } from 'react';
-import { SEGUROSFLYDiamondEmblem } from './CristalLogo';
+import React, { useEffect, useState } from 'react';
+import { SegurosFlyEmblem } from './SegurosFlyLogo';
 
 interface LivingDiamondBugProps {
   className?: string;
@@ -53,7 +53,7 @@ export const LivingDiamondBug: React.FC<LivingDiamondBugProps> = ({
       {/* Official Faceted Diamond with TV Screen Inside */}
       <div className="relative shrink-0 flex items-center justify-center">
         <div className="absolute -inset-1 bg-yellow-400/40 rounded-full blur-sm animate-pulse pointer-events-none" />
-        <SEGUROSFLYDiamondEmblem sizePx={config.emblemPx} />
+        <SegurosFlyEmblem sizePx={config.emblemPx} />
       </div>
 
       {/* Official SEGUROSFLY TV Typography */}

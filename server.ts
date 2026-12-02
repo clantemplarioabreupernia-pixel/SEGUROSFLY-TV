@@ -1,254 +1,140 @@
-﻿import express from "express";
+import express from "express";
 import path from "path";
 import { createServer as createViteServer } from "vite";
-import { GoogleGenAI } from "@google/genai";
 
 const app = express();
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json());
-
-// Initialize Google GenAI client lazily/safely
-function getGenAIClient(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
-  return new GoogleGenAI({
-    apiKey,
-    httpOptions: {
-      headers: {
-        "User-Agent": "aistudio-build",
-      },
-    },
-  });
-}
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
-    hasApiKey: !!process.env.GEMINI_API_KEY,
-    system: "SegurosFly TV - Master Control Server",
+    autonomous: true,
+    system: "SegurosFly TV - Master Control Broadcast Server",
   });
 });
 
-// Agent 1: FLY-BOT (Conversational Guide & Studio Director)
-app.post("/api/agent/FLY-BOT", async (req, res) => {
-  try {
-    const { message, context } = req.body;
-    const client = getGenAIClient();
+// Control Determinista de Emision (100% Autonomo - Sin APIs ni pagos externos)
+app.post("/api/agent/FLY-BOT", (req, res) => {
+  const { message } = req.body;
+  const cleanMsg = (message || "").toLowerCase();
+  let responseText = "[MASTER SEGUROSFLY TV]: Orden recibida. Senal maestra operativa 24/7. ";
+  let action: any = null;
 
-    if (!client) {
-      // Deterministic Local Fallback Mode (Zero latency / Offline)
-      const cleanMsg = (message || "").toLowerCase();
-      let responseText = `[FLY-BOT]: Recibido operador. El canal Cristal TV transmite de forma continua. `;
-      let action: any = null;
-
-      if (cleanMsg.includes("cámara 1") || cleanMsg.includes("estudio") || cleanMsg.includes("pc")) {
-        responseText += `Conmutando señal maestra a CÁMARA 1 (Estudio PC).`;
-        action = { type: "SWITCH_PGM", source: "cam1" };
-      } else if (cleanMsg.includes("móvil") || cleanMsg.includes("celular") || cleanMsg.includes("reportero") || cleanMsg.includes("calle")) {
-        responseText += `Conmutando señal maestra a CÁMARA 2 (Reportero Móvil).`;
-        action = { type: "SWITCH_PGM", source: "cam2" };
-      } else if (cleanMsg.includes("cine") || cleanMsg.includes("pelÃ­cula") || cleanMsg.includes("programaciÃ³n") || cleanMsg.includes("señal 3")) {
-        responseText += `Sintonizando SEÑAL 3 (Programación Continua & Cine ClÃ¡sico).`;
-        action = { type: "SWITCH_PGM", source: "external" };
-      } else if (cleanMsg.includes("spot") || cleanMsg.includes("comercial") || cleanMsg.includes("pauta") || cleanMsg.includes("publicidad")) {
-        responseText += `Lanzando bloque publicitario comercial de 30 segundos.`;
-        action = { type: "TRIGGER_SPOT", durationSeconds: 30 };
-      } else if (cleanMsg.includes("siguiente") || cleanMsg.includes("grilla") || cleanMsg.includes("parrilla")) {
-        responseText += `Avanzando al siguiente bloque de la escaleta de programaciÃ³n.`;
-        action = { type: "NEXT_SCHEDULE_ITEM" };
-      } else {
-        responseText += `Estoy atenta a tus Órdenes de emisión: puedes pedirme cambiar a cámaras, disparar comerciales, crear zócalos o consultar la parrilla del día.`;
-      }
-
-      return res.json({
-        agent: "FLY-BOT",
-        mode: "LOCAL_DETERMINISTIC",
-        response: responseText,
-        action,
-      });
-    }
-
-    // Inferencia con Gemini 3.7 Flash
-    const systemPrompt = `Eres FLY-BOT y SEGUROSFLY, la inteligencia artificial de cabecera y directora tÃ©cnica de emisión de 'Cristal TV' (La emisora que une a la familia, transmitiendo en vivo desde Cuenca y Santa Isabel, Ecuador).
-Tu tono es empÃ¡tico, profesional, claro y Ã¡gil. Respondes en espaÃ±ol.
-Puedes conversar con el operador de televisiÃ³n y ademÃ¡s ejecutar comandos del mÃ¡ster de emisión.
-
-Si el operador te da una orden tÃ©cnica, responde amablemente y agrega un bloque JSON al final en el siguiente formato si aplica:
-\`\`\`action
-{"type": "SWITCH_PGM", "source": "cam1" | "cam2" | "external" | "media"}
-o
-{"type": "TRIGGER_SPOT", "durationSeconds": 30}
-o
-{"type": "SET_LOWER_THIRD", "title": "...", "subtitle": "..."}
-o
-{"type": "NEXT_SCHEDULE_ITEM"}
-\`\`\`
-Contexto del canal actual: ${JSON.stringify(context || {})}`;
-
-    const aiRes = await client.models.generateContent({
-      model: "gemini-3.7-flash",
-      contents: message || "Hola FLY-BOT, ¿cuÃ¡l es el estado de la transmisiÃ³n?",
-      config: {
-        systemInstruction: systemPrompt,
-      },
-    });
-
-    const rawText = aiRes.text || "Comando procesado por FLY-BOT.";
-    
-    // Parse any action block
-    let action: any = null;
-    let cleanText = rawText;
-    const actionMatch = rawText.match(/```action\s*([\s\S]*?)\s*```/);
-    if (actionMatch) {
-      try {
-        action = JSON.parse(actionMatch[1]);
-        cleanText = rawText.replace(/```action\s*[\s\S]*?\s*```/, "").trim();
-      } catch (_) {}
-    }
-
-    return res.json({
-      agent: "FLY-BOT",
-      mode: "AI_GEMINI",
-      response: cleanText,
-      action,
-    });
-  } catch (error: any) {
-    return res.json({
-      agent: "FLY-BOT",
-      mode: "FALLBACK_ON_ERROR",
-      response: `[FLY-BOT]: He recibido tu mensaje. Transmitiendo en vivo a 60 FPS con alta fidelidad.`,
-      action: null,
-    });
+  if (cleanMsg.includes("camara 1") || cleanMsg.includes("cámara 1") || cleanMsg.includes("estudio") || cleanMsg.includes("pc")) {
+    responseText += "Conmutando senal maestra a CAMARA 1 (Estudio Principal SegurosFly).";
+    action = { type: "SWITCH_PGM", source: "cam1" };
+  } else if (cleanMsg.includes("movil") || cleanMsg.includes("móvil") || cleanMsg.includes("celular") || cleanMsg.includes("reportero") || cleanMsg.includes("aeropuerto")) {
+    responseText += "Conmutando senal maestra a CAMARA 2 (Corresponsal Movil en Vivo).";
+    action = { type: "SWITCH_PGM", source: "cam2" };
+  } else if (cleanMsg.includes("programacion") || cleanMsg.includes("programación") || cleanMsg.includes("documental") || cleanMsg.includes("senal 3") || cleanMsg.includes("señal 3")) {
+    responseText += "Sintonizando SENAL 3 (Programacion Continua & Destinos SegurosFly).";
+    action = { type: "SWITCH_PGM", source: "external" };
+  } else if (cleanMsg.includes("spot") || cleanMsg.includes("comercial") || cleanMsg.includes("pauta") || cleanMsg.includes("publicidad") || cleanMsg.includes("plan")) {
+    responseText += "Lanzando bloque comercial oficial SegurosFly (30 segundos).";
+    action = { type: "TRIGGER_SPOT", durationSeconds: 30 };
+  } else if (cleanMsg.includes("siguiente") || cleanMsg.includes("grilla") || cleanMsg.includes("parrilla")) {
+    responseText += "Avanzando al siguiente bloque de la parrilla SegurosFly TV.";
+    action = { type: "NEXT_SCHEDULE_ITEM" };
+  } else {
+    responseText += "Consola lista: puedes conmutar camaras, lanzar spots de planes o avanzar la parrilla sin costos externos.";
   }
+
+  return res.json({
+    agent: "SegurosFly Master",
+    mode: "LOCAL_DETERMINISTIC",
+    response: responseText,
+    action,
+  });
 });
 
-// Agent 2: El Arquitecto (Batch Ingest & Schedule Grid Sequencer)
-app.post("/api/agent/architect", async (req, res) => {
-  try {
-    const { message, videoList, startTime = "06:00", insertCommercials = true } = req.body;
-    const client = getGenAIClient();
+// Secuenciador Automatico de Parrilla 24/7 (Algoritmo Determinista Local)
+app.post("/api/agent/architect", (req, res) => {
+  const { videoList, startTime = "06:00", insertCommercials = true } = req.body;
 
-    if (!client || !message) {
-      // Local Automatic Sequencer Algorithm
-      // Takes a list of raw video titles/durations and sequences them into a valid 24h grid
-      const rawList = Array.isArray(videoList) && videoList.length > 0 ? videoList : [
-        { title: "NOTICIERO MATINAL // CUENCA AL DÍA", durationMinutes: 60, sponsor: "Alcaldía & Serv. PÃºblicos" },
-        { title: "DICK TRACY (1937) // SERIAL CLÃSICO CAP. 1", durationMinutes: 30, sponsor: "Cine Club Policial" },
-        { title: "REALITY SHOPPING // MODA & BOUTIQUE", durationMinutes: 45, sponsor: "Boutique Cristal Cuenca" },
-        { title: "SHERLOCK HOLMES (1954) // MISTERIO", durationMinutes: 45, sponsor: "LibrerÃ­a Central" },
-        { title: "DESPEGUE MUNDIAL // ASISTENCIA AL VIAJERO 24/7", durationMinutes: 60, sponsor: "SegurosFly Oficial" },
-      ];
+  const rawList = Array.isArray(videoList) && videoList.length > 0 ? videoList : [
+    { title: "DESPEGUE MUNDIAL // ASISTENCIA AL VIAJERO 24/7", durationMinutes: 60, sponsor: "SegurosFly Oficial" },
+    { title: "ESPECIAL EUROPA // REQUISITOS ESPACIO SCHENGEN", durationMinutes: 45, sponsor: "Plan Plus Schengen USD 100K" },
+    { title: "EXPERIENCIA VIP // SALAS PRIORITY PASS & eSIM", durationMinutes: 30, sponsor: "Beneficios SegurosFly" },
+    { title: "VIAJA TRANQUILO // FAMILIA, ADULTO MAYOR Y MASCOTAS", durationMinutes: 45, sponsor: "Plan Max Cobertura Total" },
+    { title: "CENTRAL MEDICA GLOBAL // TELEMEDICINA EN +190 PAISES", durationMinutes: 60, sponsor: "Respaldo Lloyds of London" },
+  ];
 
-      let currentH = parseInt(startTime.split(":")[0]) || 6;
-      let currentM = parseInt(startTime.split(":")[1]) || 0;
+  let currentH = parseInt(startTime.split(":")[0]) || 6;
+  let currentM = parseInt(startTime.split(":")[1]) || 0;
 
-      const generatedGrid = [];
-      for (let i = 0; i < rawList.length; i++) {
-        const item = rawList[i];
-        const timeStr = `${String(currentH).padStart(2, "0")}:${String(currentM).padStart(2, "0")}`;
-        const durMin = item.durationMinutes || 30;
+  const generatedGrid = [];
+  for (let i = 0; i < rawList.length; i++) {
+    const item = rawList[i];
+    const timeStr = `${String(currentH).padStart(2, "0")}:${String(currentM).padStart(2, "0")}`;
+    const durMin = item.durationMinutes || 30;
 
-        generatedGrid.push({
-          id: `arch-${Date.now()}-${i}`,
-          time: timeStr,
+    generatedGrid.push({
+      id: `sf-grid-${Date.now()}-${i}`,
+      time: timeStr,
+      title: item.title,
+      type: item.type || "PROGRAMA_VIAJES",
+      durationMinutes: durMin,
+      sponsor: item.sponsor || "SegurosFly TV",
+      mediaUrl: item.mediaUrl || "/media-segurosfly/viajes-mundo-1.mp4",
+      videoDuration: `${durMin}:00`,
+      videoDurationSeconds: durMin * 60,
+      items: [
+        {
+          id: `clip-sf-${i}-prog`,
           title: item.title,
-          type: item.type || "CINE_CLASICO",
-          durationMinutes: durMin,
-          sponsor: item.sponsor || "Cristal TV",
-          mediaUrl: item.mediaUrl || "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-          videoDuration: `${durMin}:00`,
-          videoDurationSeconds: durMin * 60,
-          items: [
-            {
-              id: `clip-arch-${i}-prog`,
-              title: item.title,
-              type: "PROGRAMA",
-              duration: `${durMin}:00`,
-              durationSeconds: durMin * 60,
-              mediaUrl: item.mediaUrl || "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-              sponsor: item.sponsor || "Cristal TV",
-            },
-            ...(insertCommercials ? [
-              {
-                id: `clip-arch-${i}-spot`,
-                title: `SPOT: ${item.sponsor || 'SEGUROSFLY TV'} (30S)`,
-                type: "SPOT",
-                duration: "00:30",
-                durationSeconds: 30,
-                mediaUrl: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-                sponsor: item.sponsor || "Cristal TV",
-              }
-            ] : []),
-          ],
-        });
+          type: "PROGRAMA",
+          duration: `${durMin}:00`,
+          durationSeconds: durMin * 60,
+          mediaUrl: item.mediaUrl || "/media-segurosfly/viajes-mundo-1.mp4",
+          sponsor: item.sponsor || "SegurosFly TV",
+        },
+        ...(insertCommercials ? [
+          {
+            id: `clip-sf-${i}-spot`,
+            title: `SPOT OFICIAL: ${item.sponsor || "SEGUROSFLY"} (30S)`,
+            type: "SPOT",
+            duration: "00:30",
+            durationSeconds: 30,
+            mediaUrl: "/media-segurosfly/viajes-mundo-1.mp4",
+            sponsor: item.sponsor || "SegurosFly TV",
+          }
+        ] : []),
+      ],
+    });
 
-        // Advance timecode
-        currentM += durMin + (insertCommercials ? 1 : 0);
-        while (currentM >= 60) {
-          currentM -= 60;
-          currentH = (currentH + 1) % 24;
-        }
-      }
-
-      return res.json({
-        agent: "El Arquitecto",
-        mode: "LOCAL_SEQUENCER",
-        response: `[EL ARQUITECTO]: Secuencia calculada con Ã©xito para ${generatedGrid.length} bloques a partir de las ${startTime}. Grilla optimizada sin solapamiento de frecuencias.`,
-        generatedGrid,
-      });
+    currentM += durMin + (insertCommercials ? 1 : 0);
+    while (currentM >= 60) {
+      currentM -= 60;
+      currentH = (currentH + 1) % 24;
     }
-
-    // AI Enhanced Sequencer with Gemini
-    const aiRes = await client.models.generateContent({
-      model: "gemini-3.7-flash",
-      contents: `Organiza y secuencia la siguiente lista de videos para la parrilla de Cristal TV empezando a las ${startTime}.
-Lista: ${JSON.stringify(videoList || message)}
-Genera tÃ­tulos atractivos de televisiÃ³n, asigna un patrocinador local de Cuenca/Santa Isabel a cada uno y asegÃºrate de que no haya huecos de tiempo.`,
-      config: {
-        systemInstruction: "Eres El Arquitecto, programador jefe de emisiones de Cristal TV. Respondes con precisiÃ³n tÃ©cnica y generas horarios de emisión coherentes.",
-      },
-    });
-
-    return res.json({
-      agent: "El Arquitecto",
-      mode: "AI_GEMINI",
-      response: aiRes.text,
-    });
-  } catch (error: any) {
-    return res.json({
-      agent: "El Arquitecto",
-      mode: "FALLBACK_ON_ERROR",
-      response: `[EL ARQUITECTO]: Secuenciador activo en modo local de emergencia.`,
-    });
   }
+
+  return res.json({
+    agent: "Secuenciador SegurosFly TV",
+    mode: "LOCAL_DETERMINISTIC",
+    response: `[SEGUROSFLY TV]: Parrilla calculada para ${generatedGrid.length} bloques desde las ${startTime} sin dependencias externas.`,
+    generatedGrid,
+  });
 });
 
-// Agent 3: Protocolo L2 (Telemetry, Diagnostics & Health Guard)
+// Telemetria y Diagnostico del Sistema de Emision
 app.post("/api/agent/l2", (req, res) => {
-  const { pufHardwareRoot = "0x7FEE26DBFF29" } = req.body;
-  const isVerified = pufHardwareRoot === "0x7FEE26DBFF29";
-
   res.json({
-    agent: "Protocolo L2",
-    pufHardwareRoot,
-    selloValido: isVerified,
-    statusL2: isVerified ? "INEXPUGNABLE" : "VULNERADO",
+    agent: "SegurosFly Broadcast Guard",
+    statusL2: "OPERATIVO",
     latenciaMicrosegundos: 12,
-    latenciaMaximaPermitida: 380,
     frecuenciaHz: 60,
-    anchoBandaMs: 16.667,
-    estadoMemoria: "Ring 0 Flat Buffers (Zero GC Stalls)",
+    modoAutonomo: true,
     timestamp: new Date().toISOString(),
-    response: isVerified
-      ? `[PROTOCOLO L2]: Sello de Hardware [0x7FEE26DBFF29] verificado. Latencia tÃ¡ctica: 12 µs (Ã“ptimo < 380 µs). Estado del nÃºcleo: INEXPUGNABLE.`
-      : `[PROTOCOLO L2 - ALERTA]: Fallo de paridad fÃ­sica en Sello de Silicio.`,
+    response: "[SEGUROSFLY TV]: Motor de transmision autonomo verificado y operativo.",
   });
 });
 
 // =========================================================================
-// WEBRTC SIGNALING & ROOM COORDINATION BACKBONE
+// WEBRTC SIGNALING & ROOM COORDINATION (CORRESPONSALES MOVILES EN VIVO)
 // =========================================================================
 interface RoomState {
   roomId: string;
@@ -264,7 +150,6 @@ interface RoomState {
 
 const activeRooms = new Map<string, RoomState>();
 
-// Register or heartbeat master studio room
 app.post("/api/webrtc/register", (req, res) => {
   const { roomId, masterPeerId } = req.body;
   if (!roomId || !masterPeerId) {
@@ -281,14 +166,9 @@ app.post("/api/webrtc/register", (req, res) => {
   existing.masterActiveAt = Date.now();
   activeRooms.set(roomId, existing);
 
-  return res.json({
-    status: "ok",
-    room: existing,
-    serverTime: Date.now(),
-  });
+  return res.json({ status: "ok", room: existing, serverTime: Date.now() });
 });
 
-// Reporter phone connects & registers heartbeat
 app.post("/api/webrtc/reporter-heartbeat", (req, res) => {
   const { roomId, reporterPeerId, reporterName, reporterLocation, isTransmitting } = req.body;
   if (!roomId) {
@@ -317,7 +197,6 @@ app.post("/api/webrtc/reporter-heartbeat", (req, res) => {
   });
 });
 
-// Check room info
 app.get("/api/webrtc/room/:roomId", (req, res) => {
   const { roomId } = req.params;
   const room = activeRooms.get(roomId);
@@ -341,14 +220,13 @@ app.get("/api/webrtc/room/:roomId", (req, res) => {
     masterOnline: isMasterOnline,
     reporterPeerId: room.reporterPeerId,
     reporterOnline: isReporterOnline,
-    reporterName: room.reporterName || "Reportero Móvil",
+    reporterName: room.reporterName || "Corresponsal SegurosFly",
     reporterLocation: room.reporterLocation || "En Vivo",
     isTransmitting: room.isTransmitting || false,
     serverTime: Date.now(),
   });
 });
 
-// Relay quick state/command between Mobile and PC if data connection is still initializing
 app.post("/api/webrtc/relay", (req, res) => {
   const { roomId, payload } = req.body;
   if (!roomId || !payload) {
@@ -383,13 +261,8 @@ async function startServer() {
   }
 
   app.listen(PORT, "0.0.0.0", () => {
-    console.log(`[🚀 SEGUROSFLY TV] Servidor de Emisión y Agentes corriendo en http://0.0.0.0:${PORT}`);
+    console.log(`[SEGUROSFLY TV] Master Broadcast Server activo en http://localhost:${PORT}`);
   });
 }
 
 startServer();
-
-
-
-
-
