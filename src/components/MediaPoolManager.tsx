@@ -2,49 +2,12 @@
 import { Film, Upload, Play, Trash2, Plus, Sparkles, CheckCircle2, AlertCircle, RotateCcw, Clock, Tag } from 'lucide-react';
 import { MediaClip, LocalSponsorSpot } from '../types';
 
-const LOCAL_SPONSORS_PRESETS: LocalSponsorSpot[] = [
-  {
-    id: 'spot-ferreteria',
-    name: 'FerreterÃ­a Yunguilla // Todo en ConstrucciÃ³n',
-    category: 'COMERCIAL',
-    sponsor: 'FerreterÃ­a Yunguilla',
-    duration: '00:20',
-    durationSeconds: 20,
-    url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'Los mejores precios del cantÃ³n Santa Isabel y La UniÃ³n.',
-  },
-  {
-    id: 'spot-boutique',
-    name: 'SegurosFly // Asistencia al Viajero +190 Paises',
-    category: 'COMERCIAL',
-    sponsor: 'SegurosFly Oficial',
-    duration: '00:15',
-    durationSeconds: 15,
-    url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'Ropa exclusiva para toda la familia en el corazÃ³n de La UniÃ³n.',
-  },
-  {
-    id: 'spot-deportes',
-    name: 'Deportes El Valle // Calzado y Balones',
-    category: 'COMERCIAL',
-    sponsor: 'Deportes El Valle',
-    duration: '00:25',
-    durationSeconds: 25,
-    url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'EquÃ­pate para el torneo cantonal de Santa Isabel.',
-  },
-  {
-    id: 'spot-promo-SEGUROSFLY',
-    name: 'Promo Institucional // Grupo SEGUROSFLY',
-    category: 'PROMO',
-    sponsor: 'Grupo SEGUROSFLY',
-    duration: '00:30',
-    durationSeconds: 30,
-    url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
-    tagline: 'La señal que une al Austro Ecuatoriano.',
-  },
+const LOCAL_SPONSORS_PRESETS = [
+  { id: 'spot-smart', name: 'Plan Smart // Desde USD 0.99/dia', category: 'COMERCIAL', sponsor: 'SegurosFly Smart', duration: '00:20', durationSeconds: 20, url: '/media-segurosfly/viajes-mundo-1.mp4', tagline: 'Asistencia medica internacional en +190 paises.' },
+  { id: 'spot-schengen', name: 'Plan Plus // Requisito Schengen', category: 'COMERCIAL', sponsor: 'SegurosFly Europa', duration: '00:15', durationSeconds: 15, url: '/media-segurosfly/viajes-mundo-1.mp4', tagline: 'Certificado migratorio Europa USD 100K.' },
+  { id: 'spot-vip', name: 'Salas VIP Priority Pass + eSIM', category: 'COMERCIAL', sponsor: 'SegurosFly VIP', duration: '00:25', durationSeconds: 25, url: '/media-segurosfly/viajes-mundo-1.mp4', tagline: 'Datos moviles al aterrizar y acceso VIP por demora.' },
+  { id: 'spot-promo-sf', name: 'Promo Institucional // SegurosFly', category: 'PROMO', sponsor: 'SegurosFly Oficial', duration: '00:30', durationSeconds: 30, url: '/media-segurosfly/viajes-mundo-1.mp4', tagline: 'Mas que un seguro de viaje: respaldo Lloyds 24/7.' },
 ];
-
 interface MediaPoolManagerProps {
   clips?: MediaClip[];
   activeClipId?: string;
@@ -156,7 +119,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-xs font-black text-[#123550] font-black uppercase flex items-center gap-1.5">
             <Sparkles className="w-4 h-4 text-[#123550] font-black" />
-            RONDA RÁPIDA DE ANUNCIANTES DEL VALLE (PAUTA LOCAL SANTA ISABEL)
+            RONDA RÁPIDA DE SPOTS OFICIALES SEGUROSFLY
           </span>
           <span className="text-[10px] text-gray-500">1-CLIC LANZAMIENTO EN AIRE</span>
         </div>

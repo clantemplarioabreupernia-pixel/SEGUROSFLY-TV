@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import {
   Upload,
   Film,
@@ -297,7 +297,7 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
     const combined = [...otherDays, ...updatedDay];
     setAllVideos(combined);
     syncToSchedule(combined);
-    setStatusMessage('⚡ Horarios de emisión recalculados en cascada');
+    setStatusMessage('⚡ Horarios de Emisión recalculados en cascada');
     setTimeout(() => setStatusMessage(null), 2500);
   };
 
@@ -670,11 +670,11 @@ export const UnifiedBroadcastScheduleManager: React.FC<UnifiedBroadcastScheduleM
                 <tr>
                   <th className="p-3 text-center w-16">ORDEN</th>
                   <th className="p-3 w-28">HORARIO</th>
-                  <th className="p-3 min-w-[240px]">TÃTULO / PROGRAMA</th>
+                  <th className="p-3 min-w-[240px]">Título / PROGRAMA</th>
                   <th className="p-3 min-w-[200px]">CLASIFICACIÓN / GÉNERO</th>
                   <th className="p-3 w-24">DURACIÓN</th>
                   <th className="p-3 min-w-[160px]">PATROCINADOR</th>
-                  <th className="p-3 text-center w-32">EMISIÓN / ACCIÓN</th>
+                  <th className="p-3 text-center w-32">Emisión / ACCIÓN</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#131d3d]">

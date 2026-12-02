@@ -67,7 +67,7 @@ const INITIAL_MEDIA_CLIPS: MediaClip[] = [
 const INITIAL_TICKER_ITEMS: TickerItem[] = [
   {
     id: 't-1',
-    text: 'ðŸš€ SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÃ“N Y ASISTENCIA MEDICA INTERNACIONAL & SCHENGEN',
+    text: 'SEGUROSFLY TV // ASISTENCIA MEDICA INTERNACIONAL 24/7 & REQUISITO SCHENGEN',
     category: 'NOTICIA',
     active: true,
   },
@@ -85,7 +85,7 @@ const INITIAL_TICKER_ITEMS: TickerItem[] = [
   },
   {
     id: 't-4',
-    text: 'ðŸ“Š PERIODISMO DE DATOS Y FACT-CHECKING CON HERRAMIENTAS GOOGLE NEWS INITIATIVE (GNI) Y PINPOINT // DERECHO AL DESARROLLO INTELECTUAL Y LIBERTAD DE INFORMACIÃ“N',
+    text: 'ASISTENCIA AL VIAJERO EN +190 PAISES DESDE USD 0.99/DIA // RESPALDO LLOYDS OF LONDON',
     category: 'COMUNICADO',
     active: true,
   },
@@ -512,9 +512,9 @@ export default function App() {
     } catch (_) {}
     return {
       enabled: true,
-      title: 'ESPACIO PUBLICITARIO // SEGUROSFLY LIVE — MÁS QUE UN SEGURO DE VIAJE', subtitle: 'ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA', location: 'COBERTURA +190 PAÍSES • ://segurosfly.com',
+      title: 'ESPACIO PUBLICITARIO // SEGUROSFLY LIVE — MÁS QUE UN SEGURO DE VIAJE', subtitle: 'ASISTENCIA MÉDICA 24/7 • REQUISITO SCHENGEN • eSIM + SALAS VIP • DESDE USD 0.99/DÍA', location: 'COBERTURA +190 PAÍSES • segurosfly.com',
       theme: 'SEGUROSFLY',
-      maskHeight: 'tall_broadcast',
+      priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
     };
   });
 
@@ -1270,7 +1270,7 @@ export default function App() {
       subtitle: clip.sponsor ? `PAUTA COMERCIAL // ${clip.sponsor}` : `ESPACIO PUBLICITARIO // ${clip.category}`,
       location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
       theme: 'SEGUROSFLY',
-      maskHeight: 'tall_broadcast',
+      priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
     });
   };
 
@@ -1331,7 +1331,7 @@ export default function App() {
       subtitle: targetSponsor ? `AUSPICIA: ${targetSponsor} // EN VIVO` : (item.description || 'PROGRAMACIÃ“N CONTINUA 24/7'),
       location: 'SEGUROSFLY TV â€” ASISTENCIA INTERNACIONAL +190 PAISES',
       theme: 'SEGUROSFLY',
-      maskHeight: 'tall_broadcast',
+      priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
     });
   };
 
@@ -1651,7 +1651,7 @@ export default function App() {
                   subtitle,
                   location,
                   theme: 'gold',
-                  maskHeight: 'tall_broadcast',
+                  priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
                   imageUrl: extra?.imageUrl,
                   priceTag: extra?.priceTag,
                   whatsapp: extra?.whatsapp,
@@ -1666,7 +1666,7 @@ export default function App() {
                   subtitle: 'GRACIAS POR SU PREFERENCIA // SIGUIENTE PIEZA EN PANTALLA',
                   location: 'CUENCA â€” EN VIVO',
                   theme: 'gold',
-                  maskHeight: 'tall_broadcast',
+                  priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
                   productBadge: 'VENDIDO',
                 });
               }}
@@ -1677,7 +1677,7 @@ export default function App() {
                   subtitle: 'INTERACCIÃ“N EN VIVO MULTIREDES (TIKTOK / INSTAGRAM / FACEBOOK)',
                   location: 'CUENCA â€” EN VIVO',
                   theme: 'SEGUROSFLY',
-                  maskHeight: 'tall_broadcast',
+                  priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
                 });
               }}
             />
@@ -1745,7 +1745,7 @@ export default function App() {
                   subtitle: sponsor ? `AUSPICIA: ${sponsor}` : (category ? `GÃ‰NERO: ${category}` : 'SEGUROSFLY TV â€” EN VIVO'),
                   location: 'CUENCA â€” SANTA ISABEL',
                   theme: 'SEGUROSFLY',
-                  maskHeight: 'tall_broadcast',
+                  priceTag: 'DESDE USD $0.99/DIA', whatsapp: '+1 936 548 6775', maskHeight: 'tall_broadcast',
                 });
               }}
               currentlyPlayingVideoId={currentlyPlayingItemId}

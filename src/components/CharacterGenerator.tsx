@@ -180,7 +180,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* LEFT: LOWER THIRD EDITOR (ZÓCALOS DE NOMBRE Y UBICACIÓN) */}
+        {/* LEFT: LOWER THIRD EDITOR (ZÓCALOS DE NOMBRE Y Ubicación) */}
         <div className="bg-[#030611] p-4 rounded-xl border border-[#FACC15]/30 shadow-[0_0_20px_rgba(0,210,255,0.1)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3 border-b border-[#0f274a] pb-2">
@@ -236,14 +236,14 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     onUpdateLowerThird({ ...lowerThird, location: e.target.value })
                   }
-                  placeholder="EJ: SANTA ISABEL — LA UNIÃ“N"
+                  placeholder="EJ: COBERTURA +190 PAISES • segurosfly.com"
                   className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-black font-extrabold p-2 rounded outline-none"
                 />
               </div>
 
               <div>
                 <label className="text-[#123550] font-black text-[11px] block mb-1">
-                  TÃ­tulo Principal / Nombre del Programa o Entrevistado:
+                  Título Principal / Nombre del Programa o Entrevistado:
                 </label>
                 <input
                   type="text"
@@ -251,14 +251,14 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     onUpdateLowerThird({ ...lowerThird, title: e.target.value })
                   }
-                  placeholder="EJ: ABG. CARLOS PERNÃA / NOCHE DE CINE"
+                  placeholder="EJ: PLAN PLUS SCHENGEN // COBERTURA USD 100K"
                   className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#FACC15] text-black font-extrabold p-2 rounded outline-none font-bold"
                 />
               </div>
 
               <div>
                 <label className="text-[#123550] font-black text-[11px] block mb-1">
-                  SubtÃ­tulo / Auspiciador o Descripción:
+                  Subtítulo / Auspiciador o Descripción:
                 </label>
                 <input
                   type="text"
@@ -266,7 +266,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                   onChange={(e) =>
                     onUpdateLowerThird({ ...lowerThird, subtitle: e.target.value })
                   }
-                  placeholder="EJ: AUSPICIA: FERRETERÃA YUNGUILLA // EN VIVO"
+                  placeholder="EJ: ASISTENCIA MEDICA 24/7 + SALAS VIP + eSIM"
                   className="w-full bg-[#071120] border border-[#0c284d] focus:border-[#00ff88] text-[#00ff88] p-2 rounded outline-none"
                 />
               </div>
@@ -405,181 +405,20 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
               )}
 
               {/* Default Executive Presets */}
-              <div className="flex flex-wrap gap-1.5">
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'JAVIER ALBERTO ABREU MOLINA',
-                      'INVESTIGADOR & DESARROLLADOR DE SOFTWARE // GOOGLE CLOUD INNOVATOR & KNIGHT CENTER',
-                      'SEGUROSFLY TV // PERIODISMO DE INVESTIGACIÓN & DATOS'
-                    )
-                  }
-                  className="px-2 py-1 bg-gradient-to-r from-cyan-950 to-blue-950 hover:from-cyan-900 hover:to-blue-900 text-cyan-200 text-[10px] rounded border border-yellow-400/60 font-bold"
-                >
-                  ðŸ§¬ JAVIER ABREU (GOOGLE INNOVATOR & KNIGHT CENTER)
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'CRÓNICAS DE LA IA // GEMINI ENTERPRISE & GOOGLE DEVELOPERS',
-                      'ANÃLISIS DE INGENIERÃA: ARQUITECTURA DE AGENTES, VERTEX AI Y CLOUD',
-                      'LABORATORIO DE DESARROLLO // JAVIER ABREU'
-                    )
-                  }
-                  className="px-2 py-1 bg-gradient-to-r from-emerald-950 to-teal-950 hover:from-emerald-900 hover:to-teal-900 text-emerald-200 text-[10px] rounded border border-emerald-500/60 font-bold"
-                >
-                  ⚡ CRÓNICAS DE LA IA (GEMINI ENTERPRISE)
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'ASISTENCIA AL VIAJERO 24/7 // DESDE USD $0.99/DÍA',
-                      'COBERTURA MÉDICA INTERNACIONAL, SCHENGEN Y SALAS VIP PRIORITY PASS',
-                      'SALA DE REDACCIÓN // INVESTIGACIÓN CIENTÃFICA'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#151928] hover:bg-cyan-950 text-[#123550] font-black text-[10px] rounded border border-cyan-700/60 font-bold"
-                >
-                  📊 FACT-CHECKING & GOOGLE TRENDS
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'MISIÃ“N ARTEMIS // BASE LUNAR & PROPULSIÃ“N SLS',
-                      'SEÑAL OFICIAL NASA TV EN DOMINIO PÃšBLICO // ANÃLISIS DE TELEMETRÍA',
-                      'CABO CAÃ‘AVERAL — CENTRO KENNEDY'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-amber-900/60 text-[#123550] font-black text-[10px] rounded border border-amber-900/50"
-                >
-                  🚀 NASA ARTEMIS (DOMINIO PÃšBLICO)
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'NOAA // SATÃ‰LITES METEOROLÃ“GICOS & CLIMA GLOBAL',
-                      'EXPLORACIÃ“N OCEÃNICA Y MODELADO CLIMÃTICO EN DOMINIO PÃšBLICO OFICIAL',
-                      'WASHINGTON D.C. // AGENCIA FEDERAL NOAA'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-blue-900/60 text-blue-300 text-[10px] rounded border border-blue-900/50"
-                >
-                  ðŸŒŠ NOAA CLIMA Y OCÃ‰ANOS
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'US NATIONAL ARCHIVES // HISTORIA & CIENCIA',
-                      'DOCUMENTALES HISTÃ“RICOS Y REGISTROS GUBERNAMENTALES DE DOMINIO PÃšBLICO',
-                      'ARCHIVOS NACIONALES DE EE.UU. // CUSTODIA HISTÃ“RICA'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-amber-900/60 text-amber-200 text-[10px] rounded border border-amber-800/50"
-                >
-                  ðŸ›ï¸ US NATIONAL ARCHIVES
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'LIBRARY OF CONGRESS // JOYAS AUDIOVISUALES',
-                      'FILMES PIONEROS DE EDISON Y REGISTROS CIENTÃFICOS LIBRES DE COPYRIGHT',
-                      'BIBLIOTECA DEL CONGRESO // ARCHIVO DE DOMINIO PÃšBLICO'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-yellow-900/60 text-[#123550] font-black text-[10px] rounded border border-yellow-800/50"
-                >
-                  ðŸ“œ LIBRARY OF CONGRESS
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'CINE CLÃSICO & CIENCIA FICCIÃ“N // DOMINIO PÃšBLICO',
-                      'RETRANSMISIÃ“N TRANSFORMADORA DE OBRAS AUDIOVISUALES CON DERECHOS EXPIRADOS',
-                      'CINEFILIA // ESPACIO CINEMATOGRÃFICO HISTÃ“RICO'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-rose-900/60 text-rose-300 text-[10px] rounded border border-rose-900/50"
-                >
-                  ðŸŽ¬ CINE DOMINIO PÃšBLICO (CINEFILIA)
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'CERN // GRAN COLISIONADOR DE HADRONES (LHC)',
-                      'COLISIONES A 13.6 TEV // BÃšSQUEDA DE MATERIA OSCURA Y FÃSICA CUÃNTICA',
-                      'GINEBRA — SUIZA // DETECTOR ATLAS'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-purple-900/60 text-purple-300 text-[10px] rounded border border-purple-900/50"
-                >
-                  âš›ï¸ CERN FÃSICA CUÃNTICA
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'JAMES WEBB (JWST) // COSMOS PROFUNDO',
-                      'ESPECTROGRAFÃA INFRARROJA Y DESCUBRIMIENTO DE EXOPLANETAS',
-                      'OBSERVATORIO ESPACIAL // ESA - NASA'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-cyan-900/60 text-[#123550] font-black text-[10px] rounded border border-cyan-900/50"
-                >
-                  ðŸ”­ JAMES WEBB JWST
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'NVIDIA AI & COMPUTACIÃ“N ACELERADA',
-                      'ARQUITECTURA DE TENSORES BLACKWELL, MODELOS FUNDACIONALES Y ROBÃ“TICA',
-                      'CONFERENCIA DE DESARROLLADORES // NVIDIA'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-green-900/60 text-green-300 text-[10px] rounded border border-green-900/50"
-                >
-                  ðŸŸ¢ NVIDIA COMPUTE & AI
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'INOCAR // RESERVA MARINA GALÃPAGOS & ANTÃRTIDA',
-                      'INVESTIGACIÓN OCEANOGRÃFICA Y BIODIVERSIDAD SOBERANA',
-                      'ECUADOR // ESTACIÃ“N PEDRO VICENTE MALDONADO'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-emerald-900/60 text-emerald-300 text-[10px] rounded border border-emerald-900/50"
-                >
-                  ðŸŒŠ INOCAR & GALÃPAGOS
-                </button>
-
-                <button
-                  onClick={() =>
-                    applyPresetLT(
-                      'LA EMISORA QUE UNE A LA FAMILIA',
-                      'UNA PRODUCCIÓN DE GRUPO FLY GROUP CORP',
-                      'SEGUROSFLY TV — SEÑAL MATRIZ'
-                    )
-                  }
-                  className="px-2 py-1 bg-[#12121a] hover:bg-emerald-900/60 text-emerald-300 text-[10px] rounded border border-emerald-900/50"
-                >
-                  ðŸ‘¨â€ðŸ‘©â€ðŸ‘§â€ðŸ‘¦ MENSAJE A LA FAMILIA
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* RIGHT: SCROLLING TICKER TAPE EDITOR (CINTA INFERIOR) */}
+<div className="flex flex-wrap gap-2">
+<button type="button" onClick={() => applyPresetLT('PLAN SMART // DESDE USD $0.99/DIA', 'ASISTENCIA MEDICA INTERNACIONAL EN +190 PAISES', 'SEGUROSFLY // COBERTURA GLOBAL')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">PLAN SMART // DESDE $0.99/DIA</button>
+<button type="button" onClick={() => applyPresetLT('PLAN PLUS // SCHENGEN USD 100K', 'CERTIFICADO MIGRATORIO EUROPA + SALAS VIP PRIORITY PASS', 'SEGUROSFLY EUROPA // SCHENGEN')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">PLAN PLUS // SCHENGEN USD 100K</button>
+<button type="button" onClick={() => applyPresetLT('PLAN MAX // COBERTURA USD 200K', 'HOSPITALIZACION, REPATRIACION Y EQUIPAJES PROTEGIDOS', 'SEGUROSFLY // PROTECCION TOTAL')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">PLAN MAX // COBERTURA USD 200K</button>
+<button type="button" onClick={() => applyPresetLT('BENEFICIOS VIP // PRIORITY PASS Y eSIM', 'DATOS MOVILES AL ATERRIZAR + SALA VIP POR DEMORA DE VUELO', 'EXPERIENCIA VIP SEGUROSFLY')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">SALAS VIP + eSIM DE VIAJE</button>
+<button type="button" onClick={() => applyPresetLT('RESPALDO LLOYDS OF LONDON Y AIRHELP', 'POLIZAS RESPALDADAS POR KORIS GENERAL INSURANCE', 'GARANTIA INTERNACIONAL SEGUROSFLY')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">RESPALDO LLOYDS Y AIRHELP</button>
+<button type="button" onClick={() => applyPresetLT('VIAJA CON TU MASCOTA // ASISTENCIA VET', 'CUIDADO VETERINARIO INTERNACIONAL PARA PERROS Y GATOS', 'SEGUROSFLY PETS // RUTA SEGURA')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">ASISTENCIA PARA MASCOTAS</button>
+<button type="button" onClick={() => applyPresetLT('ADULTO MAYOR Y FAMILIA EN RUTA', 'ATENCION MEDICA ESPECIALIZADA 24/7 EN ESPANOL', 'SEGUROSFLY // TRANQUILIDAD FAMILIAR')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">FAMILIA Y ADULTO MAYOR</button>
+<button type="button" onClick={() => applyPresetLT('CYBER WEEK SEGUROSFLY // HASTA 70% OFF', 'COTIZA POR WHATSAPP AL +1 936 548 6775', 'PROMOCION OFICIAL SEGUROSFLY')} className="px-3 py-1.5 text-xs font-extrabold rounded-full">CYBER WEEK 70% OFF</button>
+</div>
+</div>
+</div>
+</div>
+{/* RIGHT: SCROLLING TICKER TAPE EDITOR (CINTA INFERIOR) */}
         <div className="bg-[#050508] p-4 rounded-xl border border-gray-800 flex flex-col justify-between">
           <div>
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-3 border-b border-gray-900 pb-2 gap-2">
