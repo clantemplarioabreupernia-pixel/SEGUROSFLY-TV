@@ -130,7 +130,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   }, [catalog]);
 
   const [liveComments, setLiveComments] = useState<Array<{ user: string; text: string; network: string; time: string }>>([
-    { user: 'MarÃ­a GonzÃ¡lez (Cuenca)', text: '¡SEGUROSFLY hermosa! Apartame el plan Europa Schengen por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
+    { user: 'Carlos M. (Bogotá)', text: '¡SEGUROSFLY hermosa! Apartame el plan Europa Schengen por favor ðŸ˜', network: 'TIKTOK', time: 'Ahora' },
     { user: 'Laura P. (Santa Isabel)', text: '¿Hacen envÃ­os a La UniÃ³n y Yunguilla hoy mismo?', network: 'INSTAGRAM', time: 'Hace 1 min' },
     { user: 'Carmen Delgado (Gualaceo)', text: '¡El plan VIP con Salas Priority Pass estÃ¡ divino! ¿QuÃ© tallas quedan?', network: 'FACEBOOK', time: 'Hace 2 min' },
   ]);
@@ -298,12 +298,12 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-black font-extrabold font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-1.5">
-                <span className="text-pink-300">SEGUROSFLY BOUTIQUE // REALITY SHOW</span>
-                <span className="text-[10px] text-[#123550] font-black">âœ¨ LIVE SHOPPING CUENCA</span>
+                <span className="text-[#123550] font-black">VITRINA COMERCIAL SEGUROSFLY</span>
+                <span className="text-xs text-[#123550] font-extrabold">PLANES & COBERTURAS EN VIVO</span>
               </h2>
             </div>
             <p className="text-black font-extrabold text-[10px]">
-              Venta de joyas, plan VIP con Salas Priority Passs, tiendas y mercancÃ­a en vivo con SEGUROSFLY PernÃ­a
+              Promociones oficiales, asistencia internacional y beneficios VIP de SegurosFly en vivo
             </p>
           </div>
         </div>
@@ -329,7 +329,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                 className="text-emerald-400 font-black cursor-pointer hover:underline text-[11px]"
                 title="Clic para cambiar el nÃºmero de WhatsApp"
               >
-                {globalWhatsapp} âœï¸
+                {globalWhatsapp}
               </span>
             )}
           </div>
@@ -342,7 +342,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
             title="Seleccionar una foto de tu PC para crear la publicidad en la cinta de inmediato"
           >
             <Upload className="w-3.5 h-3.5" />
-            <span>ðŸ“ SUBIR FOTO DE MERCANCÃA</span>
+            <span>SUBIR PROMOCION / BANNER</span>
           </button>
 
           {/* New Product / Ad Button */}
@@ -370,11 +370,11 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           </div>
           <div>
             <span className="text-[#123550] font-black font-black text-xs uppercase flex items-center gap-1.5">
-              <span>SUBIR FOTO DE MERCANCÃA (ANILLO, VESTIDO, PLATO, LOCAL)</span>
+              <span>SUBIR PROMOCION SEGUROSFLY</span>
               <span className="bg-cyan-500/20 text-cyan-200 text-[9px] px-1.5 py-0.2 rounded border border-cyan-500/40">CREACIÃ“N INSTANTÃNEA</span>
             </span>
             <p className="text-black font-extrabold text-[10px]">
-              Haz clic aquí para seleccionar una foto desde tu PC y se abrirÃ¡ de inmediato el editor para lanzarla a la cinta.
+              Selecciona una imagen desde tu PC para configurar la promocion en la cinta en vivo.
             </p>
           </div>
         </div>
@@ -398,7 +398,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
           <div className="flex items-center justify-between">
             <span className="text-pink-300 text-[11px] font-bold uppercase flex items-center gap-1.5">
               <Tag className="w-3.5 h-3.5 text-pink-400" />
-              VITRINA DE PRENDAS, JOYAS Y LOCALES ({catalog.length} ANUNCIOS)
+              VITRINA OFICIAL DE PROMOCIONES SEGUROSFLY ({catalog.length} ACTIVAS)
             </span>
             <span className="text-[9.5px] text-black font-extrabold">
               Usa los <strong className="text-black font-extrabold">tres puntos (â‹®)</strong> para editar o eliminar
@@ -661,14 +661,14 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               {/* Product Name */}
               <div>
                 <label className="text-pink-300 font-bold block mb-1">
-                  Nombre del Producto / MercancÃ­a / TÃ­tulo del Banner:
+                  Titulo de la Promocion / Plan:
                 </label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="Ej: ANILLO DE ESMERALDA / VESTIDO DE GALA / COMBO ALMUERZO"
+                  placeholder="Ej: CYBER WEEK 70% OFF / PLAN PLUS SCHENGEN"
                   className="w-full bg-[#12152b] border border-pink-900/60 focus:border-pink-400 text-black font-extrabold p-2 rounded-lg outline-none font-bold"
                 />
               </div>
@@ -709,7 +709,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               {/* Image Upload or URL */}
               <div className="p-3 bg-[#0d122b] rounded-xl border border-cyan-700/50">
                 <label className="text-[#123550] font-black font-bold block mb-1.5 flex items-center justify-between">
-                  <span>ðŸ“¸ Foto de la MercancÃ­a (Subir desde PC o URL):</span>
+                  <span>Imagen de la Promocion (Subir desde PC o URL):</span>
                   {formData.imageUrl && <span className="text-emerald-400 text-[10px]">âœ“ Foto cargada</span>}
                 </label>
                 
@@ -759,7 +759,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
               {/* Description */}
               <div>
                 <label className="text-black font-extrabold font-bold block mb-1">
-                  Descripción Corta de la MercancÃ­a:
+                  Descripcion de la Promocion:
                 </label>
                 <input
                   type="text"

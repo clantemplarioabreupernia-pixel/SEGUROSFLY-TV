@@ -15,9 +15,9 @@ const LOCAL_SPONSORS_PRESETS: LocalSponsorSpot[] = [
   },
   {
     id: 'spot-boutique',
-    name: 'Boutique La UniÃ³n // Moda & Estilo',
+    name: 'SegurosFly // Asistencia al Viajero +190 Paises',
     category: 'COMERCIAL',
-    sponsor: 'Boutique La UniÃ³n',
+    sponsor: 'SegurosFly Oficial',
     duration: '00:15',
     durationSeconds: 15,
     url: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
@@ -339,6 +339,7 @@ export const MediaPoolManager: React.FC<MediaPoolManagerProps> = ({
     </div>
   );
 };
+
 
 
 

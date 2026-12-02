@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Type, Radio, Plus, Trash2, Eye, EyeOff, Edit3, Sparkles, Globe, Download, Key, Save, Check, RotateCcw, BookmarkPlus, FolderDown, FolderUp, Upload } from 'lucide-react';
 import { LowerThirdConfig, TickerItem } from '../types';
 import { fetchLiveNewsApi } from '../services/newsService';
@@ -298,7 +298,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                     onChange={(e) =>
                       onUpdateLowerThird({ ...lowerThird, whatsapp: e.target.value })
                     }
-                    placeholder="EJ: +593 99 999 9999"
+                    placeholder="EJ: +1 936 548 6775"
                     className="w-full bg-[#071120] border border-pink-900/60 focus:border-amber-400 text-pink-200 p-1.5 rounded outline-none text-xs"
                   />
                 </div>
@@ -435,8 +435,8 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 <button
                   onClick={() =>
                     applyPresetLT(
-                      'PERIODISMO DE DATOS & FACT-CHECKING // GNI & PINPOINT',
-                      'VERIFICACIÃ“N TÃ‰CNICA DE FUENTES CON GOOGLE TRENDS Y HERRAMIENTAS GNI',
+                      'ASISTENCIA AL VIAJERO 24/7 // DESDE USD $0.99/DÍA',
+                      'COBERTURA MÉDICA INTERNACIONAL, SCHENGEN Y SALAS VIP PRIORITY PASS',
                       'SALA DE REDACCIÓN // INVESTIGACIÓN CIENTÃFICA'
                     )
                   }
@@ -590,7 +590,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 </span>
                 <span className="bg-emerald-950 text-emerald-400 border border-emerald-700 text-[10px] px-2 py-0.5 rounded font-mono font-bold flex items-center gap-1">
                   <Key className="w-3 h-3 text-emerald-400" />
-                  API KEY CONECTADA
+                  100% AUTÓNOMO
                 </span>
               </div>
 
@@ -602,7 +602,7 @@ export const CharacterGenerator: React.FC<CharacterGeneratorProps> = ({
                 title="Cargar titulares en vivo desde News API con VITE_NEWS_API_KEY"
               >
                 <Globe className="w-3 h-3 text-[#123550] font-black" />
-                <span>{isLoadingNews ? 'CARGANDO...' : 'ðŸ“¥ CARGAR ULTIMAS NOTICIAS EN VIVO'}</span>
+                <span>{isLoadingNews ? 'CARGANDO...' : 'ðŸ“¥ CARGAR AVISOS SEGUROSFLY'}</span>
               </button>
             </div>
 
