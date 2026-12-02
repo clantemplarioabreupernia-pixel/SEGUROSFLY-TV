@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Clock, ShieldCheck, MessageCircle, Award } from 'lucide-react';
 import { SegurosFlyLogo } from './SegurosFlyLogo';
 
@@ -51,7 +51,7 @@ export const StatusBar: React.FC<StatusBarProps> = () => {
             <span>{timeStr}</span>
           </div>
           <a
-            href="https://://segurosfly.com"
+            href="https://wa.me"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F8B133] hover:bg-[#e5a12e] text-[#123550] font-extrabold text-xs whitespace-nowrap shrink-0 transition shadow-sm"
@@ -64,5 +64,6 @@ export const StatusBar: React.FC<StatusBarProps> = () => {
     </header>
   );
 };
+
 
 

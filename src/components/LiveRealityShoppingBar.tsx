@@ -99,7 +99,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
   const [activeProductId, setActiveProductId] = useState<string | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [customMsg, setCustomMsg] = useState('');
-  const [globalWhatsapp, setGlobalWhatsapp] = useState('+593 99 999 9999');
+  const [globalWhatsapp, setGlobalWhatsapp] = useState('+1 936 548 6775');
   const [isEditingWhatsapp, setIsEditingWhatsapp] = useState(false);
 
   // Quick Direct Direct-to-Banner Upload State
@@ -112,7 +112,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     storeLocation: '://segurosfly.com',
     badge: 'EXCLUSIVO',
     imageUrl: '',
-    whatsapp: '+593 99 999 9999',
+    whatsapp: '+1 936 548 6775',
     catalogUrl: '',
   });
 
@@ -793,7 +793,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
                     type="text"
                     value={formData.whatsapp}
                     onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                    placeholder="Ej: +593 99 999 9999"
+                    placeholder="Ej: +1 936 548 6775"
                     className="w-full bg-[#12152b] border border-emerald-900/60 focus:border-emerald-400 text-black font-extrabold p-2 rounded-lg outline-none"
                   />
                 </div>
@@ -837,6 +837,7 @@ export const LiveRealityShoppingBar: React.FC<LiveRealityShoppingBarProps> = ({
     </div>
   );
 };
+
 
 
 

@@ -257,10 +257,10 @@ export const CleanBroadcastPopoutView: React.FC = () => {
   return (
     <div className="relative w-screen h-screen bg-black overflow-hidden select-none font-mono flex items-center justify-center">
       {/* Hidden Source Feed Players */}
-      <video ref={videoCam1Ref} className="hidden" playsInline muted />
-      <video ref={videoCam2Ref} className="hidden" playsInline muted />
-      <video ref={videoExtRef} className="hidden" playsInline muted={!isAudioUnmuted} autoPlay />
-      <video ref={videoMediaRef} className="hidden" playsInline muted />
+      <video ref={videoCam1Ref} className="hidden" preload="metadata" playsInline muted />
+      <video ref={videoCam2Ref} className="hidden" preload="metadata" playsInline muted />
+      <video ref={videoExtRef} className="hidden" preload="metadata" playsInline muted={!isAudioUnmuted} autoPlay />
+      <video ref={videoMediaRef} className="hidden" preload="metadata" playsInline muted />
 
       {/* PURE 16:9 ASPECT BROADCAST STAGE (Guarantees Title-Safe Inside-Screen Alignment for OBS) */}
       <div className="relative w-full h-full max-w-[177.78vh] max-h-[56.25vw] aspect-video flex items-center justify-center overflow-hidden">
@@ -376,6 +376,7 @@ export const CleanBroadcastPopoutView: React.FC = () => {
     </div>
   );
 };
+
 
 
 

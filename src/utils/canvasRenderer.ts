@@ -611,7 +611,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   const qrY = ribbonY + 16;
 
   // WhatsApp & Catalog Box
-  const wsNumber = lowerThird.whatsapp || '+593 99 999 9999';
+  const wsNumber = lowerThird.whatsapp || '+1 936 548 6775';
   const qrData = lowerThird.catalogUrl || `https://wa.me/${wsNumber.replace(/[^0-9]/g, '')}`;
 
   // Mini QR code on screen
@@ -621,7 +621,7 @@ export function renderProgramCanvas(options: RenderOptions) {
   const infoX = rightBoxX;
   ctx.fillStyle = '#22c55e';
   ctx.font = '900 12px "Arial Black", sans-serif';
-  ctx.fillText('📱 PEDIDOS WHATSAPP:', infoX, ribbonY + 34);
+  ctx.fillText('📱 COTIZA POR WHATSAPP:', infoX, ribbonY + 34);
 
   ctx.fillStyle = '#ffffff';
   ctx.font = '900 14px monospace';
@@ -906,6 +906,7 @@ function drawLabel(
   ctx.fillText(text, x + 10, y);
   ctx.restore();
 }
+
 
 
 
